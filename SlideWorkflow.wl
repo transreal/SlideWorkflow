@@ -53,7 +53,7 @@ SlideDeckDeleteSlide::usage = "SlideDeckDeleteSlide[nbfile, n] n \:679a\:76ee(\:
 SlideDeckMoveSlide::usage = "SlideDeckMoveSlide[nbfile, n, m] n \:679a\:76ee\:3092 m \:756a\:76ee\:3078\:79fb\:52d5\:3059\:308b\:3002";
 SlideDeckImages::usage = "SlideDeckImages[nbfile] \:5168\:30b9\:30e9\:30a4\:30c9\:3092 16:9 \:753b\:50cf\:30ea\:30b9\:30c8\:3068\:3057\:3066\:5b89\:5b9a\:306b\:751f\:6210\:3059\:308b(\:30af\:30ea\:30c3\:30d7\:30dc\:30fc\:30c9/\:30a6\:30a3\:30f3\:30c9\:30a6\:975e\:4f9d\:5b58)\:3002\:30aa\:30d7\:30b7\:30e7\:30f3: ImageSize->$SlideImageSize, \"Slides\"->All|\:7bc4\:56f2, \"Environment\"->\"SlideShow\", \"WindowWidth\"->960, \"IncludeInput\"->Automatic($SlideIncludeInput)|True|False|\"Visual\", \"Verbose\"->False, \"Margins\"->Automatic($SlideMargins, {{left,right},{bottom,top}} px)\:3002";
 SlideDeckExportImages::usage = "SlideDeckExportImages[nbfile] / SlideDeckExportImages[nbfile, dir] \:5404\:30b9\:30e9\:30a4\:30c9\:3092 dir/01.png.. \:3068\:3057\:3066\:66f8\:304d\:51fa\:3057\:30d1\:30b9\:306e\:30ea\:30b9\:30c8\:3092\:8fd4\:3059\:3002\:30aa\:30d7\:30b7\:30e7\:30f3\:306f SlideDeckImages \:3068\:540c\:3058\:3002";
-SlideDeckExportVideo::usage = "SlideDeckExportVideo[nbfile|images, mp4file] Sliden(VRChat) \:4e92\:63db\:306e mp4(30fps, 1\:679a\:22521\:79d2, \:5148\:982d29\:30d5\:30ec\:30fc\:30e0+\:672b\:5c3e\:30b9\:30e9\:30a4\:30c9\:91cd\:8907)\:3092\:66f8\:304d\:51fa\:3059\:3002\:30aa\:30d7\:30b7\:30e7\:30f3: \"Durations\"->Automatic|\:79d2\:30ea\:30b9\:30c8, FrameRate->30, BitRate->Automatic ($SlideVideoBitRate)\:3002";
+SlideDeckExportVideo::usage = "SlideDeckExportVideo[nbfile|images, mp4file] Sliden(VRChat) \:4e92\:63db\:306e mp4(30fps, 1\:679a\:22521\:79d2, \:5148\:982d29\:30d5\:30ec\:30fc\:30e0+\:672b\:5c3e\:306b\:6700\:5f8c\:306e\:679a 8 \:30d5\:30ec\:30fc\:30e0\:3001\:9577\:3055 = \:679a\:6570 + 0.23 \:79d2 (v1.72))\:3092\:66f8\:304d\:51fa\:3059\:3002\:30aa\:30d7\:30b7\:30e7\:30f3: \"Durations\"->Automatic|\:79d2\:30ea\:30b9\:30c8, FrameRate->30, BitRate->Automatic ($SlideVideoBitRate)\:3002";
 $SlideVideoBitRate::usage = "$SlideVideoBitRate SlideDeckExportVideo \:306e\:6620\:50cf\:306e\:30d3\:30c3\:30c8\:30ec\:30fc\:30c8\:306e\:65e2\:5b9a (\:65e2\:5b9a Quantity[8, \"Megabits\"/\"Seconds\"])\:3002Automatic \:306a\:3089 SlideShowVideo \:306b\:4efb\:305b\:308b (\:7d04 1 Mbps\:30011 \:679a 115 KB \:307b\:3069\:3067\:5934\:6253\:3061)\:3002";
 
 (* --- \:767a\:8868\:30b7\:30ca\:30ea\:30aa (talk) / \:767a\:8868\:767b\:9332\:7c3f --- *)
@@ -93,8 +93,8 @@ SlideVoicePrepare::usage = "SlideVoicePrepare[] \:306f\:767a\:8868\:30b7\:30ca\:
 $SlideRealtimeVoices::usage = "$SlideRealtimeVoices \:306f\:30dc\:30a4\:30b9\:30e2\:30c7\:30eb\:306e\:30c8\:30b0\:30eb\:306b\:4e26\:3079\:308b\:30af\:30e9\:30a6\:30c9\:97f3\:58f0 (OpenAI Realtime / GPT-Live) \:306e\:58f0\:540d (\:65e2\:5b9a {\"marin\", \"cedar\", \"harema\", \"shida\"})\:3002\:4e00\:89a7\:306b\:306f \"realtime:<\:58f0>\" \:3068\:3057\:3066\:51fa\:308b\:3002harema (\:65e5\:672c\:8a9e\:30fb\:5973\:58f0) \:3068 shida (\:65e5\:672c\:8a9e\:30fb\:7537\:58f0) \:306f GPT-Live \:5c02\:7528\:306e\:58f0\:3067 (v1.68)\:3001\:97f3\:58f0\:30e2\:30c7\:30eb\:304c gpt-live-* \:306e\:3068\:304d\:3060\:3051\:4e00\:89a7\:306b\:51fa\:308b\:3002gpt-realtime-* \:3067\:8a71\:3055\:305b\:3088\:3046\:3068\:3059\:308b\:3068\:7406\:7531\:3092\:51fa\:3057\:3066\:6b62\:307e\:308b (\:30dd\:30b9\:30bf\:30fc\:97f3\:58f0\:3068\:52d5\:753b\:306e\:300c\:901f\:304f\:4f5c\:308b\:300d\:306f gpt-realtime \:3067\:4f5c\:308b\:306e\:3067\:4f7f\:3048\:306a\:3044)\:3002 gpt-live \:7cfb\:306e\:3068\:304d\:306f $SlideLiveDefaultVoice (\:65e2\:5b9a \"harema\") \:304c\:5148\:982d\:306b\:4e26\:3076 (v1.70)\:3002";
 $SlideLiveDefaultVoice::usage = "$SlideLiveDefaultVoice \:306f\:97f3\:58f0\:30e2\:30c7\:30eb\:304c GPT-Live (gpt-live-1 \:306a\:3069) \:306e\:3068\:304d\:306e\:65e2\:5b9a\:306e\:30af\:30e9\:30a6\:30c9\:306e\:58f0 (\:65e2\:5b9a \"harema\"\:3002v1.70)\:3002\:767a\:8868\:30dc\:30a4\:30b9\:304c\:30ed\:30fc\:30ab\:30eb\:306e\:58f0\:306e\:307e\:307e\:300c\:5fdc\:7b54on\:300d\:306b\:3059\:308b\:3068\:3001\:97f3\:58f0\:5fdc\:7b54\:306f\:3053\:306e\:58f0\:3067\:8a71\:3059\:3002\:58f0\:306e\:30c8\:30b0\:30eb\:3067\:306f\:30af\:30e9\:30a6\:30c9\:306e\:58f0\:306e\:5148\:982d\:306b\:4e26\:3073\:3001\:30ed\:30fc\:30ab\:30eb\:306e\:58f0\:304c\:7121\:3044\:3068\:304d\:306f\:767a\:8868\:30dc\:30a4\:30b9\:306e\:65e2\:5b9a\:306b\:3082\:306a\:308b\:3002gpt-realtime \:7cfb\:306e\:3068\:304d\:306f\:5f93\:6765\:3069\:304a\:308a $SourceVaultRealtimeVoice (\"marin\")\:3002None \:306b\:3059\:308b\:3068 GPT-Live \:3067\:3082 $SourceVaultRealtimeVoice \:3092\:4f7f\:3044\:3001\:4e26\:3073\:3082 $SlideRealtimeVoices \:306e\:307e\:307e\:306b\:306a\:308b\:3002";
 $SlideVoiceProvider::usage = "$SlideVoiceProvider\:306f\:97f3\:58f0\:4f1a\:8a71 (\:5fdc\:7b54 on / realtime: \:306e\:58f0\:3067\:306e\:8aad\:307f\:4e0a\:3052) \:306e\:30d7\:30ed\:30d0\:30a4\:30c0\:3002\:65e2\:5b9a Automatic = \:767b\:9332\:7c3f\:306e\:5148\:982d (\"OpenAI\")\:3002\:5019\:88dc\:306f SlideVoiceModels[] \:306e\:30ad\:30fc\:3002\:30d1\:30ec\:30c3\:30c8\:300c\:8a2d\:5b9a\:300d\:306e\:300c\:97f3\:58f0\:30d7\:30ed\:30d0\:30a4\:30c0\:300d\:884c\:3068\:540c\:3058\:3002";
-$SlideVoiceModel::usage = "$SlideVoiceModel \:306f\:97f3\:58f0\:4f1a\:8a71 (\:8aad\:307f\:4e0a\:3052\:3068\:8cea\:7591) \:306e\:30e2\:30c7\:30eb\:3002\:65e2\:5b9a Automatic = $SlideVoiceDefaultModel (\"gpt-live-1\"\:3002v1.36 \:304b\:3089\:3002\:305d\:306e\:30d7\:30ed\:30d0\:30a4\:30c0\:306e\:4e00\:89a7\:306b\:7121\:3051\:308c\:3070 $SourceVaultRealtimeModel)\:3002\"gpt-realtime-2.1\" \:306a\:3069\:3092\:76f4\:63a5\:6307\:5b9a\:3082\:3067\:304d\:308b\:3002\:30d1\:30ec\:30c3\:30c8\:300c\:8a2d\:5b9a\:300d\:306e\:300c\:97f3\:58f0\:30e2\:30c7\:30eb\:300d\:884c\:3067\:5207\:308a\:66ff\:3048\:3089\:308c\:308b\:3002\:52d5\:3044\:3066\:3044\:308b\:97f3\:58f0\:5fdc\:7b54\:306b\:306f\:3001\:5fdc\:7b54 off \[RightArrow] on (\:307e\:305f\:306f\:6b21\:306e\:518d\:751f) \:304b\:3089\:52b9\:304f\:3002";
-$SlideVoiceDefaultModel::usage = "$SlideVoiceDefaultModel \:306f $SlideVoiceModel \:304c Automatic \:306e\:3068\:304d\:306b\:4f7f\:3046\:30e2\:30c7\:30eb (\:65e2\:5b9a \"gpt-live-1\")\:3002SourceVault \:5168\:4f53\:306e\:65e2\:5b9a ($SourceVaultRealtimeModel) \:306f\:5909\:3048\:306a\:3044\:3002";
+$SlideVoiceModel::usage = "$SlideVoiceModel \:306f\:97f3\:58f0\:4f1a\:8a71 (\:8aad\:307f\:4e0a\:3052\:3068\:8cea\:7591) \:306e\:30e2\:30c7\:30eb\:3002\:65e2\:5b9a Automatic = $SlideVoiceDefaultModel (\"gpt-live-1.1\"\:3002v1.71 \:304b\:3089\:3002v1.36\:301cv1.70 \:306f \"gpt-live-1\"\:3002\:305d\:306e\:30d7\:30ed\:30d0\:30a4\:30c0\:306e\:4e00\:89a7\:306b\:7121\:3051\:308c\:3070 $SourceVaultRealtimeModel)\:3002\"gpt-realtime-2.1\" \:306a\:3069\:3092\:76f4\:63a5\:6307\:5b9a\:3082\:3067\:304d\:308b\:3002\:30d1\:30ec\:30c3\:30c8\:300c\:8a2d\:5b9a\:300d\:306e\:300c\:97f3\:58f0\:30e2\:30c7\:30eb\:300d\:884c\:3067\:5207\:308a\:66ff\:3048\:3089\:308c\:308b\:3002\:52d5\:3044\:3066\:3044\:308b\:97f3\:58f0\:5fdc\:7b54\:306b\:306f\:3001\:5fdc\:7b54 off \[RightArrow] on (\:307e\:305f\:306f\:6b21\:306e\:518d\:751f) \:304b\:3089\:52b9\:304f\:3002";
+$SlideVoiceDefaultModel::usage = "$SlideVoiceDefaultModel \:306f $SlideVoiceModel \:304c Automatic \:306e\:3068\:304d\:306b\:4f7f\:3046\:30e2\:30c7\:30eb (\:65e2\:5b9a \"gpt-live-1.1\"\:3001v1.70 \:307e\:3067\:306f \"gpt-live-1\")\:3002SourceVault \:5168\:4f53\:306e\:65e2\:5b9a ($SourceVaultRealtimeModel) \:306f\:5909\:3048\:306a\:3044\:3002";
 SlideVoiceModels::usage = "SlideVoiceModels[] \:306f\:30d7\:30ed\:30d0\:30a4\:30c0 -> \:9078\:3079\:308b\:97f3\:58f0\:4f1a\:8a71\:30e2\:30c7\:30eb\:306e\:4e00\:89a7\:3092\:8fd4\:3059 (SourceVault_realtime \:306e\:767b\:9332\:7c3f\:3002\:672a\:30ed\:30fc\:30c9\:306a\:3089\:7d44\:307f\:8fbc\:307f\:306e\:65e2\:5b9a)\:3002";
 SlideCycleVoiceProvider::usage = "SlideCycleVoiceProvider[] \:306f $SlideVoiceProvider \:3092\:6b21\:306e\:30d7\:30ed\:30d0\:30a4\:30c0\:3078\:5207\:308a\:66ff\:3048\:308b (\:30e2\:30c7\:30eb\:304c\:305d\:306e\:30d7\:30ed\:30d0\:30a4\:30c0\:306b\:7121\:3051\:308c\:3070\:65e2\:5b9a\:306b\:623b\:3059)\:3002\:30d1\:30ec\:30c3\:30c8\:306e\:300c\:97f3\:58f0\:30d7\:30ed\:30d0\:30a4\:30c0\:300d\:884c\:3002";
 SlideCycleVoiceModel::usage = "SlideCycleVoiceModel[] \:306f $SlideVoiceModel \:3092\:540c\:3058\:30d7\:30ed\:30d0\:30a4\:30c0\:306e\:6b21\:306e\:30e2\:30c7\:30eb\:3078\:5207\:308a\:66ff\:3048\:308b\:3002\:30d1\:30ec\:30c3\:30c8\:306e\:300c\:97f3\:58f0\:30e2\:30c7\:30eb\:300d\:884c\:3002";
@@ -241,6 +241,11 @@ SlideRendition::usage = "SlideRendition[nb | renditionId] \:306f\:30c7\:30c3\:30
 SlideRenditions::usage = "SlideRenditions[] / SlideRenditions[graphId] \:306f\:7248\:306e\:4e00\:89a7 (Id, Parent, DeckName, Title, Graph, Audience, Slides, Revisions, Created, PrivacyLevel)\:3002\:5225\:540d\:3067\:4fdd\:5b58\:3057\:305f\:30b3\:30d4\:30fc\:3084\:3001\:751f\:6210\:6761\:4ef6\:3092\:5909\:3048\:305f\:751f\:6210\:306f\:89aa (Parent) \:3092\:6301\:3064\:65b0\:3057\:3044\:7248\:306b\:306a\:308b\:3002";
 SlideSetTalkLanguage::usage = "SlideSetTalkLanguage[nb, lang] \:306f\:8a71\:3059\:8a00\:8a9e (\:8aad\:307f\:4e0a\:3052\:3068\:8cea\:7591\:306e\:8a00\:8a9e) \:3092 lang (\"ja\" / \"jv\" / \"en\" \[Ellipsis]) \:306b\:3059\:308b (v1.36)\:3002\:6307\:793a\:30bb\:30eb\:306b Language: \:884c\:304c\:3042\:308c\:3070\:305d\:308c\:3092\:66f8\:304d\:63db\:3048\:3001\:7121\:3051\:308c\:3070\:30c7\:30c3\:30ad\:306e TaggingRules \:306b\:6301\:3064\:3002\:5143\:306e\:539f\:7a3f\:306f\:6d88\:3055\:305a\:3001\:4f5c\:696d\:753b\:9762\:3067\:306f lang \:306e\:539f\:7a3f\:3060\:3051\:3092\:958b\:3044\:3066\:307b\:304b\:306e\:8a00\:8a9e\:306e\:539f\:7a3f\:3092\:9589\:3058\:308b (\:8a33\:306e\:7121\:3044\:679a\:306f\:5143\:306e\:539f\:7a3f\:3092\:958b\:304f)\:3002\"View\" -> False \:3067\:958b\:9589\:3057\:306a\:3044\:3002";
 SlideCycleTalkLanguage::usage = "SlideCycleTalkLanguage[] \:306f\:8a71\:3059\:8a00\:8a9e\:3092\:5143\:306e\:539f\:7a3f\:306e\:8a00\:8a9e\:3068\:8a33\:306e\:3042\:308b\:8a00\:8a9e\:306e\:9593\:3067\:9806\:306b\:5207\:308a\:66ff\:3048\:308b (\:30d1\:30ec\:30c3\:30c8\:300c\:8a2d\:5b9a\:300d\:306e\:300c\:8a71\:3059\:8a00\:8a9e\:300d)\:3002";
+SlideSetLanguages::usage = "SlideSetLanguages[nb, <|\"SlideLanguage\" -> \"en\", \"SecondaryLanguage\" -> None, \"Language\" -> \"jv\", \"Subtitle\" -> \"ja\"|>] (v1.72) \:306f\:767a\:8868\:306e\:8a00\:8a9e\:306e\:7d44\:307f\:5408\:308f\:305b\:3092\:6307\:793a\:30bb\:30eb\:306b\:66f8\:304f: SlideLanguage = \:30b9\:30e9\:30a4\:30c9\:306e\:4e3b\:8a00\:8a9e\:3001SecondaryLanguage = \:5c0f\:3055\:3044\:5b57\:3067\:4f75\:8a18\:3059\:308b\:8a00\:8a9e\:3001Language = \:97f3\:58f0\:3001Subtitle = \:5b57\:5e55\:3002None / \"\" \:306f\:305d\:306e\:884c\:3092\:7a7a (\:6307\:5b9a\:306a\:3057) \:306b\:3002\:6e21\:3055\:306a\:304b\:3063\:305f\:30ad\:30fc\:306e\:884c\:306f\:89e6\:3089\:306a\:3044\:3002\:305d\:306e\:3042\:3068\:300c\:767b\:9332\:300d\:3067 mp4 (\:4e3b\:8a00\:8a9e + \:4f75\:8a18) \:3068\:767b\:9332\:7c3f (\:97f3\:58f0\:306e\:8a00\:8a9e\:306e\:539f\:7a3f\:3068\:5b57\:5e55) \:304c\:305d\:306e\:8a2d\:5b9a\:306b\:306a\:308b\:3002";
+SlideLanguageDialog::usage = "SlideLanguageDialog[] / SlideLanguageDialog[nb] (v1.72) \:306f\:8a00\:8a9e\:306e\:7d44\:307f\:5408\:308f\:305b (\:30b9\:30e9\:30a4\:30c9\:306e\:4e3b\:8a00\:8a9e\:30fb\:4f75\:8a18\:30fb\:97f3\:58f0\:30fb\:5b57\:5e55) \:3092\:898b\:672c ($SlideLanguagePresets) \:304b 4 \:3064\:306e\:9078\:629e\:3067\:6c7a\:3081\:3066\:6307\:793a\:30bb\:30eb\:306b\:66f8\:304f\:30c0\:30a4\:30a2\:30ed\:30b0\:3002\:4f5c\:6210\:30d1\:30ec\:30c3\:30c8\:306e\:300c\:8a00\:8a9e\:306e\:8a2d\:5b9a\:300d\:3002";
+$SlideLanguagePresets::usage = "$SlideLanguagePresets (v1.72) \:306f\:8a00\:8a9e\:306e\:8a2d\:5b9a\:306e\:30c0\:30a4\:30a2\:30ed\:30b0\:306e\:898b\:672c: {\:540d\:524d -> <|\"SlideLanguage\", \"SecondaryLanguage\", \"Language\", \"Subtitle\", \"MultiLangTracks\"|>, ...}\:3002MultiLangTracks = \:591a\:8a00\:8a9e Sliden \:30ef\:30fc\:30eb\:30c9\:306e\:6bb5\:306e\:8a00\:8a9e (\:4f8b {\"ja\", \"en\"}\:3001\:7a7a = \:4f5c\:3089\:306a\:3044)\:3002";
+$SlideSecondaryMagnification::usage = "$SlideSecondaryMagnification (v1.72) \:306f\:4f75\:8a18 (SecondaryLanguage:) \:306e\:6587\:306e\:5927\:304d\:3055 (\:5143\:306e\:30bb\:30eb\:306b\:5bfe\:3059\:308b\:500d\:7387\:3001\:65e2\:5b9a 0.6)\:3002";
+$SlideSecondaryColor::usage = "$SlideSecondaryColor (v1.72) \:306f\:4f75\:8a18 (SecondaryLanguage:) \:306e\:6587\:306e\:8272 (\:65e2\:5b9a GrayLevel[0.38])\:3002";
 $SlideSubtitles::usage = "$SlideSubtitles \:306f\:518d\:751f\:4e2d\:306b\:5143\:306e\:539f\:7a3f\:3092\:5b57\:5e55\:306b\:51fa\:3059\:304b (v1.36)\:3002Automatic (\:65e2\:5b9a) = \:8a71\:3059\:8a00\:8a9e\:304c\:5143\:306e\:539f\:7a3f\:3068\:9055\:3046\:3068\:304d (\:30b8\:30e3\:30ef\:8a9e\:3067\:8a71\:3057\:3066\:65e5\:672c\:8a9e\:306e\:5b57\:5e55\:306a\:3069)\:3001True = \:3044\:3064\:3082\:3001False = \:51fa\:3055\:306a\:3044\:3002\:5b57\:5e55\:306f\:753b\:9762\:4e0b\:306e\:524d\:9762\:306e\:7a93\:306b 1\:301c2 \:6587\:305a\:3064\:3001\:8aad\:307f\:4e0a\:3052\:306e\:7d4c\:904e\:6642\:9593\:306b\:5408\:308f\:305b\:3066\:9032\:3080 (\:8aad\:3080\:901f\:3055\:306f\:679a\:3054\:3068\:306e\:5b9f\:6e2c\:3067\:76f4\:3059)\:3002\:6587\:5b57\:306e\:5927\:304d\:3055\:306f $SlideSubtitleFontSize\:3002\:8cea\:7591\:306e\:53d7\:4ed8\:4e2d\:306f\:3001\:8cea\:554f (Q:) \:3068\:7b54\:3048 (A:) \:3092\:3001\:305d\:306e\:767a\:8a00\:306e\:8a00\:8a9e\:3067\:306f\:306a\:3044\:65b9\:306e\:8a00\:8a9e (\:65e5\:672c\:8a9e\:306e\:767a\:8a00\:306a\:3089\:8a71\:3059\:8a00\:8a9e\:3001\:305d\:308c\:4ee5\:5916\:306f\:5143\:306e\:539f\:7a3f\:306e\:8a00\:8a9e) \:306b LLM \:3067\:8a33\:3057\:3066\:5b57\:5e55\:306b\:51fa\:3059\:3002\:8cea\:554f\:306e\:5b57\:5e55\:306f\:30e2\:30c7\:30eb\:304c\:7b54\:3048\:59cb\:3081\:305f\:3068\:304d\:306b\:51fa\:3057\:3001\:7b54\:3048\:306f\:8a33\:304c\:3067\:304d\:6b21\:7b2c\:8db3\:3059\:3002\:8cea\:7591\:306e\:5b57\:5e55\:3092\:51fa\:3057\:7d42\:3048\:308b\:307e\:3067\:6b21\:306e\:679a\:3078\:306f\:9032\:307e\:306a\:3044\:3002\:5b57\:5e55\:3092\:51fa\:3057\:3066\:3044\:308b\:3068\:304d\:306f\:3001\:6700\:5f8c\:306e\:679a\:3092\:8aad\:307f\:7d42\:3048\:3066\:3082\:767a\:8868\:3092\:9589\:3058\:305a\:306b\:8cea\:7591\:5fdc\:7b54\:3092\:7d9a\:3051\:308b (\:505c\:6b62\:30dc\:30bf\:30f3\:304b $SlideFinalQAMinutes \:5206 (\:65e2\:5b9a 30) \:3067\:7d42\:308f\:308b)\:3002";
 SlideCycleSubtitles::usage = "SlideCycleSubtitles[] \:306f\:5b57\:5e55\:306e\:8a2d\:5b9a\:3092 \:8a33\:3067\:8a71\:3059\:3068\:304d \[RightArrow] \:3044\:3064\:3082 \[RightArrow] \:306a\:3057 \:306e\:9806\:306b\:5207\:308a\:66ff\:3048\:308b (\:30d1\:30ec\:30c3\:30c8\:300c\:8a2d\:5b9a\:300d\:306e\:300c\:5b57\:5e55\:300d)\:3002";
 SlidePresentFullScreen::usage = "SlidePresentFullScreen[] / SlidePresentFullScreen[nb] \:306f\:30c7\:30c3\:30ad\:3092\:30b9\:30e9\:30a4\:30c9\:30b7\:30e7\:30fc\:8868\:793a\:306b\:3057\:3066\:3001\:30b5\:30d6\:753b\:9762 (\:30d7\:30ed\:30b8\:30a7\:30af\:30bf\:306a\:3069\:4e3b\:753b\:9762\:4ee5\:5916\:306e\:753b\:9762\:3002\:7121\:3051\:308c\:3070\:4eca\:306e\:753b\:9762) \:306b\:5168\:753b\:9762\:3067\:51fa\:3059\:3002\:5168\:753b\:9762\:306e\:3068\:304d\:306b\:547c\:3076\:3068\:5143\:306e\:7a93\:306b\:623b\:3059\:3002\:767a\:8868\:30d1\:30ec\:30c3\:30c8\:300c\:30b5\:30d6\:753b\:9762\:306b\:5168\:753b\:9762\:300d\:3068\:540c\:3058\:3002\:51fa\:3059\:753b\:9762\:306f $SlidePresentScreen \:3067\:9078\:3079\:308b\:3002";
@@ -353,14 +358,16 @@ SlideGraphFromSlides::usage = "SlideGraphFromSlides[nb | deck.nb, opts] \:306f\:
 $SlideGraphTailTitles::usage = "$SlideGraphTailTitles \:306f SlideGraphFromSlides \:304c\:305d\:3053\:304b\:3089\:5f8c\:308d\:3092 KG \:306b\:5165\:308c\:306a\:3044\:679a\:306e\:984c\:76ee\:306e\:30ea\:30b9\:30c8 (\:65e2\:5b9a {\"\:6700\:5f8c\:5c3e\", \"Appendix\", \"\:4ed8\:9332\"})\:3002";
 
 (* ---- v1.59: \:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b (\:9332\:753b) \:3068 YouTube \:306e\:9650\:5b9a\:516c\:958b ---- *)
-SlideTalkVideo::usage = "SlideTalkVideo[] / SlideTalkVideo[nb, opts] \:306f\:3001\:767a\:8868\:306e\:8a2d\:5b9a\:306e\:58f0 (\:767a\:8868\:30dc\:30a4\:30b9 $SlideVoice + \:97f3\:58f0\:30e2\:30c7\:30eb $SlideVoiceModel) \:3067\:539f\:7a3f\:3092\:8aad\:3093\:3060\:97f3\:58f0\:3068\:30b9\:30e9\:30a4\:30c9\:306e\:753b\:50cf\:3092\:5408\:308f\:305b\:3066 <\:30c7\:30c3\:30ad>_narrated.mp4 \:3092\:4f5c\:308b (v1.59\:3002\:767a\:8868\:30d1\:30ec\:30c3\:30c8\:306e\:300c\:52d5\:753b\:4f5c\:6210\:300d)\:3002\:539f\:7a3f\:306f\:30e9\:30a4\:30d6\:306e\:518d\:751f\:3068\:540c\:3058 (\:8a71\:3059\:8a00\:8a9e\:306e\:8a33\:3001\:7121\:3051\:308c\:3070\:5143\:306e\:539f\:7a3f\:3002\:30dd\:30b9\:30bf\:30fc\:539f\:7a3f\:306e\:30e2\:30fc\:30c9\:3067\:306f\:30dd\:30b9\:30bf\:30fc\:539f\:7a3f\:306e\:679a\:3060\:3051) \:3067\:8aad\:307f\:306e\:8f9e\:66f8\:3082\:5f53\:3066\:308b\:3002\:30ed\:30fc\:30ab\:30eb\:306e\:58f0 (Piper / AivisSpeech) \:306f\:5408\:6210\:3057\:305f wav \:3092\:305d\:306e\:307e\:307e\:4f7f\:3044\:3001realtime: \:306e\:58f0\:3067 gpt-realtime-* \:306a\:3089 SourceVaultRealtimeRender \:304c\:518d\:751f\:305b\:305a\:306b wav \:3078\:66f8\:304f (\:5b9f\:6642\:9593\:3088\:308a\:901f\:304f\:3001\:4e26\:5217)\:3002gpt-live-1 \:306f\:5b9f\:6642\:9593\:3067\:3057\:304b\:8a71\:3055\:306a\:3044\:306e\:3067\:3001\:539f\:7a3f\:3092\:8aad\:307f\:4e0a\:3052\:306a\:304c\:3089 1 \:679a\:305a\:3064\:9332\:308b (\:8cea\:554f\:306f\:53d7\:3051\:306a\:3044\:3002\:7d42\:308f\:308b\:3068\:81ea\:52d5\:3067\:52d5\:753b\:306b\:3059\:308b\:3002\:540c\:3058\:58f0\:306e gpt-realtime \:3067\:901f\:304f\:4f5c\:308b\:304b\:3092\:805e\:304f)\:3002\:58f0\:306f <\:30c7\:30c3\:30ad>_voice/ \:306b\:30ad\:30e3\:30c3\:30b7\:30e5\:3055\:308c\:3001\:4f5c\:308a\:76f4\:3057\:306f\:5909\:308f\:3063\:305f\:679a\:3060\:3051\:3002\:679a\:306e\:9577\:3055 = $SlideTalkVideoLeadIn + \:58f0 + $SlideVoiceGap (\:539f\:7a3f\:306e\:7121\:3044\:679a\:306f 3 \:79d2)\:3002\:5408\:6210\:306f ffmpeg 1 \:56de (\:753b\:50cf\:306f <\:30c7\:30c3\:30ad>_slides/ \:3092\:63cf\:753b\:306e\:30cf\:30c3\:30b7\:30e5\:304c\:540c\:3058\:306a\:3089\:4f7f\:3044\:56de\:3059)\:3002\:96a3\:306b\:6642\:523b\:8868 <\:30c7\:30c3\:30ad>_narrated.json (\:30c1\:30e3\:30d7\:30bf\:30fc\:306e\:5143) \:3092\:66f8\:304f\:3002opts: \"Output\" / \"Voice\" / \"Model\" / \"Live\" (Automatic = \:805e\:304f | \"Record\" | \"Fast\") / \"Parallel\" / \"Interactive\"\:3002\:623b\:308a\:5024 <|\"Status\" -> \"Done\", \"File\", \"Duration\", \"Slides\", \"Missing\" (\:58f0\:306e\:7121\:3044\:679a)|> \:304b\:3001\:9332\:97f3\:3092\:59cb\:3081\:305f\:3068\:304d\:306f <|\"Status\" -> \"Recording\", \"From\"|>\:3002";
+SlideTalkVideo::usage = "SlideTalkVideo[] / SlideTalkVideo[nb, opts] \:306f\:3001\:767a\:8868\:306e\:8a2d\:5b9a\:306e\:58f0 (\:767a\:8868\:30dc\:30a4\:30b9 $SlideVoice + \:97f3\:58f0\:30e2\:30c7\:30eb $SlideVoiceModel) \:3067\:539f\:7a3f\:3092\:8aad\:3093\:3060\:97f3\:58f0\:3068\:30b9\:30e9\:30a4\:30c9\:306e\:753b\:50cf\:3092\:5408\:308f\:305b\:3066 <\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>.mp4 \:3092\:4f5c\:308b (v1.59\:3002\:767a\:8868\:30d1\:30ec\:30c3\:30c8\:306e\:300c\:52d5\:753b\:4f5c\:6210\:300d)\:3002\:539f\:7a3f\:306f\:30e9\:30a4\:30d6\:306e\:518d\:751f\:3068\:540c\:3058 (\:8a71\:3059\:8a00\:8a9e\:306e\:8a33\:3001\:7121\:3051\:308c\:3070\:5143\:306e\:539f\:7a3f\:3002\:30dd\:30b9\:30bf\:30fc\:539f\:7a3f\:306e\:30e2\:30fc\:30c9\:3067\:306f\:30dd\:30b9\:30bf\:30fc\:539f\:7a3f\:306e\:679a\:3060\:3051) \:3067\:8aad\:307f\:306e\:8f9e\:66f8\:3082\:5f53\:3066\:308b\:3002\:30ed\:30fc\:30ab\:30eb\:306e\:58f0 (Piper / AivisSpeech) \:306f\:5408\:6210\:3057\:305f wav \:3092\:305d\:306e\:307e\:307e\:4f7f\:3044\:3001realtime: \:306e\:58f0\:3067 gpt-realtime-* \:306a\:3089 SourceVaultRealtimeRender \:304c\:518d\:751f\:305b\:305a\:306b wav \:3078\:66f8\:304f (\:5b9f\:6642\:9593\:3088\:308a\:901f\:304f\:3001\:4e26\:5217)\:3002gpt-live-1 \:306f\:5b9f\:6642\:9593\:3067\:3057\:304b\:8a71\:3055\:306a\:3044\:306e\:3067\:3001\:539f\:7a3f\:3092\:8aad\:307f\:4e0a\:3052\:306a\:304c\:3089 1 \:679a\:305a\:3064\:9332\:308b (\:8cea\:554f\:306f\:53d7\:3051\:306a\:3044\:3002\:7d42\:308f\:308b\:3068\:81ea\:52d5\:3067\:52d5\:753b\:306b\:3059\:308b\:3002\:540c\:3058\:58f0\:306e gpt-realtime \:3067\:901f\:304f\:4f5c\:308b\:304b\:3092\:805e\:304f)\:3002\:58f0\:306f <\:30c7\:30c3\:30ad>_voice/ \:306b\:30ad\:30e3\:30c3\:30b7\:30e5\:3055\:308c\:3001\:4f5c\:308a\:76f4\:3057\:306f\:5909\:308f\:3063\:305f\:679a\:3060\:3051\:3002\:679a\:306e\:9577\:3055 = $SlideTalkVideoLeadIn + \:58f0 + $SlideVoiceGap (\:539f\:7a3f\:306e\:7121\:3044\:679a\:306f 3 \:79d2)\:3002\:5408\:6210\:306f ffmpeg 1 \:56de (\:753b\:50cf\:306f <\:30c7\:30c3\:30ad>_slides/ \:3092\:63cf\:753b\:306e\:30cf\:30c3\:30b7\:30e5\:304c\:540c\:3058\:306a\:3089\:4f7f\:3044\:56de\:3059)\:3002\:96a3\:306b\:6642\:523b\:8868 <\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>.json (\:30c1\:30e3\:30d7\:30bf\:30fc\:306e\:5143) \:3092\:66f8\:304f\:3002opts: \"Output\" / \"Voice\" / \"Model\" / \"Live\" (Automatic = \:805e\:304f | \"Record\" | \"Fast\") / \"Parallel\" / \"Interactive\"\:3002\:623b\:308a\:5024 <|\"Status\" -> \"Done\", \"File\", \"Duration\", \"Slides\", \"Missing\" (\:58f0\:306e\:7121\:3044\:679a)|> \:304b\:3001\:9332\:97f3\:3092\:59cb\:3081\:305f\:3068\:304d\:306f <|\"Status\" -> \"Recording\", \"From\"|>\:3002 v1.73: \"Language\" -> \"en\" \:306a\:3069\:8a71\:3059\:8a00\:8a9e\:3068\:9055\:3046\:8a00\:8a9e\:3092\:6e21\:3059\:3068\:3001\:305d\:306e\:8a00\:8a9e\:306e\:7248 <\:30c7\:30c3\:30ad>_narrated_en.mp4 \:3092\:4f5c\:308b: \:30b9\:30e9\:30a4\:30c9\:306e\:6587\:3092\:305d\:306e\:8a00\:8a9e\:306b\:63cf\:3044\:305f\:753b\:50cf (<\:30c7\:30c3\:30ad>_slides_en/)\:3001\:539f\:7a3f\:306e\:305d\:306e\:8a00\:8a9e\:306e\:8a33\:306e\:8aad\:307f\:4e0a\:3052\:3001\:679a\:306e\:984c\:3082\:305d\:306e\:8a00\:8a9e\:3002\:8db3\:308a\:306a\:3044\:8a33 (\:30b9\:30e9\:30a4\:30c9\:306e\:6587\:30fb\:539f\:7a3f\:30fb\:52d5\:753b\:306e\:984c) \:304c\:3042\:308c\:3070\:3001\:5148\:306b\:8a33\:3059\:304b\:3092\:805e\:304f (\:8a33\:3059\:3068 <|\"Status\" -> \"Translating\"|> \:3092\:8fd4\:3057\:3001\:7d42\:308f\:3063\:305f\:3089\:3082\:3046\:4e00\:5ea6\:62bc\:3059)\:3002\:30ed\:30fc\:30ab\:30eb\:306e\:58f0\:304c\:305d\:306e\:8a00\:8a9e\:3092\:8a71\:305b\:306a\:3044\:3068\:304d\:306f realtime:$SlideVideoFastVoice \:3068 gpt-realtime \:3067\:4f5c\:308b\:3002";
+$SlideVideoLanguages::usage = "$SlideVideoLanguages \:306f\:767a\:8868\:30d1\:30ec\:30c3\:30c8\:306e\:300c\:52d5\:753b\:4f5c\:6210\:300d\:300cYouTube\:300d\:3067\:9078\:3079\:308b\:52d5\:753b\:306e\:8a00\:8a9e (v1.73)\:3002Automatic (\:65e2\:5b9a) = \:8a71\:3059\:8a00\:8a9e\:3068\:3001\:3082\:3046\:4e00\:3064 (\:8a71\:3059\:8a00\:8a9e\:304c\:82f1\:8a9e\:306a\:3089\:65e5\:672c\:8a9e\:3001\:305d\:308c\:4ee5\:5916\:306f\:82f1\:8a9e)\:3002{\"ja\"} \:306e\:3088\:3046\:306b 1 \:3064\:3060\:3051\:306b\:3059\:308b\:3068\:9078\:3076\:7a93\:3092\:51fa\:3055\:306a\:3044\:3002";
+$SlideVideoFastVoice::usage = "$SlideVideoFastVoice \:306f\:52d5\:753b\:3092 gpt-realtime \:3067\:901f\:304f\:4f5c\:308b\:3068\:304d\:306e\:58f0 (v1.73\:3001\:65e2\:5b9a \"marin\")\:3002GPT-Live \:5c02\:7528\:306e\:58f0 (harema \:306a\:3069) \:306e\:4ee3\:308f\:308a\:3068\:3001\:5225\:306e\:8a00\:8a9e\:306e\:7248\:3067\:30ed\:30fc\:30ab\:30eb\:306e\:58f0\:304c\:305d\:306e\:8a00\:8a9e\:3092\:8a71\:305b\:306a\:3044\:3068\:304d\:306b\:4f7f\:3046\:3002";
 SlideTalkVideoStatus::usage = "SlideTalkVideoStatus[] \:306f\:52d5\:753b\:3065\:304f\:308a\:306e\:72b6\:614b <|\"Recording\" (gpt-live-1 \:3067\:9332\:3063\:3066\:3044\:308b\:6700\:4e2d), \"Encoding\" (ffmpeg \:306e\:9032\:307f), \"Last\" (\:6700\:5f8c\:306e\:7d50\:679c)|> \:3092\:8fd4\:3059 (v1.59)\:3002";
 $SlideTalkVideoFrameRate::usage = "$SlideTalkVideoFrameRate \:306f\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b\:306e\:30d5\:30ec\:30fc\:30e0\:30ec\:30fc\:30c8 (\:65e2\:5b9a 30)\:3002";
 $SlideTalkVideoLeadIn::usage = "$SlideTalkVideoLeadIn \:306f\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b\:3067\:3001\:679a\:304c\:51fa\:3066\:304b\:3089\:58f0\:304c\:59cb\:307e\:308b\:307e\:3067\:306e\:79d2\:6570 (\:65e2\:5b9a 0.5)\:3002";
 $SlideTalkVideoTail::usage = "$SlideTalkVideoTail \:306f\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b\:306e\:6700\:5f8c\:306e\:679a\:306b\:8db3\:3059\:79d2\:6570 (\:65e2\:5b9a 1.5)\:3002";
 $SlideTalkVideoParallel::usage = "$SlideTalkVideoParallel \:306f gpt-realtime \:3067\:58f0\:3092\:4f5c\:308b\:3068\:304d\:306b\:4e26\:3079\:308b\:30bb\:30c3\:30b7\:30e7\:30f3\:306e\:6570 (\:65e2\:5b9a 3)\:3002";
 $SlideTalkVideoQuality::usage = "$SlideTalkVideoQuality \:306f\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b\:306e\:753b\:8cea (x264 \:306e CRF\:3001\:65e2\:5b9a 20\:3002\:5c0f\:3055\:3044\:307b\:3069\:9ad8\:753b\:8cea\:3067\:5927\:304d\:3044)\:3002";
-SlideYouTubeUpload::usage = "SlideYouTubeUpload[] / SlideYouTubeUpload[nb | deck.nb | video.mp4, opts] \:306f\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b\:3092 YouTube Data API v3 \:3067\:9650\:5b9a\:516c\:958b (unlisted) \:3067\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3059\:308b (v1.59\:3002\:767a\:8868\:30d1\:30ec\:30c3\:30c8\:306e\:300cYouTube\:300d)\:3002\:984c\:306f\:6307\:793a\:30bb\:30eb\:306e Title:\:3001\:8aac\:660e\:6b04\:306f\:96c6\:4f1a\:30fb\:65e5\:4ed8\:30fb\:8457\:8005\:3068\:3001\:6642\:523b\:8868 (<\:30c7\:30c3\:30ad>_narrated.json) \:304b\:3089\:4f5c\:308b\:679a\:3054\:3068\:306e\:30c1\:30e3\:30d7\:30bf\:30fc\:3002\:52d5\:753b\:304c\:7121\:3044 / \:30b9\:30e9\:30a4\:30c9\:304c\:52d5\:753b\:3088\:308a\:65b0\:3057\:3044\:3068\:304d\:306f\:4f5c\:308a\:76f4\:3059\:304b\:3092\:805e\:304f\:3002PrivacyLevel 0.5 \:4ee5\:4e0a\:306e\:767a\:8868\:3068\:3001\:975e\:516c\:958b (Private) \:3068\:5ba3\:8a00\:3057\:305f\:30ce\:30fc\:30c8\:306f\:4e0a\:3052\:306a\:3044\:3002\:4e0a\:3052\:308b\:524d\:306b\:5fc5\:305a\:78ba\:8a8d\:3059\:308b\:3002\:521d\:56de\:306f OAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8\:306e\:767b\:9332 (SlideYouTubeClient) \:3068\:30d6\:30e9\:30a6\:30b6\:3067\:306e\:8a31\:53ef (SlideYouTubeAuthorize)\:3002opts: \"File\" / \"Title\" / \"Description\" / \"Tags\" / \"Privacy\" (\:65e2\:5b9a $SlideYouTubePrivacy = \"unlisted\") / \"Category\" / \"Language\" / \"MadeForKids\" / \"Chapters\" / \"Interactive\" / \"Force\" (\:540c\:3058\:30d5\:30a1\:30a4\:30eb\:3092\:524d\:306b\:4e0a\:3052\:3066\:3044\:3066\:3082\:4e0a\:3052\:308b) / \"Method\" (v1.67: Automatic | \"API\" | \"Browser\"\:3001\:65e2\:5b9a $SlideYouTubeMethod)\:3002\:623b\:308a\:5024 <|\"Status\" -> \"Uploaded\", \"VideoId\", \"URL\", \"Privacy\", ...|>\:3002\:4e0a\:3052\:305f\:8a18\:9332\:306f <\:30c7\:30c3\:30ad>_narrated_youtube.json\:3002 v1.67: Google \:306e\:9ad8\:5ea6\:306a\:4fdd\:8b77\:6a5f\:80fd\:306e\:30a2\:30ab\:30a6\:30f3\:30c8\:306f API \:3092\:8a31\:53ef\:3067\:304d\:306a\:3044 (\:30a8\:30e9\:30fc 400: policy_enforced) \:306e\:3067\:300c\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b\:300d= YouTube Studio \:3067\:4eba\:304c\:4e0a\:3052\:3001\:984c\:30fb\:8aac\:660e\:30fb\:30bf\:30b0\:3092\:7528\:610f\:3057\:3066\:4e0a\:3052\:305f URL \:3092\:8a18\:9332\:3059\:308b (\:623b\:308a\:5024 <|\"Status\" -> \"Browser\"|>)\:3002";
+SlideYouTubeUpload::usage = "SlideYouTubeUpload[] / SlideYouTubeUpload[nb | deck.nb | video.mp4, opts] \:306f\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b\:3092 YouTube Data API v3 \:3067\:9650\:5b9a\:516c\:958b (unlisted) \:3067\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3059\:308b (v1.59\:3002\:767a\:8868\:30d1\:30ec\:30c3\:30c8\:306e\:300cYouTube\:300d)\:3002\:984c\:306f\:6307\:793a\:30bb\:30eb\:306e Title:\:3001\:8aac\:660e\:6b04\:306f\:96c6\:4f1a\:30fb\:65e5\:4ed8\:30fb\:8457\:8005\:3068\:3001\:6642\:523b\:8868 (<\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>.json) \:304b\:3089\:4f5c\:308b\:679a\:3054\:3068\:306e\:30c1\:30e3\:30d7\:30bf\:30fc\:3002\:52d5\:753b\:304c\:7121\:3044 / \:30b9\:30e9\:30a4\:30c9\:304c\:52d5\:753b\:3088\:308a\:65b0\:3057\:3044\:3068\:304d\:306f\:4f5c\:308a\:76f4\:3059\:304b\:3092\:805e\:304f\:3002PrivacyLevel 0.5 \:4ee5\:4e0a\:306e\:767a\:8868\:3068\:3001\:975e\:516c\:958b (Private) \:3068\:5ba3\:8a00\:3057\:305f\:30ce\:30fc\:30c8\:306f\:4e0a\:3052\:306a\:3044\:3002\:4e0a\:3052\:308b\:524d\:306b\:5fc5\:305a\:78ba\:8a8d\:3059\:308b\:3002\:521d\:56de\:306f OAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8\:306e\:767b\:9332 (SlideYouTubeClient) \:3068\:30d6\:30e9\:30a6\:30b6\:3067\:306e\:8a31\:53ef (SlideYouTubeAuthorize)\:3002opts: \"File\" / \"Title\" / \"Description\" / \"Tags\" / \"Privacy\" (\:65e2\:5b9a $SlideYouTubePrivacy = \"unlisted\") / \"Category\" / \"Language\" / \"MadeForKids\" / \"Chapters\" / \"Interactive\" / \"Force\" (\:540c\:3058\:30d5\:30a1\:30a4\:30eb\:3092\:524d\:306b\:4e0a\:3052\:3066\:3044\:3066\:3082\:4e0a\:3052\:308b) / \"Method\" (v1.67: Automatic | \"API\" | \"Browser\"\:3001\:65e2\:5b9a $SlideYouTubeMethod)\:3002\:623b\:308a\:5024 <|\"Status\" -> \"Uploaded\", \"VideoId\", \"URL\", \"Privacy\", ...|>\:3002\:4e0a\:3052\:305f\:8a18\:9332\:306f <\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>_youtube.json\:3002 v1.67: Google \:306e\:9ad8\:5ea6\:306a\:4fdd\:8b77\:6a5f\:80fd\:306e\:30a2\:30ab\:30a6\:30f3\:30c8\:306f API \:3092\:8a31\:53ef\:3067\:304d\:306a\:3044 (\:30a8\:30e9\:30fc 400: policy_enforced) \:306e\:3067\:300c\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b\:300d= YouTube Studio \:3067\:4eba\:304c\:4e0a\:3052\:3001\:984c\:30fb\:8aac\:660e\:30fb\:30bf\:30b0\:3092\:7528\:610f\:3057\:3066\:4e0a\:3052\:305f URL \:3092\:8a18\:9332\:3059\:308b (\:623b\:308a\:5024 <|\"Status\" -> \"Browser\"|>)\:3002 v1.73: \:30ce\:30fc\:30c8\:30d6\:30c3\:30af (\:307e\:305f\:306f\:30c7\:30c3\:30ad) \:3068 \"Language\" -> \"en\" \:306a\:3069\:8a71\:3059\:8a00\:8a9e\:3068\:9055\:3046\:8a00\:8a9e\:3092\:6e21\:3059\:3068\:3001\:305d\:306e\:8a00\:8a9e\:306e\:7248 (<\:30c7\:30c3\:30ad>_narrated_en.mp4\:3001\:7121\:3051\:308c\:3070 SlideTalkVideo[nb, \"Language\" -> \"en\"] \:3067\:4f5c\:308b) \:3092\:4e0a\:3052\:308b\:3002\:984c\:306f\:6307\:793a\:30bb\:30eb\:306e EnglishTitle: (\:82f1\:8a9e\:306e\:3068\:304d) \:304b\:8a33\:3057\:305f\:984c\:3001\:8aac\:660e\:6b04\:306e\:96c6\:4f1a\:30fb\:8457\:8005\:3082\:8a33\:3001\:5143\:306e\:8a00\:8a9e\:306e\:52d5\:753b\:3092\:4e0a\:3052\:3066\:3044\:308c\:3070\:305d\:306e URL \:3092\:8aac\:660e\:6b04\:306b\:66f8\:304f\:3002YouTube \:306e\:8a00\:8a9e (defaultLanguage) \:3082\:305d\:306e\:8a00\:8a9e\:3002\"File\" \:3092\:6e21\:3057\:305f\:3068\:304d\:306e \"Language\" \:306f YouTube \:306e\:8a00\:8a9e\:3060\:3051\:3002";
 SlideYouTubeClient::usage = "SlideYouTubeClient[] \:306f YouTube \:3078\:306e\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:306b\:4f7f\:3046 OAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8 (Google Cloud \:306e\:300cOAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8 ID\:300d\:3001\:7a2e\:985e\:306f\:300c\:30c6\:30ec\:30d3\:3068\:5165\:529b\:304c\:9650\:3089\:308c\:305f\:30c7\:30d0\:30a4\:30b9\:300d) \:306e ID \:3068\:30b7\:30fc\:30af\:30ec\:30c3\:30c8\:3092\:5c0b\:306d\:3066\:3001NBAccess \:7ba1\:8f44\:306e SystemCredential \:306b\:4fdd\:5b58\:3059\:308b\:3002SlideYouTubeClient[id, secret] / SlideYouTubeClient[File[\:30c0\:30a6\:30f3\:30ed\:30fc\:30c9\:3057\:305f JSON]] \:3067\:76f4\:63a5\:3001SlideYouTubeClient[None] \:3067\:524a\:9664 (v1.59)\:3002";
 SlideYouTubeClientQ::usage = "SlideYouTubeClientQ[] \:306f YouTube \:306e OAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8\:304c\:767b\:9332\:3055\:308c\:3066\:3044\:308b\:304b (\:5024\:306f\:8fd4\:3055\:306a\:3044)\:3002";
 SlideYouTubeAuthorize::usage = "SlideYouTubeAuthorize[] \:306f YouTube \:3078\:306e\:6295\:7a3f\:3092\:8a31\:53ef\:3057\:3066\:3082\:3089\:3046 (\:30c6\:30ec\:30d3\:5411\:3051\:306e\:30c7\:30d0\:30a4\:30b9\:30b3\:30fc\:30c9\:3002\:30d6\:30e9\:30a6\:30b6\:3067\:8868\:793a\:3055\:308c\:305f\:30b3\:30fc\:30c9\:3092\:5165\:308c\:308b\:3002\:30b9\:30b3\:30fc\:30d7 https://www.googleapis.com/auth/youtube)\:3002\:30ea\:30d5\:30ec\:30c3\:30b7\:30e5\:30c8\:30fc\:30af\:30f3\:306f SystemCredential \:306b\:4fdd\:5b58\:3057\:3001\:4ee5\:5f8c\:306f\:805e\:304b\:306a\:3044 (v1.59)\:3002opts: \"MaxWait\" (\:79d2) / \"OpenBrowser\"\:3002";
@@ -2111,6 +2118,8 @@ Options[SlideDeckImages] = {
   "IncludeInput" -> Automatic,      (* Automatic: \:56f3\:3092\:542b\:3080 Input \:306e\:307f\:6b8b\:3059 / True: \:5168\:90e8\:6b8b\:3059 *)
   "Verbose" -> False,
   "VideoMarker" -> False,           (* v1.69: True = \:52d5\:753b\:30bb\:30eb\:3092\:4e00\:8272\:306e\:77e9\:5f62\:3067\:63cf\:304f (\:5408\:6210\:306e\:4f4d\:7f6e\:3092\:6e2c\:308b) *)
+  (* v1.72: Automatic = \:6307\:793a\:30bb\:30eb\:306e SlideLanguage: / SecondaryLanguage: / <|"Slide" -> \:4e3b\:8a00\:8a9e, "Secondary" -> \:4f75\:8a18|> / None = \:8868\:793a\:306e\:307e\:307e *)
+  "Languages" -> Automatic,
   StyleDefinitions -> Automatic,
   Background -> White};
 
@@ -2226,13 +2235,16 @@ iRasterizeSlide[cells_List, opts_Association] := Module[
     iComposeCanvas[best, target, opts["Background"], "TopLeft", opts["Number"], False, margins]]];
 
 SlideDeckImages[source_ /; StringQ[source] || Head[source] === Notebook || Head[source] === NotebookObject, OptionsPattern[]] := Module[
-  {nb, data, slides, sel, target, sd, imgs},
+  {nb, data, slides, sel, target, sd, imgs, langs},
   (* \:66f8\:304d\:51fa\:3057\:306f\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:306e\:8868\:793a\:72b6\:614b\:3092\:5c0a\:91cd\:3059\:308b:
      \:6298\:308a\:305f\:305f\:307f\:3067\:96a0\:308c\:305f\:30bb\:30eb\:306f\:51fa\:3055\:306a\:3044 *)
   nb = iAsNotebook[source];
   data = If[Head[nb] === Notebook, iSlideSplit[nb, iFlattenVisibleCells], $Failed];
   If[data === $Failed, Return[$Failed]];
   slides = data["Slides"];
+  (* v1.72: \:30b9\:30e9\:30a4\:30c9\:306e\:4e3b\:8a00\:8a9e\:3068\:4f75\:8a18 (\:6307\:793a\:30bb\:30eb)\:3002\:8868\:793a\:306e\:307e\:307e\:306e\:3068\:304d\:306f\:4f55\:3082\:3057\:306a\:3044 *)
+  langs = Replace[OptionValue["Languages"], Automatic :> Quiet[iSWDeckLangSpecOf[nb]]];
+  If[AssociationQ[langs], slides = iSWLangViewApply[slides, langs]];
   sel = Flatten[{Range[Length[slides]][[OptionValue["Slides"]]]}];
   target = Replace[OptionValue[ImageSize], Automatic -> $SlideImageSize];
   sd = Replace[OptionValue[StyleDefinitions], Automatic :>
@@ -2275,18 +2287,37 @@ SlideDeckExportImages[source_ /; StringQ[source] || Head[source] === Notebook ||
   files];
 
 SlideDeckExportVideo::ext = "Sliden \:7528\:52d5\:753b\:306f .mp4 \:3067\:4fdd\:5b58\:3057\:3066\:304f\:3060\:3055\:3044: `1`";
+(* v1.72: \:672b\:5c3e\:306b\:8db3\:3059\:6700\:5f8c\:306e\:679a\:306e\:30d5\:30ec\:30fc\:30e0\:6570 (VRCRealtime_sliden.py \:306e _SLIDEN_TAIL_FRAMES \:3068\:540c\:3058\:5024) *)
+If[! ValueQ[$iSWSlidenTailFrames], $iSWSlidenTailFrames = 8];
 SlideDeckExportVideo::len = "Durations \:306e\:9577\:3055 `1` \:304c\:30b9\:30e9\:30a4\:30c9\:6570 `2` \:3068\:4e00\:81f4\:3057\:307e\:305b\:3093\:3002";
 
 Options[SlideDeckExportVideo] = Join[{
   "Durations" -> Automatic,   (* Automatic: Sliden \:4e92\:63db 1\:679a\:22521\:79d2 / \:79d2\:6570\:30ea\:30b9\:30c8 *)
   BitRate -> Automatic,       (* Automatic: $SlideVideoBitRate *)
-  FrameRate -> 30},
+  FrameRate -> 30,
+  (* v1.72: \:591a\:8a00\:8a9e Sliden \:30ef\:30fc\:30eb\:30c9\:7528\:3002{"ja", "en"} \:306a\:3069 = \:8a00\:8a9e\:3054\:3068\:306b\:63cf\:3044\:305f\:679a\:3092\:4e0a\:304b\:3089\:6bb5\:306b\:7a4d\:3080 (1920 x 1080k)\:3002None = 1 \:6bb5 *)
+  "Tracks" -> None},
   Options[SlideDeckImages]];
 
-SlideDeckExportVideo[nbfile_String, mp4file_String, opts : OptionsPattern[]] := Module[{imgs},
-  imgs = SlideDeckImages[nbfile, Sequence @@ FilterRules[{opts}, Options[SlideDeckImages]]];
-  If[imgs === $Failed, Return[$Failed]];
-  SlideDeckExportVideo[imgs, mp4file, opts]];
+SlideDeckExportVideo[nbfile_String, mp4file_String, opts : OptionsPattern[]] := Module[{imgs, tracks = OptionValue["Tracks"]},
+  imgs = If[ListQ[tracks] && Length[tracks] >= 2,
+    iSWTrackImages[nbfile, tracks, Sequence @@ FilterRules[{opts}, Options[SlideDeckImages]]],
+    SlideDeckImages[nbfile, Sequence @@ FilterRules[{opts}, Options[SlideDeckImages]]]];
+  If[! MatchQ[imgs, {__Image}], Return[$Failed]];
+  SlideDeckExportVideo[imgs, mp4file,
+    BitRate -> Replace[OptionValue[BitRate], Automatic :> If[ListQ[tracks] && Length[tracks] >= 2,
+      Length[tracks]*$SlideVideoBitRate, Automatic]],
+    Sequence @@ FilterRules[{opts}, Except["Tracks" | BitRate]]]];
+
+(* v1.72: \:6bb5\:91cd\:306d\:306e\:679a\:3002tracks = {\:8a00\:8a9e, ...} (\:4e0a\:304b\:3089)\:3002\:5404\:6bb5\:306f\:4e3b\:8a00\:8a9e = \:305d\:306e\:8a00\:8a9e\:30fb\:4f75\:8a18\:306a\:3057\:3067\:63cf\:304f *)
+iSWTrackImages[source_, tracks_List, opts : OptionsPattern[SlideDeckImages]] := Module[{codes, per, n},
+  codes = iSWLangOrNone /@ tracks;
+  If[! AllTrue[codes, StringQ], Return[$Failed]];
+  per = SlideDeckImages[source, "Languages" -> <|"Slide" -> #, "Secondary" -> None|>,
+      Sequence @@ FilterRules[{opts}, Except["Languages"]]] & /@ codes;
+  If[! AllTrue[per, MatchQ[#, {__Image}] &], Return[$Failed]];
+  n = Min[Length /@ per];
+  Table[ImageAssemble[List /@ (per[[All, i]])], {i, n}]];
 
 SlideDeckExportVideo[imgs : {__Image}, mp4file_String, OptionsPattern[]] := Module[
   {out = iResolvePath[mp4file], fr, durations, framespec, v, br},
@@ -2295,9 +2326,13 @@ SlideDeckExportVideo[imgs : {__Image}, mp4file_String, OptionsPattern[]] := Modu
   fr = OptionValue[FrameRate];
   durations = OptionValue["Durations"];
   framespec = If[durations === Automatic,
-    (* Sliden \:4e92\:63db: NotebookExtensions`slidenVideo \:3068\:540c\:3058 29+30n+\:672b\:5c3e\:91cd\:8907 *)
-    Prepend[Thread[Append[imgs[[2 ;;]], imgs[[-1]]] -> Quantity[fr, "Frames"]],
-      imgs[[1]] -> Quantity[fr - 1, "Frames"]],
+    (* Sliden \:4e92\:63db: \:5148\:982d 29 \:30d5\:30ec\:30fc\:30e0 + 1 \:679a 30 \:30d5\:30ec\:30fc\:30e0 + \:672b\:5c3e\:306b\:6700\:5f8c\:306e\:679a\:3092 $iSWSlidenTailFrames (v1.72: 8)\:3002
+       \:9577\:3055 = \:679a\:6570 + 0.23 \:79d2\:3002\:30da\:30fc\:30b8\:6570\:3092\:9577\:3055\:306e\:5207\:308a\:6368\:3066\:3067\:6570\:3048\:308b Sliden (v2.5) \:3067\:3082\:56db\:6368\:4e94\:5165\:3067\:6570\:3048\:308b
+       Sliden (NCG Gallery\:30012026-11-22 RapterLake \:306e\:5831\:544a) \:3067\:3082\:679a\:6570\:3069\:304a\:308a\:3002\:4ee5\:524d\:306e\:672b\:5c3e 30 \:30d5\:30ec\:30fc\:30e0
+       (\:9577\:3055 = \:679a\:6570 + 0.97 \:79d2) \:306f\:56db\:6368\:4e94\:5165\:306e Sliden \:3067\:6700\:5f8c\:306b 1 \:30da\:30fc\:30b8\:4f59\:3063\:305f *)
+    Join[{imgs[[1]] -> Quantity[fr - 1, "Frames"]},
+      Thread[imgs[[2 ;;]] -> Quantity[fr, "Frames"]],
+      {imgs[[-1]] -> Quantity[$iSWSlidenTailFrames, "Frames"]}],
     If[Length[durations] =!= Length[imgs],
       Message[SlideDeckExportVideo::len, Length[durations], Length[imgs]]; Return[$Failed]];
     Thread[imgs -> (Quantity[#, "Seconds"] & /@ durations)]];
@@ -2973,14 +3008,16 @@ iSWTRState[co_CellObject] := Module[{show = TrueQ[iSWTRGet[co, "showTranslation"
     True, "Stale"]];
 
 (* \:8a33\:3092\:51fa\:3059: \:3044\:307e\:306e\:539f\:6587 (\:66f8\:5f0f\:3054\:3068) \:3092\:6b8b\:3057\:3066\:8a33\:3092\:66f8\:304f *)
-iSWTRShowTranslation[co_CellObject, trIn_ : Automatic] := Module[{c = Quiet[NotebookRead[co]], orig, tr},
+iSWTRShowTranslation[co_CellObject, trIn_ : Automatic, lang_ : None] := Module[{c = Quiet[NotebookRead[co]], orig, tr},
   If[Head[c] =!= Cell, Return[$Failed]];
   If[TrueQ[iSWTRGet[co, "showTranslation"]] && trIn === Automatic, Return[True]];
   tr = If[StringQ[trIn], trIn, iSWTRString[co, "translation"]];
   If[! StringQ[tr] || StringTrim[tr] === "", Return[$Failed]];
   orig = iSWTRPlain[First[c]];
+  (* v1.72: \:8a33\:3057\:305f\:8a00\:8a9e\:3092\:6b8b\:3059 (\:66f8\:304d\:51fa\:3057\:306e\:8a00\:8a9e\:306e\:9078\:629e\:304c\:6587\:5b57\:7a2e\:306e\:63a8\:5b9a\:306b\:983c\:3089\:306a\:3044)\:3002lang None = \:524d\:306e\:8a18\:9332\:306e\:307e\:307e *)
   iSWTRWrite[co, iSWInlineTextData[tr],
-    {"mode" -> "translated", "translationSrc" -> orig, "translation" -> tr, "showTranslation" -> True, "cleanText" -> tr},
+    Join[{"mode" -> "translated", "translationSrc" -> orig, "translation" -> tr, "showTranslation" -> True, "cleanText" -> tr},
+      If[StringQ[lang], {"translationLanguage" -> lang}, {}]],
     {"SWOrigContent" -> Compress[First[c]]}]];
 
 (* \:539f\:6587\:3078\:623b\:3059: \:8a33\:3092\:624b\:3067\:76f4\:3057\:3066\:3044\:308c\:3070\:305d\:306e\:76f4\:3057\:3092\:8a33\:3068\:3057\:3066\:6b8b\:3059\:3002\:66f8\:5f0f\:3064\:304d\:306e\:539f\:6587\:304c\:3042\:308c\:3070\:305d\:308c\:3067\:623b\:3059 *)
@@ -3022,7 +3059,8 @@ iSWTranslateSlideTextNo[nb_, slideNo_, cont_] := Module[{cos, todo, ready, numbe
   cos = Select[cos, iSWTRText[#] =!= "" &];
   ready = Select[cos, iSWTRState[#] === "Original" &];
   todo = Select[cos, MemberQ[{"None", "Stale"}, iSWTRState[#]] &];
-  Scan[iSWTRShowTranslation, ready];
+  (* v1.72: \:767b\:9332\:304c\:8a33\:3092\:63c3\:3048\:308b\:3068\:304d ($iSWTranslateStoreOnly) \:306f\:8868\:793a\:3092\:5909\:3048\:306a\:3044 *)
+  If[! TrueQ[$iSWTranslateStoreOnly], Scan[iSWTRShowTranslation, ready]];
   If[todo === {},
     If[cont =!= None, cont[],
       iSWStatus[nb, If[cos === {}, iSL["\:7ffb\:8a33\:5bfe\:8c61\:304c\:3042\:308a\:307e\:305b\:3093", "Nothing to translate"],
@@ -3032,15 +3070,19 @@ iSWTranslateSlideTextNo[nb_, slideNo_, cont_] := Module[{cos, todo, ready, numbe
   If[! iSWRequireLLM[], Return[$Failed]];
   numbered = StringRiffle[MapIndexed["[" <> ToString[First[#2]] <> "] " <> StringReplace[iSWTRText[#1], "\n" -> "\\n"] &, todo], "\n"];
   meta = iSWDirectivesBlock[nb] <> iSWDictionaryBlock[nb];
-  prompt = iSWTranslatePrompt[numbered, $SlideTranslationLanguage, meta];
-  iSWStatus[nb, iSL["\:7ffb\:8a33\:4e2d: \:30b9\:30e9\:30a4\:30c9 " <> ToString[slideNo], "Translating slide " <> ToString[slideNo]]];
-  With[{nb2 = nb, tcos = todo, torigs = iSWTRText /@ todo, c = cont},
-    NBAccess`$NBLLMQueryFunc[prompt,
-      Function[resp, iSWApplyTranslate[nb2, tcos, torigs, resp, c]],
-      nb2, Fallback -> iSWFallback[]]]];
+  (* v1.72: \:8a33\:3059\:8a00\:8a9e\:306f\:6307\:793a\:30bb\:30eb\:306e SlideLanguage: / SecondaryLanguage: (\:5143\:306e\:8a00\:8a9e\:3068\:9055\:3046\:65b9)\:3001\:7121\:3051\:308c\:3070 $SlideTranslationLanguage *)
+  With[{tl = iSWSlideTransTarget[nb, StringRiffle[iSWTRText /@ todo, "\n"]]},
+    prompt = iSWTranslatePrompt[numbered, iSWSlideTransLangName[tl], meta];
+    iSWStatus[nb, iSL["\:7ffb\:8a33\:4e2d: \:30b9\:30e9\:30a4\:30c9 " <> ToString[slideNo], "Translating slide " <> ToString[slideNo]]];
+    With[{nb2 = nb, tcos = todo, torigs = iSWTRText /@ todo, c = cont, l2 = tl},
+      NBAccess`$NBLLMQueryFunc[prompt,
+        Function[resp, iSWApplyTranslate[nb2, tcos, torigs, resp, c, l2]],
+        nb2, Fallback -> iSWFallback[]]]]];
 
 (* \:5fdc\:7b54\:3092\:66f8\:304f\:3002\:5f85\:3064\:9593\:306b\:6d88\:3055\:308c\:305f\:30fb\:76f4\:3055\:308c\:305f\:30bb\:30eb\:306f\:66f8\:304b\:306a\:3044 *)
-iSWApplyTranslate[nb_, cos_List, origs_List, resp_, cont_] := Module[{assoc, n = 0},
+iSWApplyTranslate[nb_, cos_List, origs_List, resp_, cont_] := iSWApplyTranslate[nb, cos, origs, resp, cont, None];
+(* v1.72: lang = \:8a33\:3057\:305f\:8a00\:8a9e (TaggingRules \:306e translationLanguage \:306b\:6b8b\:3059)\:3002$iSWTranslateStoreOnly = True \:306a\:3089\:8868\:793a\:306f\:539f\:6587\:306e\:307e\:307e *)
+iSWApplyTranslate[nb_, cos_List, origs_List, resp_, cont_, lang_] := Module[{assoc, n = 0},
   If[! StringQ[resp] || StringStartsQ[resp, "Error"] || StringStartsQ[resp, "[ERROR]"],
     iSWStatus[nb, iSL["\:7ffb\:8a33\:30a8\:30e9\:30fc", "Translate error"]]; iSWStatusClearLater[nb];
     If[cont =!= None, cont[]];
@@ -3048,7 +3090,9 @@ iSWApplyTranslate[nb_, cos_List, origs_List, resp_, cont_] := Module[{assoc, n =
   assoc = iSWParseNumbered[resp];
   Do[
     If[KeyExistsQ[assoc, k] && StringTrim[assoc[k]] =!= "" && iSWTRText[cos[[k]]] === origs[[k]],
-      If[TrueQ[iSWTRShowTranslation[cos[[k]], StringTrim[assoc[k]]]], n++]],
+      If[TrueQ[If[TrueQ[$iSWTranslateStoreOnly],
+          iSWTRStoreTranslation[cos[[k]], StringTrim[assoc[k]], lang],
+          iSWTRShowTranslation[cos[[k]], StringTrim[assoc[k]], lang]]], n++]],
     {k, Length[cos]}];
   Quiet[NBAccess`NBInvalidateCellsCache[nb]];
   If[cont =!= None, cont[],
@@ -3129,6 +3173,169 @@ iSWSlidesShowTranslationQ[nb_NotebookObject] := With[{n = Length[iSWSlideRanges[
       Quiet[CurrentValue[#, {TaggingRules, "SWOrigText"}]] =!= "" &] ||
   (* v1.40: \:8a33\:306e\:56f3\:3092\:8868\:793a\:4e2d *)
   AnyTrue[Flatten[Table[iSWFigSlideCells[nb, i], {i, n}]], TrueQ[iSWTRGet[#, "showTranslation"]] &]];
+
+(* ===================== v1.72: \:30b9\:30e9\:30a4\:30c9\:306e\:8a00\:8a9e (\:4e3b\:8a00\:8a9e + \:5c0f\:3055\:3044\:5b57\:306e\:4f75\:8a18) =====================
+   \:6307\:793a\:30bb\:30eb\:306e SlideLanguage: (\:30b9\:30e9\:30a4\:30c9\:306e\:4e3b\:8a00\:8a9e) \:3068 SecondaryLanguage: (\:5c0f\:3055\:3044\:5b57\:3067\:4f75\:8a18\:3059\:308b\:8a00\:8a9e)\:3002
+   \:66f8\:304d\:51fa\:3057 (SlideDeckImages / mp4 / \:767b\:9332) \:306e\:3068\:304d\:3060\:3051\:30bb\:30eb\:3092\:5dee\:3057\:66ff\:3048\:3001\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:306e\:8868\:793a\:306f\:5909\:3048\:306a\:3044\:3002
+   \:82f1\:8a33 (v1.36) \:306e\:4fdd\:5b58\:5f62\:5f0f (TaggingRules "documentation" \:3068 "SWOrigContent" / "SWTransContent") \:304b\:3089\:3001
+   \:5404\:30bb\:30eb\:306e\:300c\:539f\:6587\:306e\:5074\:300d\:3068\:300c\:8a33\:306e\:5074\:300d\:3092\:53d6\:308a\:51fa\:3057\:3001\:8a00\:8a9e\:306e\:5408\:3046\:5074\:3092\:63cf\:304f\:3002\:3069\:3061\:3089\:3082\:672a\:6307\:5b9a\:306a\:3089\:4eca\:307e\:3067\:3069\:304a\:308a
+   (\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:306e\:8868\:793a\:306e\:307e\:307e) \:63cf\:304f\:3002\:97f3\:58f0\:306f Language:\:3001\:5b57\:5e55\:306f Subtitle: (\:3069\:3061\:3089\:3082\:5f93\:6765\:306e\:30ad\:30fc)\:3002
+   \:591a\:8a00\:8a9e Sliden \:30ef\:30fc\:30eb\:30c9 (MultiLangURL:) \:7528\:306b\:306f\:3001\:8a00\:8a9e\:3054\:3068\:306b\:63cf\:3044\:305f\:753b\:50cf\:3092\:4e0a\:304b\:3089\:6bb5\:306b\:7a4d\:3093\:3060 mp4 \:3092\:4f5c\:308b\:3002 *)
+If[! ValueQ[$SlideSecondaryMagnification], $SlideSecondaryMagnification = 0.6];
+If[! ValueQ[$SlideSecondaryColor], $SlideSecondaryColor = GrayLevel[0.38]];
+
+(* \:8a00\:8a9e\:306e\:66f8\:304d\:65b9 -> 2 \:6587\:5b57\:30b3\:30fc\:30c9\:3002\:7a7a\:30fb\:306a\:3057\:30fbnone \:306f None *)
+iSWLangOrNone[v_] := Module[{s = StringTrim[ToString[v]], c},
+  If[MemberQ[{"", "-", "\:306a\:3057", "\:7121\:3057", "off", "none", "None"}, s], Return[None]];
+  c = iSWTalkLangCode[s];
+  If[StringQ[c] && StringMatchQ[c, LetterCharacter ..] && StringLength[c] <= 3, c, None]];
+
+iSWDeckLangSpecFromMeta[meta_Association] := <|
+  "Slide" -> iSWLangOrNone[Lookup[meta, "SlideLanguage", None]],
+  "Secondary" -> iSWLangOrNone[Lookup[meta, "SecondaryLanguage", None]]|>;
+iSWDeckLangSpecFromMeta[_] := <|"Slide" -> None, "Secondary" -> None|>;
+
+iSWDeckMetaOf[nb_NotebookObject] := Join[iSWTalkStoredMeta[nb], iSWDirectiveMeta[nb]];
+iSWDeckMetaOf[nbExpr_Notebook] := Join[iSWTalkMetaFromNotebookExpr[nbExpr], iSWDirectiveMeta[nbExpr]];
+iSWDeckMetaOf[path_String] := With[{e = If[FileExistsQ[path], Quiet[iGetNotebook[path]], $Failed]},
+  If[Head[e] === Notebook, iSWDeckMetaOf[e], <||>]];
+iSWDeckMetaOf[_] := <||>;
+
+iSWDeckLangSpecOf[src_] := iSWDeckLangSpecFromMeta[iSWDeckMetaOf[src]];
+
+(* mp4 \:306e\:4f5c\:308a\:76f4\:3057\:306e\:5224\:5b9a\:306b\:4f7f\:3046\:9375 (\:8a00\:8a9e\:3092\:5909\:3048\:305f\:3089\:4f5c\:308a\:76f4\:3059)\:3002\:672a\:6307\:5b9a\:306f "-|-" *)
+iSWLangViewKey[spec_Association] := StringJoin[
+  Replace[Lookup[spec, "Slide", None], Except[_String] -> "-"], "|",
+  Replace[Lookup[spec, "Secondary", None], Except[_String] -> "-"]];
+iSWLangViewKey[_] := "-|-";
+
+(* ---- \:30bb\:30eb\:306e\:539f\:6587\:306e\:5074\:3068\:8a33\:306e\:5074 (Cell \:5f0f\:306e\:307e\:307e\:3002FE \:3092\:4f7f\:308f\:306a\:3044 = \:5225\:30d7\:30ed\:30bb\:30b9\:306e\:66f8\:304d\:51fa\:3057\:3067\:3082\:540c\:3058) ---- *)
+iSWLVOpts[c_Cell] := If[Length[c] >= 3, List @@ c[[3 ;;]], {}];
+iSWLVTagRules[c_Cell] := Replace[FirstCase[iSWLVOpts[c], (TaggingRules -> r_) :> r, {}, {1}],
+  {a_Association :> Normal[a], l_List :> l, _ -> {}}];
+iSWLVDoc[tr_List] := Replace[Lookup[tr, $iSWTransTag, {}], {a_Association :> Normal[a], l_List :> l, _ -> {}}];
+iSWLVUncompress[s_String] := With[{u = Quiet[Uncompress[s]]}, If[u === $Failed || u === Null, None, u]];
+iSWLVUncompress[_] := None;
+iSWLVLangOf[doc_List] := iSWLangOrNone[Lookup[doc, "translationLanguage", None]];
+
+(* \:8a33\:306e\:7121\:3044\:30bb\:30eb\:30fb\:539f\:6587\:3092\:76f4\:3057\:305f\:5f8c\:306e\:53e4\:3044\:8a33\:306f None *)
+iSWLVSides[c_Cell] := Module[{style, tr, doc, show, src, trans, cur, orig, tcont},
+  If[Length[c] < 2 || ! StringQ[c[[2]]], Return[None]];
+  style = c[[2]];
+  tr = iSWLVTagRules[c];
+  If[tr === {}, Return[None]];
+  doc = iSWLVDoc[tr];
+  show = TrueQ[Lookup[doc, "showTranslation", False]];
+  src = Lookup[doc, "translationSrc", None];
+  cur = First[c];
+  Which[
+    MemberQ[$iSWSlideTransStyles, style],
+      trans = Lookup[doc, "translation", None];
+      If[! StringQ[trans] || StringTrim[trans] === "" || ! StringQ[src] || StringTrim[src] === "", Return[None]];
+      If[show,
+        orig = With[{oc = iSWLVUncompress[Lookup[tr, "SWOrigContent", None]]},
+          If[oc =!= None && iSWTRPlain[oc] === StringTrim[src], oc, iSWInlineTextData[StringTrim[src]]]];
+        <|"Kind" -> "Text", "Show" -> True, "Orig" -> orig, "Trans" -> cur,
+          "OrigText" -> StringTrim[src], "TransText" -> iSWTRPlain[cur], "TransLang" -> iSWLVLangOf[doc]|>,
+        If[iSWTRPlain[cur] =!= StringTrim[src], Return[None]];
+        <|"Kind" -> "Text", "Show" -> False, "Orig" -> cur, "Trans" -> iSWInlineTextData[StringTrim[trans]],
+          "OrigText" -> StringTrim[src], "TransText" -> StringTrim[trans], "TransLang" -> iSWLVLangOf[doc]|>],
+    MemberQ[$iSWFigTransStyles, style] || iSWFigCodeCellQ[c],
+      If[show,
+        orig = iSWLVUncompress[Lookup[tr, "SWOrigContent", None]];
+        If[orig === None, Return[None]];
+        <|"Kind" -> "Figure", "Show" -> True, "Orig" -> orig, "Trans" -> cur, "TransLang" -> iSWLVLangOf[doc]|>,
+        tcont = iSWLVUncompress[Lookup[tr, "SWTransContent", None]];
+        If[tcont === None || ! StringQ[src] || iSWFigCellSig[c] =!= src, Return[None]];
+        <|"Kind" -> "Figure", "Show" -> False, "Orig" -> cur, "Trans" -> tcont, "TransLang" -> iSWLVLangOf[doc]|>],
+    True, None]];
+iSWLVSides[_] := None;
+
+iSWLVTextCellQ[c_] := MatchQ[c, Cell[_, s_String, ___] /; MemberQ[$iSWSlideTransStyles, s]] &&
+  FreeQ[Flatten[{FirstCase[iSWLVOpts[c], (CellTags -> t_) :> t, {}, {1}]}], "Citation"];
+
+(* \:4f75\:8a18: \:540c\:3058\:30bb\:30eb\:306e 2 \:884c\:76ee\:306b\:5c0f\:3055\:3044\:5b57\:30fb\:7070\:8272\:3067 (\:5225\:30bb\:30eb\:306b\:3059\:308b\:3068\:7e2e\:5c0f\:3067\:5de6\:306e\:4f59\:767d\:307e\:3067\:7e2e\:307f\:3001\:5b57\:4e0b\:3052\:304c\:305a\:308c\:308b\:30022026-11-22 \:5b9f\:6e2c) *)
+iSWLVParts[s_String] := {s};
+iSWLVParts[TextData[t_]] := Flatten[{t}];
+iSWLVParts[x_] := {Cell[x]};
+iSWLVCombine[main_, text_String] := TextData[Join[iSWLVParts[main], {"\n"},
+  Map[StyleBox[#, Magnification -> $SlideSecondaryMagnification, FontColor -> $SlideSecondaryColor] &,
+    iSWLVParts[iSWInlineTextData[StringTrim[text]]]]]];
+
+(* \:679a\:306e\:4e26\:3073 (\:30bb\:30eb\:306e\:5217\:306e\:5217) \:3092\:8a00\:8a9e\:306e\:6307\:5b9a\:3069\:304a\:308a\:306b\:5dee\:3057\:66ff\:3048\:308b\:3002
+   spec = <|"Slide" -> \:4e3b\:8a00\:8a9e | None, "Secondary" -> \:4f75\:8a18\:306e\:8a00\:8a9e | None|>\:3002None = \:8868\:793a\:306e\:307e\:307e / \:4f75\:8a18\:306a\:3057\:3002
+   \:7d50\:679c\:306e\:5185\:8a33\:306f $iSWLangViewLast (\:4e3b\:8a00\:8a9e\:306e\:8a33\:304c\:7121\:304b\:3063\:305f\:30bb\:30eb\:6570\:306a\:3069) *)
+$iSWLangViewLast = <||>;
+iSWLangViewApply[slides_List, spec_Association] := Module[
+  {prim = Lookup[spec, "Slide", None], sec = Lookup[spec, "Secondary", None], cells, sides, texts, ol, tl, recorded,
+   missP = 0, missS = 0, switched = 0, added = 0, out},
+  If[! StringQ[prim] && ! StringQ[sec], $iSWLangViewLast = <|"Spec" -> spec, "Applied" -> False|>; Return[slides]];
+  cells = Select[Flatten[slides], iSWLVTextCellQ[#] || MatchQ[#, Cell[_, s_String /; MemberQ[$iSWFigTransStyles, s], ___]] || iSWFigCodeCellQ[#] &];
+  sides = Select[iSWLVSides /@ cells, AssociationQ];
+  (* \:5143\:306e\:8a00\:8a9e: \:8a33\:306e\:3042\:308b\:30bb\:30eb\:306f\:539f\:6587\:3001\:7121\:3044\:30bb\:30eb\:306f\:4eca\:306e\:6587 *)
+  texts = Join[Lookup[Select[sides, #["Kind"] === "Text" &], "OrigText", {}],
+    iSWTRPlain[First[#]] & /@ Select[cells, iSWLVTextCellQ[#] && iSWLVSides[#] === None &]];
+  ol = iSWTextLang[StringRiffle[Take[Select[texts, StringQ[#] && # =!= "" &], UpTo[60]], "\n"]];
+  recorded = Cases[Lookup[sides, "TransLang", None], _String];
+  tl = Which[
+    recorded =!= {}, First[Commonest[recorded]],
+    Select[sides, #["Kind"] === "Text" &] =!= {},
+      iSWTextLang[StringRiffle[Take[Lookup[Select[sides, #["Kind"] === "Text" &], "TransText"], UpTo[60]], "\n"]],
+    True, None];
+  If[tl === ol, tl = None];
+  out = Map[Function[slide, Flatten[Map[Function[c,
+    Module[{s = iSWLVSides[c], cur, mainLang, main, secText = None},
+      If[! AssociationQ[s],
+        (* \:8a33\:306e\:7121\:3044\:30bb\:30eb: \:4e3b\:8a00\:8a9e / \:4f75\:8a18\:304c\:5143\:306e\:8a00\:8a9e\:3068\:9055\:3048\:3070\:300c\:8a33\:304c\:7121\:3044\:300d *)
+        If[iSWLVTextCellQ[c] && StringQ[prim] && prim =!= ol && iSWTRPlain[First[c]] =!= "", missP++];
+        If[iSWLVTextCellQ[c] && StringQ[sec] && sec =!= ol && iSWTRPlain[First[c]] =!= "", missS++];
+        {c},
+        cur = If[TrueQ[s["Show"]], tl, ol];
+        {main, mainLang} = Which[
+          StringQ[prim] && prim === tl, {s["Trans"], tl},
+          StringQ[prim] && prim === ol, {s["Orig"], ol},
+          True, (If[StringQ[prim] && prim =!= cur, missP++]; {First[c], cur})];
+        If[main =!= First[c], switched++];
+        If[s["Kind"] === "Text" && StringQ[sec] && sec =!= mainLang,
+          secText = Which[sec === tl, s["TransText"], sec === ol, s["OrigText"], True, missS++; None]];
+        {ReplacePart[c, 1 -> If[StringQ[secText] && StringTrim[secText] =!= "",
+          added++; iSWLVCombine[main, secText], main]]}]]],
+    slide], 1]], slides];
+  $iSWLangViewLast = <|"Spec" -> spec, "Applied" -> True, "Original" -> ol, "Translation" -> tl,
+    "Switched" -> switched, "SecondaryCells" -> added, "MissingPrimary" -> missP, "MissingSecondary" -> missS|>;
+  out];
+iSWLangViewApply[slides_, _] := slides;
+
+(* \:6307\:5b9a (\:4e3b\:8a00\:8a9e\:30fb\:4f75\:8a18) \:306e\:3046\:3061\:3001\:8a33\:304c\:8981\:308b\:8a00\:8a9e (\:5143\:306e\:8a00\:8a9e\:3068\:9055\:3046\:65b9)\:3002base = \:5143\:306e\:8a00\:8a9e *)
+iSWSlideLangNeeds[spec_Association, base_String] :=
+  DeleteDuplicates[Select[{Lookup[spec, "Slide", None], Lookup[spec, "Secondary", None]}, StringQ[#] && # =!= base &]];
+
+(* v1.72: \:30b9\:30e9\:30a4\:30c9\:306e\:82f1\:8a33\:306e\:8a33\:3059\:8a00\:8a9e\:3002\:30c7\:30c3\:30ad\:306b\:4e3b\:8a00\:8a9e\:30fb\:4f75\:8a18\:306e\:6307\:5b9a\:304c\:3042\:308a\:3001\:8a33\:3059\:6587\:306e\:8a00\:8a9e\:3068\:9055\:3048\:3070\:305d\:308c\:3002
+   \:7121\:3051\:308c\:3070\:5f93\:6765\:3069\:304a\:308a $SlideTranslationLanguage *)
+(* v1.73: \:5225\:306e\:8a00\:8a9e\:306e\:7248\:306e\:52d5\:753b\:306e\:305f\:3081\:306b\:8a33\:3092\:63c3\:3048\:3066\:3044\:308b\:9593\:306f\:3001\:305d\:306e\:8a00\:8a9e\:306b\:6c7a\:3081\:308b ($iSWSlideTransForce) *)
+If[! ValueQ[$iSWSlideTransForce], $iSWSlideTransForce = None];
+iSWSlideTransTarget[nb_NotebookObject, sample_String] := Module[{spec = Quiet[iSWDeckLangSpecOf[nb]], base, need, ml},
+  If[StringQ[$iSWSlideTransForce], Return[$iSWSlideTransForce]];
+  base = iSWTextLang[sample];
+  need = If[AssociationQ[spec], iSWSlideLangNeeds[spec, base], {}];
+  (* \:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:306e\:6bb5 (MultiLangTracks:) \:306e\:8a00\:8a9e\:3082 *)
+  If[need === {},
+    ml = Quiet[iSWMultiLangTracksFor[iSWDeckMetaOf[nb], None]];
+    If[MatchQ[ml, {___String}], need = Select[ml, # =!= base &]]];
+  If[need =!= {}, First[need], iSWLangOrNone[$SlideTranslationLanguage]]];
+iSWSlideTransTarget[_, _] := If[StringQ[$iSWSlideTransForce], $iSWSlideTransForce, iSWLangOrNone[$SlideTranslationLanguage]];
+iSWSlideTransLangName[code_String] := iSWTalkLangNameEn[code];
+iSWSlideTransLangName[_] := ToString[$SlideTranslationLanguage];
+
+(* \:8a33\:3092\:4fdd\:5b58\:3060\:3051\:3059\:308b (\:8868\:793a\:306f\:539f\:6587\:306e\:307e\:307e)\:3002\:767b\:9332\:304c\:8a33\:3092\:63c3\:3048\:308b\:3068\:304d\:7528 *)
+iSWTRStoreTranslation[co_CellObject, tr_String, lang_] := Module[{c = Quiet[NotebookRead[co]], orig},
+  If[Head[c] =!= Cell || StringTrim[tr] === "", Return[$Failed]];
+  If[TrueQ[iSWTRGet[co, "showTranslation"]], Return[True]];
+  orig = iSWTRPlain[First[c]];
+  iSWTRWrite[co, First[c],
+    Join[{"mode" -> "translated", "translationSrc" -> orig, "translation" -> StringTrim[tr], "showTranslation" -> False,
+     "cleanText" -> orig}, If[StringQ[lang], {"translationLanguage" -> lang}, {}]]]];
+If[! ValueQ[$iSWTranslateStoreOnly], $iSWTranslateStoreOnly = False];
 
 (* ---- v1.40: \:56f3 (Output / Print / Graphics \:30bb\:30eb = Mathematica \:3067\:63cf\:3044\:305f\:56f3\:3084\:8868) \:306e\:4e2d\:306e\:65e5\:672c\:8a9e\:3082\:8a33\:3057\:3066\:5207\:308a\:66ff\:3048\:308b ----
    \:56f3\:306e\:4e2d\:306e\:65e5\:672c\:8a9e\:306e\:6587\:5b57\:5217 (\:30e9\:30d9\:30eb\:30fb\:8868\:306e\:6587\:5b57\:3002\:30aa\:30d7\:30b7\:30e7\:30f3\:306e\:5024 = \:30d5\:30a9\:30f3\:30c8\:540d\:306a\:3069\:306f\:9664\:304f) \:3092 1 \:679a\:3076\:3093\:307e\:3068\:3081\:3066 LLM \:306b\:8a33\:3055\:305b\:3001
@@ -3763,14 +3970,16 @@ iSWExternalExport[deckFile_String, kind_String, outSpec_String, optsCode_String]
 
 (* \:4fdd\:5b58\:6e08\:307f\:306a\:3089\:5225\:30d7\:30ed\:30bb\:30b9\:3067\:66f8\:304d\:51fa\:3059 (FE \:3092\:5360\:6709\:3057\:306a\:3044)\:3002
    \:672a\:4fdd\:5b58\:30fb\:5916\:90e8\:5931\:6557\:6642\:306f\:5f93\:6765\:306e\:30a4\:30f3\:30d7\:30ed\:30bb\:30b9\:7d4c\:8def\:3078\:30d5\:30a9\:30fc\:30eb\:30d0\:30c3\:30af\:3059\:308b\:3002 *)
-iSWTryExternal[nb_, kind_String, outSpec_String] := Module[{src, r},
+iSWTryExternal[nb_, kind_String, outSpec_String] := iSWTryExternal[nb, kind, outSpec, ""];
+(* v1.73: optsCode = \:5b50\:306b\:6e21\:3059\:30aa\:30d7\:30b7\:30e7\:30f3\:306e\:5f0f (ASCII \:306e\:6587\:5b57\:5217\:3002\:4f8b "\"Languages\" -> <|...|>") *)
+iSWTryExternal[nb_, kind_String, outSpec_String, optsCode_String] := Module[{src, r},
   If[$SlideExportExternal === False || TrueQ[$iSWExternalBroken], Return[$Failed]];
   If[iSWUnsavedQ[nb], Return[$Failed]];
   src = iSWDeckSource[nb];
   If[!StringQ[src], Return[$Failed]];
   iSWStatus[nb, iSL["\:5225\:30d7\:30ed\:30bb\:30b9\:3067\:66f8\:304d\:51fa\:3057\:4e2d (FE \:306f\:64cd\:4f5c\:53ef\:80fd)...",
     "Exporting in a separate process (FE stays usable)..."]];
-  r = iSWExternalExport[src, kind, outSpec, ""];
+  r = iSWExternalExport[src, kind, outSpec, optsCode];
   (* \:5e2d\:67af\:6e07\:7b49\:3067\:5b50\:30d7\:30ed\:30bb\:30b9\:304c\:8d77\:304d\:306a\:3044\:74b0\:5883\:3067\:306f\:4ee5\:5f8c\:8a66\:3055\:306a\:3044 *)
   (* \:5b50\:304c\:30b9\:30af\:30ea\:30d7\:30c8\:3092\:8d70\:3089\:305b\:3066\:5931\:6557\:3057\:305f (\:30d1\:30b9\:30fb\:30c7\:30c3\:30ad\:306e\:554f\:984c) \:306a\:3089\:6b21\:3082\:8a66\:3059 (v1.50) *)
   If[r === $Failed && $SlideExportExternal === Automatic && ! TrueQ[$iSWExternalLastRan],
@@ -3811,7 +4020,7 @@ iSWExportVideoAction[nb_] := Module[{dir, base, imgs, out, ext, mp4},
   mp4 = FileNameJoin[{dir, base <> ".mp4"}];
   ext = iSWTryExternal[nb, "SlideDeckExportVideo", mp4];
   If[StringQ[ext],
-    Quiet[iSWRecordVideoDigest[Quiet[NotebookFileName[nb]]]];
+    Quiet[iSWRecordVideoDigest[Quiet[NotebookFileName[nb]], iSWLangViewKey[Quiet[iSWDeckLangSpecOf[nb]]]]];
     iSWStatus[nb, iSL["mp4 \:5b8c\:4e86 (\:5225\:30d7\:30ed\:30bb\:30b9): " <> FileNameTake[ext],
       "mp4 done (external): " <> FileNameTake[ext]]];
     iSWStatusClearLater[nb];
@@ -3825,7 +4034,7 @@ iSWExportVideoAction[nb_] := Module[{dir, base, imgs, out, ext, mp4},
     iSWStatus[nb, iSL["\:66f8\:304d\:51fa\:3057\:5931\:6557", "Export failed"]]; iSWStatusClearLater[nb];
     Return[$Failed]];
   out = SlideDeckExportVideo[imgs, mp4];
-  If[StringQ[out], Quiet[iSWRecordVideoDigest[Quiet[NotebookFileName[nb]]]]];
+  If[StringQ[out], Quiet[iSWRecordVideoDigest[Quiet[NotebookFileName[nb]], iSWLangViewKey[Quiet[iSWDeckLangSpecOf[nb]]]]]];
   iSWStatus[nb, If[StringQ[out], iSL["mp4 \:5b8c\:4e86: " <> FileNameTake[out], "mp4 done: " <> FileNameTake[out]],
     iSL["mp4 \:5931\:6557", "mp4 failed"]]];
   iSWStatusClearLater[nb];
@@ -4353,8 +4562,73 @@ iSWDeckRegisterCore[talk_Association, md_String, deckFileDefault_String, optRule
   posterTalk = iSWPosterTalkForRegistry[If[posterSrc === Automatic, deckFile, posterSrc],
     StringTrim[title], Lookup[talk, "Language", $Language]];
   If[AssociationQ[posterTalk], entry["PosterTalk"] = posterTalk];
+  (* v1.72: \:591a\:8a00\:8a9e Sliden \:30ef\:30fc\:30eb\:30c9\:7528\:306e\:6bb5\:91cd\:306d\:306e mp4 (MultiLangURL:) \:3068\:6bb5\:306e\:8a00\:8a9e *)
+  With[{ml = iSWMultiLangURLOf[talk]},
+    If[StringMatchQ[ml, ("http://" | "https://") ~~ __],
+      entry["MultiLangURL"] = ml;
+      entry["MultiLangTracks"] = iSWMultiLangTracksOf[talk]]];
+  (* v1.72: \:539f\:7a3f\:306f\:97f3\:58f0\:306e\:8a00\:8a9e (Language:) \:306e\:8a33\:3067\:3001\:5b57\:5e55 (Subtitle:) \:306e\:8a00\:8a9e\:306e\:6587\:3082\:6dfb\:3048\:308b\:3002VRChat \:306e\:767a\:8868\:304c\:3053\:308c\:3092\:8aad\:3080 *)
   SourceVault`SourceVaultSlideDeckRegister[entry,
-    KeyTake[talk, {"Title", "Language", "Opening", "Closing", "Slides"}]]];
+    KeyTake[iSWTalkForRegistry[talk], {"Title", "Language", "Opening", "Closing", "Slides",
+      "SpeechLanguage", "SourceLanguage", "SubtitleLanguage", "SlideLanguage", "SecondaryLanguage",
+      "OpeningSubtitle", "ClosingSubtitle"}]]];
+
+(* ---- v1.72: \:767b\:9332\:7c3f\:3078\:6e21\:3059\:539f\:7a3f\:306e\:8a00\:8a9e ----
+   \:97f3\:58f0\:306e\:8a00\:8a9e = \:6307\:793a\:30bb\:30eb\:306e Language: (\:7121\:3051\:308c\:3070\:5143\:306e\:539f\:7a3f\:306e\:8a00\:8a9e)\:3002\:305d\:306e\:8a00\:8a9e\:306e\:8a33\:30bb\:30eb\:304c\:3042\:308c\:3070\:305d\:308c\:3092 Text \:306b\:3001
+   \:7121\:3051\:308c\:3070\:5143\:306e\:539f\:7a3f\:306e\:307e\:307e (Missing)\:3002\:5b57\:5e55 = Subtitle: \:306e\:8a00\:8a9e (\:97f3\:58f0\:3068\:9055\:3046\:3068\:304d\:3060\:3051)\:3002\:5404\:679a\:306e "Subtitle"\:3002
+   \:5143\:306e\:539f\:7a3f\:306e\:8a00\:8a9e\:3068\:9055\:3046\:8a00\:8a9e\:3092\:8aad\:3080\:3068\:304d\:3060\:3051 Text \:304c\:5909\:308f\:308b (\:6307\:5b9a\:306e\:7121\:3044\:30c7\:30c3\:30ad\:306f\:4eca\:307e\:3067\:3069\:304a\:308a) *)
+iSWTalkForRegistry[talk_Association] := Module[{base, voice, sub, tr, pick, slides, op, cl},
+  base = iSWTalkBaseLang[talk];
+  voice = Replace[Lookup[talk, "SpeechLanguage", None], Except[_String] -> base];
+  sub = Replace[Lookup[talk, "SubtitleLanguage", None], Except[_String] -> None];
+  If[sub === voice, sub = None];
+  tr = Replace[Lookup[talk, "Translations", <||>], Except[_Association] -> <||>];
+  pick[lang_String, k_, raw_String] := Which[
+    StringTrim[raw] === "", "",
+    lang === base, raw,
+    True, With[{t = Lookup[Replace[Lookup[tr, lang, <||>], Except[_Association] -> <||>], k, None]},
+      If[AssociationQ[t] && StringQ[t["Text"]] && StringTrim[t["Text"]] =!= "", t["Text"], raw]]];
+  slides = Map[Function[s, Module[{k = Lookup[s, "Slide", None], raw = ToString[Lookup[s, "PreTalk", Lookup[s, "Text", ""]]], out = s},
+      If[IntegerQ[k] && voice =!= base && ! KeyExistsQ[s, "Video"], out["Text"] = pick[voice, k, raw]];
+      If[IntegerQ[k] && StringQ[sub], out["Subtitle"] = iSWVoicePlainText[pick[sub, k, raw]]];
+      out]],
+    Select[Lookup[talk, "Slides", {}], AssociationQ]];
+  op = ToString[Lookup[talk, "Opening", ""]]; cl = ToString[Lookup[talk, "Closing", ""]];
+  Join[talk, <|
+    "Slides" -> slides,
+    "Opening" -> pick[voice, 0, op],
+    "SpeechLanguage" -> voice, "SourceLanguage" -> base,
+    "SubtitleLanguage" -> Replace[sub, None -> ""],
+    "SlideLanguage" -> Replace[Lookup[talk, "SlideLanguage", None], Except[_String] -> ""],
+    "SecondaryLanguage" -> Replace[Lookup[talk, "SecondaryLanguage", None], Except[_String] -> ""],
+    "OpeningSubtitle" -> If[StringQ[sub], iSWVoicePlainText[pick[sub, 0, op]], ""],
+    "ClosingSubtitle" -> If[StringQ[sub], iSWVoicePlainText[cl], ""]|>]];
+
+(* \:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:306e\:6bb5\:306e\:8a00\:8a9e: MultiLangTracks: > {\:4e3b\:8a00\:8a9e (\:7121\:3051\:308c\:3070\:5143\:306e\:8a00\:8a9e), \:4f75\:8a18 (\:7121\:3051\:308c\:3070\:65e5\:82f1\:306e\:3082\:3046\:4e00\:65b9)} *)
+iSWMultiLangTracksOf[talk_Association] := Module[{t = Lookup[talk, "MultiLangTracks", None], p, s},
+  If[MatchQ[t, {_String, __String}], Return[t]];
+  p = Replace[Lookup[talk, "SlideLanguage", None], Except[_String] :> iSWTalkBaseLang[talk]];
+  s = Replace[Lookup[talk, "SecondaryLanguage", None], Except[_String] :> If[p === "ja", "en", "ja"]];
+  If[s === p, s = If[p === "ja", "en", "ja"]];
+  {p, s}];
+
+(* \:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:306e\:6bb5\:91cd\:306d\:306e mp4 \:306e URL: MultiLangURL: > (MultiLangTracks: \:304c\:3042\:308c\:3070) SlideURL: \:306e\:540d\:524d\:306b _multilang
+   (https://.../cn/38.mp4 -> https://.../cn/38_multilang.mp4)\:3002\:3069\:3061\:3089\:3082\:7121\:3051\:308c\:3070 ""\:3002talk \:3067\:3082\:6307\:793a\:30bb\:30eb\:306e\:30e1\:30bf\:3067\:3082\:3088\:3044 *)
+iSWMultiLangURLOf[talk_Association] := Module[{ml = StringTrim[ToString[Lookup[talk, "MultiLangURL", ""]]], su},
+  If[StringMatchQ[ml, ("http://" | "https://") ~~ __], Return[ml]];
+  su = StringTrim[ToString[Lookup[talk, "SlideURL", ""]]];
+  If[MatchQ[Lookup[talk, "MultiLangTracks", None], {_String, __String}] &&
+      StringMatchQ[su, RegularExpression["(?i)https?://.+\\.mp4"]],
+    StringReplace[su, RegularExpression["(?i)\\.mp4$"] -> "_multilang.mp4"], ""]];
+iSWMultiLangURLOf[_] := "";
+
+(* \:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:306e\:6bb5\:306e\:8a00\:8a9e (\:6bb5\:91cd\:306d\:306e mp4 \:3092\:4f5c\:308b\:3068\:304d\:3060\:3051\:3002\:4f5c\:3089\:306a\:3051\:308c\:3070 {}) *)
+iSWMultiLangTracksFor[meta_Association, talk_] := If[iSWMultiLangURLOf[meta] === "", {},
+  With[{t = Lookup[meta, "MultiLangTracks", None]},
+    Which[MatchQ[t, {_String, __String}], t,
+      AssociationQ[talk], iSWMultiLangTracksOf[talk],
+      True, iSWMultiLangTracksOf[Join[meta, <|"MultiLangTracks" -> None|>]]]]];
+iSWMultiLangTracksFor[_, _] := {};
 
 (* \:30dd\:30b9\:30bf\:30fc\:539f\:7a3f (\:524d\:7f6e\:304d = Opening\:3001\:679a\:3054\:3068 = Slides) \:3092\:767b\:9332\:7c3f\:306e\:539f\:7a3f\:306e\:5f62\:3078\:3002\:539f\:7a3f\:306e\:7121\:3044\:679a\:306f\:5165\:3089\:306a\:3044\:3002
    \:672c\:6587\:306f\:30dd\:30b9\:30bf\:30fc\:97f3\:58f0 (SlidePosterAudio) \:3068\:540c\:3058\:5e73\:6587 (iSWVoicePlainText)\:3002\:539f\:7a3f\:304c 1 \:3064\:3082\:7121\:3051\:308c\:3070 None (v1.63) *)
@@ -5232,12 +5506,21 @@ iSWVideoStaleQ[deckPath_String, mp4_String] := Module[{st, rec, cur},
     !iSWRenderCurrentQ[deckPath, Lookup[st, "VideoRenderVersion", 1]], True,
     True, !iSWDeckDigestMatchQ[deckPath, rec]]];
 
-iSWRecordVideoDigest[deck_] := Module[{d},
+iSWRecordVideoDigest[deck_] := iSWRecordVideoDigest[deck, Automatic];
+(* v1.72: langKey = \:305d\:306e mp4 \:3092\:63cf\:3044\:305f\:3068\:304d\:306e\:30b9\:30e9\:30a4\:30c9\:306e\:8a00\:8a9e\:306e\:9375 (iSWLangViewKey)\:3002Automatic = \:30c7\:30c3\:30ad\:306e\:30d5\:30a1\:30a4\:30eb\:304b\:3089 *)
+iSWRecordVideoDigest[deck_, langKey_] := Module[{d, k},
   If[!StringQ[deck] || !FileExistsQ[deck], Return[$Failed]];
   $iSWDeckDigestCache = KeyDrop[$iSWDeckDigestCache, deck];
   d = Quiet[iSWDeckDigest[deck]];
+  k = If[StringQ[langKey], langKey, Quiet[iSWLangViewKey[iSWDeckLangSpecOf[deck]]]];
   If[StringQ[d], iSWDeckStateWrite[deck,
-    <|"VideoSlidesDigest" -> d, "VideoRenderVersion" -> $iSWSlideRenderVersion|>], $Failed]];
+    <|"VideoSlidesDigest" -> d, "VideoRenderVersion" -> $iSWSlideRenderVersion,
+      "VideoLanguages" -> If[StringQ[k], k, "-|-"]|>], $Failed]];
+
+(* v1.72: \:8a18\:9332\:3057\:305f mp4 \:306e\:8a00\:8a9e\:3068\:4eca\:306e\:6307\:5b9a\:304c\:9055\:3048\:3070\:4f5c\:308a\:76f4\:3059 (\:8a18\:9332\:306e\:7121\:3044\:53e4\:3044 mp4 \:306f "-|-" = \:8868\:793a\:306e\:307e\:307e) *)
+iSWVideoLangStaleQ[deckPath_String, langKey_String] :=
+  Lookup[iSWDeckStateRead[deckPath], "VideoLanguages", "-|-"] =!= langKey;
+iSWVideoLangStaleQ[_, _] := False;
 
 (* \:65e2\:5b58\:30c7\:30c3\:30ad\:306e\:79fb\:884c\:7528\:3002\:8a18\:9332\:304c\:7121\:3044\:3068\:65e5\:4ed8\:6bd4\:8f03\:3078\:843d\:3061\:3001\:8cea\:7591\:5fdc\:7b54\:30bb\:30eb\:3092\:8db3\:3057\:305f\:3060\:3051\:3067
    1 \:56de\:3060\:3051 mp4 \:3092\:4f5c\:308a\:76f4\:3059\:3053\:3068\:306b\:306a\:308b\:3002\:898b\:305f\:76ee\:304c\:5408\:3063\:3066\:3044\:308b\:306e\:306a\:3089\:3053\:308c\:3067\:9000\:3051\:308b *)
@@ -5596,7 +5879,7 @@ iSWExportVideoForUpload[nb_NotebookObject] := Module[
     $iSWExternalLastError = None; $iSWExternalLastRan = False;
     ext = iSWTryExternal[nb, "SlideDeckExportVideo", mp4];
     If[StringQ[ext],
-      Quiet[iSWRecordVideoDigest[Quiet[NotebookFileName[nb]]]];
+      Quiet[iSWRecordVideoDigest[Quiet[NotebookFileName[nb]], iSWLangViewKey[Quiet[iSWDeckLangSpecOf[nb]]]]];
       Return[ext]];
     reason = "ExternalUnavailable"];
   exists = FileExistsQ[mp4];
@@ -5674,7 +5957,9 @@ SlideDeckUpload[src : Except[_Rule | _RuleDelayed], opts : OptionsPattern[]] := 
     True, None];
   (* \:30d5\:30a1\:30a4\:30eb\:65e5\:4ed8\:3067\:306f\:306a\:304f\:300c\:30b9\:30e9\:30a4\:30c9\:3068\:3057\:3066\:63cf\:304b\:308c\:308b\:30bb\:30eb\:306e\:4e26\:3073\:300d\:3067\:898b\:308b\:3002
      \:30c8\:30fc\:30af\:30fb\:8cea\:7591\:5fdc\:7b54\:30bb\:30eb\:3092\:76f4\:3057\:305f\:3060\:3051\:3067 mp4 \:3092\:4f5c\:308a\:76f4\:3055\:306a\:3044 (\:4e26\:3073\:9806\:306e\:5909\:66f4\:306f\:691c\:51fa\:3055\:308c\:308b) *)
-  staleQ = FileExistsQ[local] && StringQ[deckPath] && iSWVideoStaleQ[deckPath, local];
+  staleQ = FileExistsQ[local] && StringQ[deckPath] && (iSWVideoStaleQ[deckPath, local] ||
+    (* v1.72: \:30b9\:30e9\:30a4\:30c9\:306e\:8a00\:8a9e (\:4e3b\:8a00\:8a9e\:30fb\:4f75\:8a18) \:3092\:5909\:3048\:305f *)
+    (! isMp4Src && iSWVideoLangStaleQ[deckPath, iSWLangViewKey[Quiet[iSWDeckLangSpecOf[src]]]]));
   refreshed = False;
   If[!isMp4Src && OptionValue["ExportVideo"] =!= False &&
       (!FileExistsQ[local] || staleQ || OptionValue["ExportVideo"] === True),
@@ -5689,7 +5974,7 @@ SlideDeckUpload[src : Except[_Rule | _RuleDelayed], opts : OptionsPattern[]] := 
        \:53e4\:3044 mp4 \:3092\:300c\:6700\:65b0\:300d\:3068\:898b\:306a\:3057\:3066\:4ee5\:5f8c\:4f5c\:308a\:76f4\:3055\:306a\:304f\:306a\:308b *)
     If[StringQ[deckPath] && FileExistsQ[local] &&
         (was === None || Quiet[AbsoluteTime[FileDate[local]]] =!= was),
-      Quiet[iSWRecordVideoDigest[deckPath]]]];
+      Quiet[iSWRecordVideoDigest[deckPath, iSWLangViewKey[Quiet[iSWDeckLangSpecOf[src]]]]]]];
   If[!FileExistsQ[local],
     Return[Failure["SlideUploadFileMissing",
       <|"MessageTemplate" -> "Sliden \:7528 mp4 \:304c\:3042\:308a\:307e\:305b\:3093: " <> local <>
@@ -5754,11 +6039,147 @@ iSWRegisterUploadStep[res_, src_, talk_Association, upload_] := Module[{uurl, su
   purl = If[src === None, "", StringTrim[ToString[Lookup[talk, "PosterURL", ""]]]];
   (* mp4: SlideURL \:3068 Host: \:304c\:3042\:308b\:3068\:304d *)
   Which[
-    uurl =!= "" && surl =!= "", out = Append[out, "Upload" -> SlideDeckUpload[src, "UploadURL" -> uurl, "SlideURL" -> surl]],
+    uurl =!= "" && surl =!= "", out = Append[out, "Upload" -> SlideDeckUpload[src, "UploadURL" -> uurl, "SlideURL" -> surl,
+      (* v1.72: \:767b\:9332\:304c\:8a33\:3092\:63c3\:3048\:305f\:76f4\:5f8c\:306f\:4f5c\:308a\:76f4\:3059 (\:8a33\:306e\:4fdd\:5b58\:306f\:30bb\:30eb\:306e\:4e2d\:8eab\:3092\:5909\:3048\:306a\:3044\:306e\:3067\:5dee\:5206\:306e\:5224\:5b9a\:306b\:51fa\:306a\:3044) *)
+      "ExportVideo" -> If[TrueQ[$iSWRegisterForceVideo], True, Automatic]]],
     upload === True && purl === "", out = Append[out, "Upload" -> iSWUploadURLMissingFailure[]]];
+  (* v1.72: \:591a\:8a00\:8a9e Sliden \:30ef\:30fc\:30eb\:30c9\:7528\:306e\:6bb5\:91cd\:306d\:306e mp4 (MultiLangURL: \:3068 Host: \:304c\:3042\:308b\:3068\:304d) *)
+  If[src =!= None && uurl =!= "",
+    With[{mlu = Quiet[iSWMultiLangUploadStep[src, talk, uurl]]},
+      If[mlu =!= None, out = Append[out, "MultiLangUpload" -> mlu]]]];
+  $iSWRegisterForceVideo = False;
   (* \:30dd\:30b9\:30bf\:30fc: PosterURL: \:304c\:3042\:308b\:3068\:304d (\:914d\:7f6e\:5148\:306f PosterHost:\:3001\:7121\:3051\:308c\:3070 Host:) *)
   If[purl =!= "", out = Append[out, "PosterUpload" -> SlidePosterUpload[src, "PosterURL" -> purl]]];
   out];
+
+If[! ValueQ[$iSWRegisterForceVideo], $iSWRegisterForceVideo = False];
+
+(* ---- v1.72: \:591a\:8a00\:8a9e Sliden \:30ef\:30fc\:30eb\:30c9\:7528\:306e\:6bb5\:91cd\:306d\:306e mp4 ----
+   <deck>_multilang.mp4 = \:6bb5\:306e\:8a00\:8a9e\:3054\:3068\:306b\:63cf\:3044\:305f\:679a\:3092\:4e0a\:304b\:3089\:7a4d\:3093\:3060 1920 x (1080 x \:6bb5\:6570) \:306e mp4 (1 \:79d2 1 \:679a\:306f Sliden \:3068\:540c\:3058)\:3002
+   MultiLangURL: \:306e\:672b\:5c3e\:306e\:540d\:524d\:3067 Host: \:306b\:7f6e\:304f\:3002\:4f5c\:308a\:76f4\:3057\:306e\:5224\:5b9a\:306f\:6bb5\:306e\:8a00\:8a9e + \:679a\:306e digest (<deck>_state.json \:306e MultiLangKey) *)
+iSWMultiLangUploadStep[src_, talk_Association, uurl_String] := Module[
+  {ml, tracks, deckPath, mp4, key, st, stale, r},
+  ml = iSWMultiLangURLOf[talk];
+  If[! StringMatchQ[ml, ("http://" | "https://") ~~ __] || StringTrim[uurl] === "", Return[None]];
+  tracks = iSWMultiLangTracksOf[talk];
+  deckPath = Which[
+    Head[src] === NotebookObject, Replace[Quiet[NotebookFileName[src]], Except[_String] -> None],
+    StringQ[src] && FileExistsQ[src], src,
+    True, None];
+  If[! StringQ[deckPath],
+    Return[Failure["SlideMultiLangNoDeck", <|"MessageTemplate" ->
+      iSL["\:30c7\:30c3\:30ad\:304c\:4fdd\:5b58\:3055\:308c\:3066\:3044\:306a\:3044\:306e\:3067\:3001\:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:7528\:306e mp4 \:3092\:4f5c\:308c\:307e\:305b\:3093\:3002",
+        "The deck is not saved, so the multi-language mp4 cannot be made."]|>]]];
+  mp4 = FileNameJoin[{DirectoryName[deckPath], FileBaseName[deckPath] <> "_multilang.mp4"}];
+  key = StringRiffle[tracks, ","] <> "#" <> ToString[Quiet[iSWDeckDigest[deckPath]]] <> "#" <> ToString[$iSWSlideRenderVersion];
+  st = iSWDeckStateRead[deckPath];
+  stale = ! FileExistsQ[mp4] || Lookup[st, "MultiLangKey", ""] =!= key || TrueQ[$iSWRegisterForceVideo];
+  If[stale,
+    If[Head[src] === NotebookObject && iSWUnsavedQ[src],
+      Return[Failure["SlideVideoStale", <|"MessageTemplate" ->
+        iSL["\:30c7\:30c3\:30ad\:306b\:4fdd\:5b58\:3057\:3066\:3044\:306a\:3044\:5909\:66f4\:304c\:3042\:308b\:305f\:3081\:3001\:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:7528\:306e mp4 \:3092\:66f8\:304d\:51fa\:305b\:307e\:305b\:3093\:3002\:4fdd\:5b58\:3057\:3066\:304b\:3089\:3001\:3082\:3046\:4e00\:5ea6\:300c\:767b\:9332\:300d\:3092\:62bc\:3057\:3066\:304f\:3060\:3055\:3044\:3002",
+          "The deck has unsaved changes, so the multi-language mp4 cannot be exported. Save it and press Register again."],
+        "Reason" -> "Unsaved", "File" -> mp4, "Exists" -> FileExistsQ[mp4]|>]]];
+    If[Head[src] === NotebookObject,
+      iSWStatus[src, iSL["\:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:7528\:306e mp4 (" <> StringRiffle[tracks, " / "] <> ") \:3092\:5225\:30d7\:30ed\:30bb\:30b9\:3067\:66f8\:304d\:51fa\:3057\:4e2d...",
+        "Exporting the multi-language mp4 (" <> StringRiffle[tracks, " / "] <> ") in a separate process..."]]];
+    r = iSWExternalExport[deckPath, "SlideDeckExportVideo", mp4, "\"Tracks\" -> " <> iSWASCIIForm[tracks]];
+    If[! StringQ[r],
+      Return[Failure["SlideVideoStale", <|"MessageTemplate" ->
+        iSL["\:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:7528\:306e mp4 \:3092\:5225\:30d7\:30ed\:30bb\:30b9\:3067\:66f8\:304d\:51fa\:305b\:307e\:305b\:3093\:3067\:3057\:305f",
+          "The multi-language mp4 could not be exported in a separate process"] <>
+          If[StringQ[$iSWExternalLastError], ":\n" <> $iSWExternalLastError, iSL["\:3002", "."]],
+        "Reason" -> "ExternalUnavailable", "File" -> mp4, "Exists" -> FileExistsQ[mp4]|>]]];
+    iSWDeckStateWrite[deckPath, <|"MultiLangKey" -> key|>]];
+  r = SlideDeckUpload[mp4, "UploadURL" -> uurl, "SlideURL" -> ml, "ExportVideo" -> False, "Force" -> stale];
+  If[AssociationQ[r], Join[r, <|"Tracks" -> tracks|>], r]];
+
+(* ---- v1.72: \:767b\:9332\:306e\:524d\:306b\:3001\:8a00\:8a9e\:306e\:6307\:5b9a\:306b\:8db3\:308a\:306a\:3044\:8a33\:3092\:6570\:3048\:308b ----
+   \:30b9\:30e9\:30a4\:30c9: SlideLanguage: / SecondaryLanguage: \:306e\:3046\:3061\:5143\:306e\:8a00\:8a9e\:3068\:9055\:3046\:8a00\:8a9e (1 \:3064\:3002\:82f1\:8a33\:306e\:4fdd\:5b58\:5f62\:5f0f\:306f 1 \:30bb\:30eb 1 \:8a33) \:306e\:8a33\:304c\:7121\:3044\:30bb\:30eb\:3002
+   \:539f\:7a3f: Language: (\:97f3\:58f0) \:3068 Subtitle: (\:5b57\:5e55) \:306e\:3046\:3061\:5143\:306e\:539f\:7a3f\:306e\:8a00\:8a9e\:3068\:9055\:3046\:8a00\:8a9e\:306e\:8a33\:304c\:7121\:3044\:679a / \:53e4\:3044\:679a *)
+iSWRegisterLangLack[nb_NotebookObject] := Module[
+  {spec, talk, base, voice, sub, talkLangs, talkLack = <||>, n, cos, texts, slideBase, need, slideNos = {}, cells = 0, meta,
+   mlTracks},
+  (* \:8a00\:8a9e\:306e\:30ad\:30fc\:3092 1 \:3064\:3082\:66f8\:3044\:3066\:3044\:306a\:3044\:30c7\:30c3\:30ad\:306f\:6570\:3048\:306a\:3044 (\:767b\:9332\:306e\:305f\:3073\:306b\:539f\:7a3f\:3092\:8aad\:307f\:76f4\:3055\:306a\:3044) *)
+  meta = Quiet[iSWDeckMetaOf[nb]];
+  If[AssociationQ[meta] && ! AnyTrue[{"SlideLanguage", "SecondaryLanguage", "Language", "Subtitle"},
+      StringQ[iSWLangOrNone[Lookup[meta, #, None]]] &] && iSWMultiLangURLOf[meta] === "",
+    Return[<|"Spec" -> <|"Slide" -> None, "Secondary" -> None|>, "Voice" -> None, "Subtitle" -> None, "TalkBase" -> None,
+      "SlideBase" -> None, "SlideLang" -> None, "SlideNos" -> {}, "SlideCells" -> 0, "Talk" -> <||>,
+      "MultiLangURL" -> "", "MultiLangTracks" -> {}|>]];
+  spec = Quiet[iSWDeckLangSpecOf[nb]];
+  talk = Quiet[iSWTalkResolve[nb]];
+  (* \:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:306e\:6bb5: \:5143\:306e\:8a00\:8a9e\:3067\:306a\:3044\:6bb5\:306e\:8a33\:3082\:8981\:308b *)
+  mlTracks = Quiet[iSWMultiLangTracksFor[meta, talk]];
+  If[! MatchQ[mlTracks, {___String}], mlTracks = {}];
+  base = If[AssociationQ[talk], iSWTalkBaseLang[talk], "ja"];
+  voice = Quiet[iSWLangOrNone[Lookup[iSWDeckMetaOf[nb], "Language", None]]];
+  sub = Quiet[iSWSubtitleLanguage[nb]];
+  talkLangs = DeleteDuplicates[Select[{voice, sub}, StringQ[#] && # =!= base &]];
+  If[AssociationQ[talk],
+    Do[With[{p = iSWTalkLangPlan[talk, l]},
+        If[Union[p["Missing"], p["Stale"]] =!= {}, talkLack[l] = Union[p["Missing"], p["Stale"]]]],
+      {l, talkLangs}]];
+  need = None; slideBase = None;
+  If[AssociationQ[spec] && (StringQ[spec["Slide"]] || StringQ[spec["Secondary"]] || mlTracks =!= {}),
+    n = Length[iSWSlideRanges[nb]];
+    cos = Table[Select[iSWTRSlideCells[nb, i], iSWTRText[#] =!= "" &], {i, n}];
+    texts = Flatten[Map[With[{src = iSWTRString[#, "translationSrc"]}, If[StringQ[src] && src =!= "", src, iSWTRText[#]]] &, cos, {2}]];
+    slideBase = iSWTextLang[StringRiffle[Take[texts, UpTo[60]], "\n"]];
+    need = With[{nd = DeleteDuplicates[Join[iSWSlideLangNeeds[spec, slideBase], Select[mlTracks, # =!= slideBase &]]]},
+      If[nd === {}, None, First[nd]]];
+    If[StringQ[need],
+      Do[With[{lack = Select[cos[[i]], MemberQ[{"None", "Stale"}, iSWTRState[#]] && iSWTextLang[iSWTRText[#]] =!= need &]},
+          If[lack =!= {}, AppendTo[slideNos, i]; cells += Length[lack]]],
+        {i, n}]]];
+  <|"Spec" -> spec, "Voice" -> Replace[voice, None -> base], "Subtitle" -> sub, "TalkBase" -> base,
+    "SlideBase" -> slideBase, "SlideLang" -> need, "SlideNos" -> slideNos, "SlideCells" -> cells,
+    "Talk" -> talkLack, "MultiLangURL" -> Quiet[iSWMultiLangURLOf[meta]], "MultiLangTracks" -> mlTracks|>];
+
+iSWRegisterLangLackQ[l_Association] := l["SlideNos"] =!= {} || l["Talk"] =!= <||>;
+
+iSWRegisterLangLackText[l_Association] := StringRiffle[Join[
+  If[l["SlideNos"] =!= {},
+    {iSL["\:30b9\:30e9\:30a4\:30c9\:306e" <> iSWTalkLangName[l["SlideLang"]] <> "\:8a33: " <> ToString[Length[l["SlideNos"]]] <> " \:679a (" <> ToString[l["SlideCells"]] <> " \:30bb\:30eb)",
+      iSWTalkLangName[l["SlideLang"]] <> " slide translation: " <> ToString[Length[l["SlideNos"]]] <> " slides (" <> ToString[l["SlideCells"]] <> " cells)"]}, {}],
+  KeyValueMap[iSL["\:539f\:7a3f\:306e" <> iSWTalkLangName[#1] <> "\:8a33: " <> ToString[Length[#2]] <> " \:679a",
+    iSWTalkLangName[#1] <> " talk translation: " <> ToString[Length[#2]] <> " slides"] &, l["Talk"]]], "\n"];
+
+(* \:8a2d\:5b9a\:306e 1 \:884c (\:767b\:9332\:306e\:7d50\:679c\:306b\:51fa\:3059) *)
+iSWRegisterLangSummary[nb_NotebookObject] := Module[{spec = Quiet[iSWDeckLangSpecOf[nb]], voice, sub, meta, ml},
+  voice = SlideTalkLanguage[nb]; sub = Quiet[iSWSubtitleLanguage[nb]];
+  meta = Quiet[iSWDeckMetaOf[nb]];
+  ml = Quiet[iSWMultiLangTracksFor[meta, None]];
+  iSL["\:30b9\:30e9\:30a4\:30c9 ", "slides "] <> Replace[spec["Slide"], Except[_String] -> iSL["\:8868\:793a\:306e\:307e\:307e", "as shown"]] <>
+    If[StringQ[spec["Secondary"]], " + " <> spec["Secondary"] <> iSL[" (\:4f75\:8a18)", " (small)"], ""] <>
+    iSL[" / \:97f3\:58f0 ", " / voice "] <> ToString[voice] <>
+    If[StringQ[sub], iSL[" / \:5b57\:5e55 ", " / subtitles "] <> sub, ""] <>
+    If[MatchQ[ml, {_String, __String}],
+      iSL[" / \:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9 ", " / multi-language world "] <> StringRiffle[ml, " | "] <> " (" <> FileNameTake[iSWMultiLangURLOf[meta]] <> ")", ""]];
+
+(* \:8db3\:308a\:306a\:3044\:8a33\:3092\:4f5c\:308b: \:30b9\:30e9\:30a4\:30c9\:306e\:6587 (\:4fdd\:5b58\:3060\:3051\:3002\:8868\:793a\:306f\:5909\:3048\:306a\:3044) -> \:539f\:7a3f\:306e\:8a33\:3002\:7d42\:308f\:3063\:305f\:3089\:4fdd\:5b58 (\:59cb\:3081\:306b\:4fdd\:5b58\:6e08\:307f\:3060\:3063\:305f\:3068\:304d) \:3057\:3066\:77e5\:3089\:305b\:308b\:3002
+   mp4 \:306e\:66f8\:304d\:51fa\:3057\:306f\:9577\:3044\:306e\:3067\:3001LLM \:306e\:5fdc\:7b54\:306e\:4e2d (\:5272\:308a\:8fbc\:307f\:306e\:8a55\:4fa1) \:3067\:306f\:7d9a\:3051\:306a\:3044: \:3082\:3046\:4e00\:5ea6\:300c\:767b\:9332\:300d\:3092\:62bc\:3057\:3066\:3082\:3089\:3046 *)
+iSWRegisterTranslate[nb_NotebookObject, lack_Association] := Module[{wasSaved = ! iSWUnsavedQ[nb], slideNos = lack["SlideNos"], talkLangs = Keys[lack["Talk"]], finish, talkStep},
+  finish = Function[
+    $iSWTranslateStoreOnly = False;
+    $iSWRegisterForceVideo = True;
+    If[wasSaved, Quiet[NotebookSave[nb]]];
+    iSWStatus[nb, iSL["\:8a33\:3092\:4f5c\:308a\:307e\:3057\:305f\:3002\:3082\:3046\:4e00\:5ea6\:300c\:767b\:9332\:300d\:3092\:62bc\:3059\:3068\:3001\:3053\:306e\:8a00\:8a9e\:306e\:8a2d\:5b9a\:3067 mp4 \:3068\:767b\:9332\:7c3f\:3092\:66f4\:65b0\:3057\:307e\:3059",
+      "Translations are ready. Press Register again to update the mp4 and the registry with these language settings"]];
+    MessageDialog[iSL["\:8a33\:3092\:4f5c\:308a\:307e\:3057\:305f" <> If[wasSaved, " (\:30c7\:30c3\:30ad\:3092\:4fdd\:5b58\:3057\:307e\:3057\:305f)", " (\:30c7\:30c3\:30ad\:306f\:672a\:4fdd\:5b58\:3067\:3059\:3002\:4fdd\:5b58\:3057\:3066\:304b\:3089)"] <>
+        "\:3002\n\:3082\:3046\:4e00\:5ea6\:300c\:767b\:9332\:300d\:3092\:62bc\:3059\:3068\:3001\:3053\:306e\:8a2d\:5b9a\:3067 mp4 \:3068\:767b\:9332\:7c3f\:3092\:66f4\:65b0\:3057\:307e\:3059:\n" <> iSWRegisterLangSummary[nb],
+      "Translations are ready" <> If[wasSaved, " (the deck was saved)", " (the deck is unsaved: save it first)"] <>
+        ".\nPress Register again to update the mp4 and the registry with:\n" <> iSWRegisterLangSummary[nb]]]];
+  talkStep = Function[If[talkLangs === {}, finish[], SlideTalkTranslate[nb, talkLangs, "Then" -> finish]]];
+  If[slideNos === {}, talkStep[],
+    $iSWTranslateStoreOnly = True;
+    iSWRegisterSlideChain[nb, slideNos, 1, talkStep]]];
+
+iSWRegisterSlideChain[nb_, nos_List, i_Integer, then_] := If[i > Length[nos],
+  $iSWTranslateStoreOnly = False; then[],
+  iSWStatus[nb, iSL["\:30b9\:30e9\:30a4\:30c9\:306e\:8a33\:3092\:4f5c\:3063\:3066\:3044\:307e\:3059 " <> ToString[i] <> "/" <> ToString[Length[nos]] <> "\[Ellipsis]",
+    "Translating slides " <> ToString[i] <> "/" <> ToString[Length[nos]] <> "..."]];
+  iSWTranslateSlideTextNo[nb, nos[[i]], Function[iSWRegisterSlideChain[nb, nos, i + 1, then]]]];
 
 (* ===================== \:97f3\:58f0\:30d7\:30ec\:30bc\:30f3: \:8aad\:307f\:4e0a\:3052 + \:81ea\:52d5\:30da\:30fc\:30b8\:9001\:308a =====================
    <deck>_talk.md \:306e\:767a\:8868\:30b7\:30ca\:30ea\:30aa\:3092 SourceVault \:306e\:30ed\:30fc\:30ab\:30eb\:97f3\:58f0 (Piper) \:3067\:5408\:6210\:3057\:3001
@@ -5790,7 +6211,8 @@ $iSWLiveOnlyVoices = {"quartz", "ripple", "vesper", "willow", "stone", "gleam", 
   "harema", "shida", "noeul"};
 If[!ValueQ[$SlideVoiceProvider], $SlideVoiceProvider = Automatic];
 If[!ValueQ[$SlideVoiceModel], $SlideVoiceModel = Automatic];
-If[!ValueQ[$SlideVoiceDefaultModel], $SlideVoiceDefaultModel = "gpt-live-1"];
+(* v1.71 (2026-11-21): \:65e2\:5b9a\:3092 gpt-live-1.1 \:306b\:3002gpt-live-1 \:3067\:306f harema \:306e\:58f0\:306e\:9ad8\:3055\:304c\:4e0d\:5b89\:5b9a (\:7537\:58f0\:4e26\:307f\:306b\:4e0b\:304c\:308b) \:3060\:3063\:305f *)
+If[!ValueQ[$SlideVoiceDefaultModel], $SlideVoiceDefaultModel = "gpt-live-1.1"];
 If[!ValueQ[$SlideQuestionMode], $SlideQuestionMode = "QuestionTime"];
 If[!ValueQ[$SlideInterruptWords], $SlideInterruptWords = Automatic];
 If[!ValueQ[$SlideQuestionSeconds], $SlideQuestionSeconds = 3.];
@@ -5890,8 +6312,8 @@ iSWLiveVoiceMismatch[voice_, model_, hint_ : Automatic] := If[
   StringQ[voice] && iSWVoiceLiveOnlyQ[voice] && iSWVoiceModelAPI[model] =!= "Live",
   With[{v = iSWRealtimeVoiceOf[voice], m = ToString[model],
       h = Replace[hint, Except[{_String, _String}] -> {
-        "\:97f3\:58f0\:30e2\:30c7\:30eb\:3092 gpt-live-1 \:306b\:3059\:308b\:304b\:3001\:58f0\:3092 marin / cedar \:306a\:3069\:306b\:66ff\:3048\:3066\:304f\:3060\:3055\:3044\:3002",
-        "Switch the voice model to gpt-live-1, or choose a voice such as marin or cedar."}]},
+        "\:97f3\:58f0\:30e2\:30c7\:30eb\:3092 gpt-live-1.1 \:306b\:3059\:308b\:304b\:3001\:58f0\:3092 marin / cedar \:306a\:3069\:306b\:66ff\:3048\:3066\:304f\:3060\:3055\:3044\:3002",
+        "Switch the voice model to gpt-live-1.1, or choose a voice such as marin or cedar."}]},
     Failure["SlideVoiceLiveOnly", <|
       "MessageTemplate" -> iSL[
         "\:58f0\:300c" <> v <> "\:300d\:306f GPT-Live (gpt-live-*) \:5c02\:7528\:306e\:58f0\:3067\:3001" <> m <> " \:3067\:306f\:8a71\:305b\:307e\:305b\:3093\:3002" <> h[[1]],
@@ -5909,7 +6331,7 @@ iSWPlayRealtimeQ[] := $iSWPlayState["Engine"] === "Realtime";
    (Narrate / NarrationDone / slideRequest / askRequest) \:306f\:540c\:3058\:306a\:306e\:3067\:3001\:3053\:3053\:306f
    \:30e2\:30c7\:30eb\:3092\:9078\:3093\:3067 SourceVaultRealtimeStart \:306b\:6e21\:3059\:3060\:3051\:3002
    \:4e00\:89a7\:306f SourceVault_realtime \:306e\:767b\:9332\:7c3f\:304c\:6b63\:3002\:672a\:30ed\:30fc\:30c9\:3067\:3082\:9078\:3079\:308b\:3088\:3046\:65e2\:5b9a\:3092\:6301\:3064 *)
-$iSWVoiceModelFallback = <|"OpenAI" -> {"gpt-realtime-2.1", "gpt-realtime-2.1-mini", "gpt-live-1"}|>;
+$iSWVoiceModelFallback = <|"OpenAI" -> {"gpt-realtime-2.1", "gpt-realtime-2.1-mini", "gpt-live-1", "gpt-live-1.1"}|>;
 
 SlideVoiceModels[] := Module[{reg},
   reg = If[Length[DownValues[SourceVault`SourceVaultRealtimeModels]] > 0,
@@ -6330,7 +6752,11 @@ iSWVoicePlainText[x_] := iSWVoicePlainText[ToString[x]];
    _talk.md \:304c\:3042\:308c\:3070 front matter \:304c\:4e0d\:8db3\:5206\:3092\:88dc\:3046 (TaggingRules \:304c\:512a\:5148)\:3002 *)
 
 $iSWTalkMetaKeys = {"Id", "Title", "Aliases", "Event", "Author", "Date", "SlideURL",
-  "Language", "NarrationInstructions", "SecondsPerSlide", "PrivacyLevel", "UploadURL", "PosterURL", "PosterUploadURL", "Subtitle"};
+  "Language", "NarrationInstructions", "SecondsPerSlide", "PrivacyLevel", "UploadURL", "PosterURL", "PosterUploadURL", "Subtitle",
+  (* v1.72: \:30b9\:30e9\:30a4\:30c9\:306e\:4e3b\:8a00\:8a9e\:30fb\:5c0f\:3055\:3044\:5b57\:3067\:4f75\:8a18\:3059\:308b\:8a00\:8a9e\:30fb\:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:7528\:306e mp4 *)
+  "SlideLanguage", "SecondaryLanguage", "MultiLangURL", "MultiLangTracks",
+  (* v1.73: \:82f1\:8a9e\:306e\:7248\:306e\:52d5\:753b (YouTube) \:306e\:984c\:3002\:7121\:3051\:308c\:3070\:984c\:3092\:8a33\:3059 *)
+  "EnglishTitle"};
 
 (* ---- \:6307\:793a (Directive) \:30bb\:30eb\:306e Key: value \:884c (v1.18) ------------------------------
    \:30c7\:30c3\:30ad\:5148\:982d (\:524d\:7f6e\:304d) \:306e\:6307\:793a\:30bb\:30eb\:306b
@@ -6353,6 +6779,17 @@ $iSWDirectiveMetaKeyMap = <|
   "date" -> "Date", "language" -> "Language",
   (* v1.60: Subtitle: <lang> = subtitles in that language while speaking another (translation talk cells) *)
   "subtitle" -> "Subtitle", "subtitles" -> "Subtitle", "\:5b57\:5e55" -> "Subtitle",
+  (* v1.72: SlideLanguage: = \:30b9\:30e9\:30a4\:30c9\:306e\:4e3b\:8a00\:8a9e (\:5927\:304d\:3044\:5b57)\:3001SecondaryLanguage: = \:5c0f\:3055\:3044\:5b57\:3067\:4f75\:8a18\:3059\:308b\:8a00\:8a9e\:3002
+     \:97f3\:58f0\:306f Language:\:3001\:5b57\:5e55\:306f Subtitle: \:306e\:307e\:307e\:3002MultiLangURL: = \:591a\:8a00\:8a9e Sliden \:30ef\:30fc\:30eb\:30c9\:7528\:306e
+     \:6bb5\:91cd\:306d\:306e mp4 (\:8a00\:8a9e\:3054\:3068\:306e\:6bb5\:3092\:4e0a\:304b\:3089)\:3001MultiLangTracks: = \:305d\:306e\:6bb5\:306e\:8a00\:8a9e (\:65e2\:5b9a\:306f\:4e3b\:8a00\:8a9e\:3068\:4f75\:8a18\:306e\:8a00\:8a9e) *)
+  "slidelanguage" -> "SlideLanguage", "slidelang" -> "SlideLanguage", "primary" -> "SlideLanguage",
+  "primarylanguage" -> "SlideLanguage", "\:30b9\:30e9\:30a4\:30c9\:8a00\:8a9e" -> "SlideLanguage", "\:4e3b\:8a00\:8a9e" -> "SlideLanguage",
+  "secondarylanguage" -> "SecondaryLanguage", "secondary" -> "SecondaryLanguage",
+  "secondlanguage" -> "SecondaryLanguage", "\:4f75\:8a18" -> "SecondaryLanguage", "\:526f\:8a00\:8a9e" -> "SecondaryLanguage",
+  "multilangurl" -> "MultiLangURL", "multilang" -> "MultiLangURL",
+  "multilangtracks" -> "MultiLangTracks", "tracks" -> "MultiLangTracks",
+  (* v1.73: EnglishTitle: = \:82f1\:8a9e\:306e\:7248\:306e\:52d5\:753b\:306e\:984c (YouTube) *)
+  "englishtitle" -> "EnglishTitle", "titleen" -> "EnglishTitle", "\:82f1\:984c" -> "EnglishTitle", "\:82f1\:8a9e\:306e\:984c" -> "EnglishTitle",
   "narrationinstructions" -> "NarrationInstructions", "instructions" -> "NarrationInstructions",
   "secondsperslide" -> "SecondsPerSlide", "privacylevel" -> "PrivacyLevel",
   "id" -> "Id"|>;
@@ -6370,13 +6807,15 @@ iSWDirectiveTemplateText[] := StringJoin[
   (* v1.34: \:8aad\:307f\:4e0a\:3052\:306e\:8a00\:8a9e\:3002\:7a7a\:306a\:3089 $SlideTalkLanguage (Automatic = $Language) *)
   "Language: \n",
   (* v1.60: subtitles in another language than the one spoken (ja while speaking en etc.). Empty = the original talks when they differ *)
-  "Subtitle: \n\n",
+  "Subtitle: \n",
+  (* v1.72: \:30b9\:30e9\:30a4\:30c9\:306e\:4e3b\:8a00\:8a9e\:3068\:3001\:5c0f\:3055\:3044\:5b57\:3067\:4f75\:8a18\:3059\:308b\:8a00\:8a9e (\:7a7a = \:8868\:793a\:306e\:307e\:307e / \:4f75\:8a18\:306a\:3057) *)
+  "SlideLanguage: \n", "SecondaryLanguage: \n\n",
   iSL["\:3053\:3053\:306b LLM \:3078\:306e\:6307\:793a\:3092\:8a18\:8f09...", "Write LLM directives here..."]];
 
 (* \:96db\:5f62\:306e\:307e\:307e (\:7a7a / "..." \:3092\:542b\:3080 URL) \:306f\:300c\:66f8\:3044\:3066\:3044\:306a\:3044\:300d\:3068\:540c\:3058\:6271\:3044\:3002
    \:884c\:81ea\:4f53\:306f\:30e1\:30bf\:884c\:306a\:306e\:3067 LLM \:3078\:306e\:6307\:793a\:304b\:3089\:306f\:5f15\:304d\:7d9a\:304d\:53d6\:308a\:9664\:304f *)
 iSWDirectivePlaceholderQ[key_String, v_String] := StringTrim[v] === "" ||
-  (MemberQ[{"SlideURL", "UploadURL", "PosterURL", "PosterUploadURL"}, key] && StringContainsQ[v, "..."]);
+  (MemberQ[{"SlideURL", "UploadURL", "PosterURL", "PosterUploadURL", "MultiLangURL"}, key] && StringContainsQ[v, "..."]);
 
 (* 1 \:884c -> {\:6b63\:898f\:30ad\:30fc, \:5024}\:3002\:30e1\:30bf\:884c\:3067\:306a\:3051\:308c\:3070 None *)
 iSWDirectiveMetaLine[line_String] := Module[{m},
@@ -6389,6 +6828,10 @@ iSWDirectiveMetaLine[line_String] := Module[{m},
 iSWDirectiveMetaLine[_] := None;
 
 iSWDirectiveMetaValue["Aliases", v_String] := iTalkSplitAliases[v];
+(* v1.72: "ja, en" / "ja en" / "ja/en" -> {"ja", "en"} *)
+iSWDirectiveMetaValue["MultiLangTracks", v_String] := With[
+  {ls = Select[iSWLangOrNone /@ StringSplit[v, {",", "/", "\:3001", WhitespaceCharacter ..}], StringQ]},
+  If[ls === {}, None, DeleteDuplicates[ls]]];
 iSWDirectiveMetaValue["SecondsPerSlide" | "PrivacyLevel", v_String] :=
   With[{n = Quiet[Check[ToExpression[v], $Failed]]}, If[NumericQ[n], N[n], None]];
 iSWDirectiveMetaValue[_, v_String] := v;
@@ -6510,6 +6953,13 @@ iSWTalkFromCellsCore[src_, meta_Association, deckFile_String, fallbackTitle_Stri
       "PrivacyLevel" -> Lookup[meta, "PrivacyLevel", 0.],
       "UploadURL" -> Lookup[meta, "UploadURL", ""],
       "PosterURL" -> Lookup[meta, "PosterURL", ""], "PosterUploadURL" -> Lookup[meta, "PosterUploadURL", ""],
+      (* v1.72: \:8a00\:8a9e\:306e\:6307\:5b9a (\:672a\:6307\:5b9a\:306f None)\:3002SpeechLanguage = \:6307\:793a\:30bb\:30eb\:306b Language: \:3092\:66f8\:3044\:305f\:3068\:304d\:3060\:3051 *)
+      "SpeechLanguage" -> iSWLangOrNone[Lookup[meta, "Language", None]],
+      "SubtitleLanguage" -> iSWLangOrNone[Lookup[meta, "Subtitle", None]],
+      "SlideLanguage" -> iSWLangOrNone[Lookup[meta, "SlideLanguage", None]],
+      "SecondaryLanguage" -> iSWLangOrNone[Lookup[meta, "SecondaryLanguage", None]],
+      "MultiLangURL" -> Replace[Lookup[meta, "MultiLangURL", ""], Except[_String] -> ""],
+      "MultiLangTracks" -> Replace[Lookup[meta, "MultiLangTracks", None], Except[{__String}] -> None],
       "Opening" -> opening, "Closing" -> "",
       "Slides" -> slides,
       "Translations" -> translations,
@@ -6522,7 +6972,8 @@ $iSWTalkCellCache = <||>;
 
 iSWTalkFromCellsCached[path_String, meta_Association, deckFile_String, fallbackTitle_String] :=
   Module[{date, hash, entry, talk},
-    date = Quiet[FileDate[path]];
+    (* v1.73: \:65e5\:6642\:306f\:79d2\:307e\:3067\:306a\:306e\:3067\:3001\:540c\:3058\:79d2\:306b\:4fdd\:5b58\:3057\:76f4\:3057\:305f\:30c7\:30c3\:30ad\:3092\:898b\:5206\:3051\:308b\:305f\:3081\:5927\:304d\:3055\:3082\:898b\:308b *)
+    date = {Quiet[FileDate[path]], Quiet[FileByteCount[path]]};
     hash = Hash[{meta, deckFile}];
     entry = Lookup[$iSWTalkCellCache, path, None];
     If[AssociationQ[entry] && entry["Date"] === date && entry["Hash"] === hash,
@@ -7303,6 +7754,30 @@ iSWSlideTitles[nb_NotebookObject] := Module[{styles, cells, ranges, key, hit},
     {r, ranges}];
   $iSWTitleCache = <|Key[key] -> hit|>;
   hit];
+
+(* v1.73: \:679a\:306e\:984c\:3092 lang \:3067 (\:5225\:306e\:8a00\:8a9e\:306e\:7248\:306e\:52d5\:753b\:306e\:30c1\:30e3\:30d7\:30bf\:30fc)\:3002\:8a33\:304c\:3042\:308c\:3070\:8a33\:3001\:539f\:6587\:304c\:305d\:306e\:8a00\:8a9e\:306a\:3089\:539f\:6587\:3001\:3069\:3061\:3089\:3067\:3082\:306a\:3051\:308c\:3070\:4eca\:306e\:6587 *)
+iSWSlideTitlesLang[nb_NotebookObject, lang_String] := Module[{styles, cells, ranges},
+  cells = Cells[nb];
+  styles = iSWCellStyles[nb];
+  ranges = iSWSlideRanges[nb];
+  Table[
+    Module[{idx},
+      idx = SelectFirst[Range[r[[1]], Min[r[[2]], Length[styles]]],
+        MemberQ[{"Subsection", "Section", "Subsubsection", "Title", "Item"},
+          styles[[#]]] &, None];
+      If[idx === None, "",
+        With[{c = Quiet[NotebookRead[cells[[idx]]]]},
+          If[Head[c] === Cell, iSWCellTextIn[c, lang], ""]]]],
+    {r, ranges}]];
+
+iSWCellTextIn[c_Cell, lang_String] := Module[{s = Quiet[iSWLVSides[c]]},
+  Which[
+    ! AssociationQ[s] || s["Kind"] =!= "Text", iSWSlideCellText[c],
+    s["TransLang"] === lang, s["TransText"],
+    iSWTextLang[s["OrigText"]] === lang, s["OrigText"],
+    ! StringQ[s["TransLang"]] && iSWTextLang[s["TransText"]] === lang, s["TransText"],
+    True, iSWSlideCellText[c]]];
+iSWCellTextIn[_, _] := "";
 
 SlideTitles[] := With[{nb = iSWResolveTargetNb[]},
   If[Head[nb] === NotebookObject, SlideTitles[nb], {}]];
@@ -8940,7 +9415,24 @@ iSWQAOverviewAction[nb_] := Module[{data, view, st, chg, summary},
       "Text"]},
     WindowTitle -> "Slide QA", WindowSize -> {900, 620}]];
 
-iSWTalkRegisterAction[nb_] := Module[{res, up, note, head, qa, pnote},
+iSWTalkRegisterAction[nb_] := Module[{res, up, note, head, qa, pnote, lack, choice, mlnote},
+  (* v1.72: \:6307\:793a\:30bb\:30eb\:306e\:8a00\:8a9e\:306e\:8a2d\:5b9a (SlideLanguage: / SecondaryLanguage: / Language: / Subtitle:) \:306b\:8db3\:308a\:306a\:3044\:8a33\:304c\:3042\:308c\:3070\:3001
+     \:8a33\:3057\:3066\:304b\:3089\:767b\:9332\:3059\:308b\:304b\:3092\:805e\:304f (\:8a33\:306f\:975e\:540c\:671f\:3002\:7d42\:308f\:3063\:305f\:3089\:3082\:3046\:4e00\:5ea6\:300c\:767b\:9332\:300d) *)
+  lack = Quiet[iSWRegisterLangLack[nb]];
+  If[AssociationQ[lack] && iSWRegisterLangLackQ[lack],
+    choice = If[! iSWLLMReadyQ[], "Register",
+      ChoiceDialog[
+        iSL["\:3053\:306e\:30c7\:30c3\:30ad\:306e\:8a00\:8a9e\:306e\:8a2d\:5b9a (", "This deck's language settings ("] <> iSWRegisterLangSummary[nb] <>
+          iSL[") \:306b\:8db3\:308a\:306a\:3044\:8a33\:304c\:3042\:308a\:307e\:3059:\n", ") lack translations:\n"] <> iSWRegisterLangLackText[lack] <>
+          iSL["\n\n\:8a33\:306e\:7121\:3044\:3068\:3053\:308d\:306f\:5143\:306e\:8a00\:8a9e\:306e\:307e\:307e\:767b\:9332\:3057\:307e\:3059\:3002",
+            "\n\nWhat has no translation is registered in the original language."],
+        {iSL["\:8a33\:3092\:4f5c\:308b (\:7d42\:308f\:3063\:305f\:3089\:3082\:3046\:4e00\:5ea6\:300c\:767b\:9332\:300d)", "Translate (then press Register again)"] -> "Translate",
+         iSL["\:3053\:306e\:307e\:307e\:767b\:9332", "Register as is"] -> "Register",
+         iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"}]];
+    Switch[choice,
+      "Translate", Return[iSWRegisterTranslate[nb, lack]],
+      "Register", Null,
+      _, Return[$Failed]]];
   iSWStatus[nb, iSL["\:767b\:9332\:30fbQA\:30fbmp4 \:3092\:66f4\:65b0\:4e2d (\:5909\:308f\:3063\:305f\:5206\:3060\:3051)...",
     "Updating registry, QA and mp4 (only what changed)..."]];
   res = SlideDeckRegister[nb];
@@ -8977,10 +9469,21 @@ iSWTalkRegisterAction[nb_] := Module[{res, up, note, head, qa, pnote},
       "(unsaved: mp4 staleness judged from the saved file)  "] <> qa, qa];
   pnote = iSWPosterUploadNote[Lookup[res, "PosterUpload", None]];
   If[up === None && Lookup[res, "PosterUpload", None] =!= None, note = ""];
+  (* v1.72: \:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:7528\:306e mp4 \:3068\:8a00\:8a9e\:306e\:8a2d\:5b9a *)
+  mlnote = With[{ml = Lookup[res, "MultiLangUpload", None]},
+    Which[
+      ml === None, "",
+      FailureQ[ml], iSL["  \:591a\:8a00\:8a9e mp4 \:306f\:66f4\:65b0\:305b\:305a", "  multi-language mp4 NOT updated"],
+      Lookup[ml, "Status", ""] === "Unchanged", iSL["  \:591a\:8a00\:8a9e mp4 \:306f\:914d\:4fe1\:6e08\:307f", "  multi-language mp4 unchanged"],
+      True, iSL["  \:591a\:8a00\:8a9e mp4 (", "  multi-language mp4 ("] <> StringRiffle[Lookup[ml, "Tracks", {}], "/"] <> iSL[") \:3092\:914d\:7f6e", ") uploaded"]]];
   head = iSWRegisterHeadline[res];
   iSWStatus[nb, head <> ToString[Lookup[res, "Title", "?"]] <> " -> " <>
-    With[{u = ToString[Lookup[res, "SlideURL", ""]]}, If[StringTrim[u] === "", ToString[Lookup[res, "PosterURL", "?"]], u]] <> "  " <> qa <> note <> pnote];
+    With[{u = ToString[Lookup[res, "SlideURL", ""]]}, If[StringTrim[u] === "", ToString[Lookup[res, "PosterURL", "?"]], u]] <> "  " <> qa <> note <> pnote <> mlnote <>
+    "  [" <> Quiet[iSWRegisterLangSummary[nb]] <> "]"];
   iSWStatusClearLater[nb];
+  With[{ml = Lookup[res, "MultiLangUpload", None]},
+    If[FailureQ[ml], MessageDialog[iSL["\:767b\:9332\:7c3f\:3078\:306e\:767b\:9332\:306f\:5b8c\:4e86\:3057\:307e\:3057\:305f\:304c\:3001\:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:7528\:306e mp4 \:306f\:66f4\:65b0\:3057\:3066\:3044\:307e\:305b\:3093:\n",
+      "Registered, but the multi-language mp4 was not updated:\n"] <> Lookup[Last[ml], "MessageTemplate", ToString[ml]]]]];
   If[FailureQ[up],
     MessageDialog[If[First[up] === "SlideVideoStale",
         iSL["\:767b\:9332\:7c3f\:3078\:306e\:767b\:9332\:306f\:5b8c\:4e86\:3057\:307e\:3057\:305f\:304c\:3001mp4 \:306f\:66f4\:65b0\:3057\:3066\:3044\:307e\:305b\:3093:\n",
@@ -9363,7 +9866,7 @@ SlideToggleMic[OptionsPattern[]] := iSWToggleMic[TrueQ[OptionValue["Quiet"]]];
 
 (* ===================== v1.59: \:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b (\:9332\:753b) \:3068 YouTube \:306e\:9650\:5b9a\:516c\:958b =====================
    \:767a\:8868\:30d1\:30ec\:30c3\:30c8\:306e\:300c\:52d5\:753b\:4f5c\:6210\:300d= SlideTalkVideo: \:767a\:8868\:306e\:8a2d\:5b9a\:3067\:9078\:3093\:3060\:58f0 (\:767a\:8868\:30dc\:30a4\:30b9 + \:97f3\:58f0\:30e2\:30c7\:30eb) \:3067\:539f\:7a3f\:3092
-   \:8aad\:3093\:3060\:97f3\:58f0\:3068\:30b9\:30e9\:30a4\:30c9\:306e\:753b\:50cf\:3092\:5408\:308f\:305b\:3066 <deck>_narrated.mp4 \:3092\:4f5c\:308b\:3002\:539f\:7a3f\:306f\:30e9\:30a4\:30d6\:306e\:518d\:751f\:3068\:540c\:3058\:3082\:306e
+   \:8aad\:3093\:3060\:97f3\:58f0\:3068\:30b9\:30e9\:30a4\:30c9\:306e\:753b\:50cf\:3092\:5408\:308f\:305b\:3066 <deck>_narrated_<lang>.mp4 \:3092\:4f5c\:308b\:3002\:539f\:7a3f\:306f\:30e9\:30a4\:30d6\:306e\:518d\:751f\:3068\:540c\:3058\:3082\:306e
    (\:8a71\:3059\:8a00\:8a9e\:306e\:8a33\:3001\:7121\:3051\:308c\:3070\:5143\:306e\:539f\:7a3f\:3002\:30dd\:30b9\:30bf\:30fc\:539f\:7a3f\:306e\:30e2\:30fc\:30c9\:306a\:3089\:30dd\:30b9\:30bf\:30fc\:539f\:7a3f\:306e\:679a\:3060\:3051) \:3067\:3001\:8aad\:307f\:306e\:8f9e\:66f8\:3082\:5f53\:3066\:308b\:3002
      \:30ed\:30fc\:30ab\:30eb\:306e\:58f0 (Piper / AivisSpeech): \:5408\:6210\:3057\:305f wav (<deck>_voice/\:3001\:518d\:751f\:3068\:540c\:3058\:30ad\:30e3\:30c3\:30b7\:30e5) \:3092\:4f7f\:3046\:3002\:518d\:751f\:3057\:306a\:3044\:3002
      realtime: \:306e\:58f0 + gpt-realtime-*: SourceVaultRealtimeRender \:304c\:518d\:751f\:305b\:305a\:306b wav \:3078\:66f8\:304f (\:5b9f\:6642\:9593\:3088\:308a\:901f\:304f\:3001
@@ -9414,9 +9917,43 @@ iSWVideoFastModel[] := SelectFirst[Lookup[SlideVoiceModels[], iSWVoiceProvider[]
 iSWVideoVoiceKey[voice_String, model_] :=
   If[iSWVoiceRealtimeQ[voice], "rt-" <> ToString[model] <> "-" <> iSWRealtimeVoiceOf[voice], voice];
 
-iSWVideoOutput[nb_] := Module[{dir, base},
+(* v1.73: \:8aad\:307f\:4e0a\:3052\:52d5\:753b\:306f\:8a00\:8a9e\:3054\:3068\:306b <\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>.mp4 (ja / en ...)\:3002\:540d\:524d\:306b\:5fc5\:305a\:4f55\:8a9e\:3067\:8aad\:3093\:3060\:304b\:3092\:51fa\:3059
+   (2026-11-23 \:6240\:6709\:8005: \:82f1\:8a9e\:3092\:9078\:3093\:3060\:306e\:306b\:3001\:8a00\:8a9e\:306e\:7121\:3044\:540d\:524d\:306e _narrated.mp4 = \:65e5\:672c\:8a9e\:306e\:52d5\:753b\:3092\:51fa\:3057\:3066\:6df7\:4e71\:3057\:305f)\:3002
+   lang \:304c\:6587\:5b57\:5217\:3067\:306a\:3051\:308c\:3070\:8a71\:3059\:8a00\:8a9e\:3002v1.72 \:307e\:3067\:306e <\:30c7\:30c3\:30ad>_narrated.mp4 \:306f iSWVideoMigrateLegacy \:304c\:8a00\:8a9e\:4ed8\:304d\:306e\:540d\:524d\:3078\:79fb\:3059 *)
+iSWVideoOutput[nb_] := iSWVideoOutput[nb, Automatic];
+iSWVideoOutput[nb_, lang_] := Module[{dir, base},
   {dir, base} = iSWDeckBaseName[nb];
-  FileNameJoin[{dir, base <> "_narrated.mp4"}]];
+  FileNameJoin[{dir, base <> "_narrated_" <> If[StringQ[lang], lang, Quiet[SlideTalkLanguage[nb]]] <> ".mp4"}]];
+iSWVideoOutputOfDeck[deck_String, lang_String] :=
+  FileNameJoin[{DirectoryName[deck], FileBaseName[deck] <> "_narrated_" <> lang <> ".mp4"}];
+
+(* \:4fdd\:5b58\:6e08\:307f\:306e\:30c7\:30c3\:30ad\:306e\:8a71\:3059\:8a00\:8a9e (Language:\:3001\:7121\:3051\:308c\:3070\:65e2\:5b9a) *)
+iSWDeckTalkLanguage[deck_String] := Replace[
+  iSWTalkLangCode[Lookup[Replace[Quiet[iSWDeckMetaOf[deck]], Except[_Association] -> <||>], "Language", None]],
+  Except[_String] :> iSWTalkDefaultLang[]];
+
+(* v1.73: v1.72 \:307e\:3067\:306e\:8a00\:8a9e\:306e\:7121\:3044\:540d\:524d <\:30c7\:30c3\:30ad>_narrated.mp4 \:3092\:3001\:6642\:523b\:8868\:306b\:66f8\:3044\:305f\:8a00\:8a9e\:306e\:540d\:524d <\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>.mp4 \:3078\:79fb\:3059
+   (mp4\:30fb\:6642\:523b\:8868 .json\:30fbYouTube \:306e\:8a18\:9332 _youtube.json)\:3002\:6642\:523b\:8868\:306b\:8a00\:8a9e\:304c\:7121\:3051\:308c\:3070 fallback\:3002\:79fb\:3057\:5148\:304c\:3082\:3046\:3042\:308c\:3070\:79fb\:3055\:306a\:3044\:3002
+   \:8fd4\:308a\:5024: \:79fb\:3057\:305f\:5148\:306e mp4 \:304b None *)
+iSWVideoMigrateLegacy[dir_String, base_String, fallback_String] := Module[{old, tl, lang, new, moved = {}},
+  old = FileNameJoin[{dir, base <> "_narrated.mp4"}];
+  If[! FileExistsQ[old], Return[None]];
+  tl = Replace[iSWReadJSON[iSWVideoTimelineFile[old]], Except[_Association] -> <||>];
+  lang = Replace[iSWTalkLangCode[Lookup[tl, "Language", None]], Except[_String] -> fallback];
+  new = FileNameJoin[{dir, base <> "_narrated_" <> lang <> ".mp4"}];
+  If[FileExistsQ[new], Return[None]];
+  Do[If[FileExistsQ[p[[1]]] && ! FileExistsQ[p[[2]]],
+      If[StringQ[Quiet[RenameFile[p[[1]], p[[2]]]]], AppendTo[moved, FileNameTake[p[[2]]]]]],
+    {p, {{old, new}, {iSWVideoTimelineFile[old], iSWVideoTimelineFile[new]}, {iSWYTHistoryFile[old], iSWYTHistoryFile[new]}}}];
+  (* \:6642\:523b\:8868\:306e\:4e2d\:306e\:52d5\:753b\:306e\:30d1\:30b9\:3082\:65b0\:3057\:3044\:540d\:524d\:306b *)
+  If[tl =!= <||> && FileExistsQ[iSWVideoTimelineFile[new]],
+    Quiet[iSWWriteJSON[iSWVideoTimelineFile[new], Append[tl, "Video" -> new]]]];
+  iSWTrace["video renamed " <> FileNameTake[old] <> " -> " <> StringRiffle[moved, ", "]];
+  If[FileExistsQ[new], new, None]];
+iSWVideoMigrateLegacy[nb_NotebookObject] := With[{fn = Quiet[NotebookFileName[nb]]},
+  If[StringQ[fn], iSWVideoMigrateLegacy[DirectoryName[fn], FileBaseName[fn], SlideTalkLanguage[nb]], None]];
+iSWVideoMigrateLegacy[deck_String] := iSWVideoMigrateLegacy[DirectoryName[deck], FileBaseName[deck], iSWDeckTalkLanguage[deck]];
+iSWVideoMigrateLegacy[_] := None;
 
 iSWVideoTimelineFile[mp4_String] := FileNameJoin[{DirectoryName[mp4], FileBaseName[mp4] <> ".json"}];
 
@@ -9463,42 +10000,49 @@ iSWAudioSeconds[file_String] := Module[{a = Quiet[Audio[file]]},
 
 iSWVideoImageName[i_Integer] := StringPadLeft[ToString[i], 2, "0"] <> ".png";
 
-iSWVideoImages[nb_NotebookObject] := Module[{dir, base, outdir, deck, saved, st, digest, files = $Failed, ext, imgs, src},
+iSWVideoImages[nb_NotebookObject] := iSWVideoImages[nb, None];
+(* v1.73: lang = \:5225\:306e\:8a00\:8a9e\:306e\:7248 ("en")\:3002\:30b9\:30e9\:30a4\:30c9\:306e\:6587\:3092\:305d\:306e\:8a00\:8a9e\:3067\:63cf\:304d (\:4e3b\:8a00\:8a9e = lang\:30fb\:4f75\:8a18\:306a\:3057)\:3001<\:30c7\:30c3\:30ad>_slides_en/ \:306b\:7f6e\:304f\:3002
+   \:4f7f\:3044\:56de\:3057\:306e\:8a18\:9332\:306f <\:30c7\:30c3\:30ad>_state.json \:306e ImagesSlidesDigest_en \:306a\:3069 (\:8a33\:3092\:8db3\:3059\:3068\:30bb\:30eb\:306e TaggingRules \:304c\:5909\:308f\:308a\:63cf\:304d\:76f4\:3059) *)
+iSWVideoImages[nb_NotebookObject, lang_] := Module[{dir, base, outdir, deck, saved, st, digest, files = $Failed, ext, imgs, src,
+    sfx, langOpts, optsCode},
   {dir, base} = iSWDeckBaseName[nb];
-  outdir = FileNameJoin[{dir, base <> "_slides"}];
+  sfx = If[StringQ[lang], "_" <> lang, ""];
+  langOpts = If[StringQ[lang], {"Languages" -> <|"Slide" -> lang, "Secondary" -> None|>}, {}];
+  optsCode = If[StringQ[lang], StringRiffle[iSWASCIIForm /@ langOpts, ", "], ""];
+  outdir = FileNameJoin[{dir, base <> "_slides" <> sfx}];
   deck = Quiet[NotebookFileName[nb]];
   saved = StringQ[deck] && FileExistsQ[deck] && ! iSWUnsavedQ[nb];
   If[saved,
     digest = Quiet[iSWDeckDigest[deck]];
     st = iSWDeckStateRead[deck];
-    If[StringQ[digest] && iSWDeckDigestMatchQ[deck, Lookup[st, "ImagesSlidesDigest", None]] &&
-        iSWRenderCurrentQ[deck, Lookup[st, "ImagesRenderVersion", 1]] &&
-        IntegerQ[Lookup[st, "ImagesCount", None]] && st["ImagesCount"] > 0,
-      With[{fs = Table[FileNameJoin[{outdir, iSWVideoImageName[i]}], {i, st["ImagesCount"]}]},
+    If[StringQ[digest] && iSWDeckDigestMatchQ[deck, Lookup[st, "ImagesSlidesDigest" <> sfx, None]] &&
+        iSWRenderCurrentQ[deck, Lookup[st, "ImagesRenderVersion" <> sfx, 1]] &&
+        IntegerQ[Lookup[st, "ImagesCount" <> sfx, None]] && st["ImagesCount" <> sfx] > 0,
+      With[{fs = Table[FileNameJoin[{outdir, iSWVideoImageName[i]}], {i, st["ImagesCount" <> sfx]}]},
         If[AllTrue[fs, FileExistsQ], files = fs; src = "Reused"]]]];
   If[files === $Failed,
     iSWStatus[nb, If[saved, iSL["\:30b9\:30e9\:30a4\:30c9\:306e\:753b\:50cf\:3092\:4f5c\:3063\:3066\:3044\:307e\:3059...", "Rendering the slide images..."],
       iSL["\:672a\:4fdd\:5b58\:306a\:306e\:3067 FE \:306e\:4e2d\:3067\:753b\:50cf\:3092\:63cf\:304d\:307e\:3059 (\:4fdd\:5b58\:3059\:308b\:3068\:5225\:30d7\:30ed\:30bb\:30b9\:3067\:63cf\:3051\:307e\:3059)...",
         "Unsaved: rendering the images inside the FE (save first to render in a separate process)..."]]];
-    ext = iSWTryExternal[nb, "SlideDeckExportImages", outdir];
+    ext = iSWTryExternal[nb, "SlideDeckExportImages", outdir, optsCode];
     If[MatchQ[ext, {__String}] && AllTrue[ext, FileExistsQ],
       files = ext; src = "External",
       If[saved, iSWStatus[nb, iSL["FE \:306e\:4e2d\:3067\:30b9\:30e9\:30a4\:30c9\:306e\:753b\:50cf\:3092\:63cf\:3044\:3066\:3044\:307e\:3059...",
         "Rendering the slide images inside the FE..."] <> iSWExternalSeatNote[]]];
       (* v1.69: SlideDeckExportImages \:306f\:52d5\:753b\:306e\:679a\:306e\:77e9\:5f62 (videos.json) \:3082\:66f8\:304f *)
-      imgs = SlideDeckExportImages[iSWDeckSource[nb], outdir];
+      imgs = SlideDeckExportImages[iSWDeckSource[nb], outdir, Sequence @@ langOpts];
       If[MatchQ[imgs, {__String}], files = imgs; src = "FE"]];
     If[MatchQ[files, {__String}] && saved,
       $iSWDeckDigestCache = KeyDrop[$iSWDeckDigestCache, deck];
       With[{d = Quiet[iSWDeckDigest[deck]]},
-        If[StringQ[d], iSWDeckStateWrite[deck, <|"ImagesSlidesDigest" -> d, "ImagesCount" -> Length[files],
-          "ImagesRenderVersion" -> $iSWSlideRenderVersion|>]]]]];
+        If[StringQ[d], iSWDeckStateWrite[deck, <|"ImagesSlidesDigest" <> sfx -> d, "ImagesCount" <> sfx -> Length[files],
+          "ImagesRenderVersion" <> sfx -> $iSWSlideRenderVersion|>]]]]];
   If[! MatchQ[files, {__String}],
     Return[iSWVideoFail["SlideVideoImages", "\:30b9\:30e9\:30a4\:30c9\:306e\:753b\:50cf\:3092\:4f5c\:308c\:307e\:305b\:3093\:3067\:3057\:305f\:3002", "Could not render the slide images."]]];
   (* v1.69: \:52d5\:753b\:306e\:679a\:306e\:77e9\:5f62\:3002\:4f7f\:3044\:56de\:3057\:305f\:753b\:50cf\:306b\:7121\:3051\:308c\:3070 (\:53e4\:3044\:7248\:304c\:63cf\:3044\:305f) \:3053\:3053\:3067\:6e2c\:308b *)
   Module[{rects = iSWVideoRectsRead[outdir]},
     If[rects === <||> && ListQ[Quiet[SlideDeckVideos[iSWDeckSource[nb]]]] && Quiet[SlideDeckVideos[iSWDeckSource[nb]]] =!= {},
-      rects = Replace[Quiet[iSWVideoRectsWrite[iSWDeckSource[nb], outdir]], Except[_Association] -> <||>]];
+      rects = Replace[Quiet[iSWVideoRectsWrite[iSWDeckSource[nb], outdir, Sequence @@ langOpts]], Except[_Association] -> <||>]];
     <|"Files" -> files, "Source" -> src, "Videos" -> rects|>]];
 
 (* ---- \:30ed\:30fc\:30ab\:30eb\:306e\:58f0: \:518d\:751f\:3068\:540c\:3058\:30ad\:30e3\:30c3\:30b7\:30e5 (iSWVoiceFileInDir \:3068\:540c\:3058\:540d\:524d) \:306b\:3001\:58f0\:3092\:660e\:793a\:3057\:3066\:5408\:6210 ---- *)
@@ -9799,8 +10343,171 @@ iSWVideoRecordAbort[] := If[AssociationQ[$iSWVideoRecord],
 iSWVideoEstimate[texts_Association] :=
   N[Total[StringLength /@ Select[Values[texts], StringQ]]/5.6 + 3 Length[texts]];
 
+(* ===================== v1.73: \:5225\:306e\:8a00\:8a9e\:306e\:7248\:306e\:52d5\:753b (\:82f1\:8a9e\:306e YouTube \:52d5\:753b\:306a\:3069) =====================
+   \:8a71\:3059\:8a00\:8a9e (Language:) \:3068\:9055\:3046\:8a00\:8a9e lang \:306e\:7248 = <\:30c7\:30c3\:30ad>_narrated_<lang>.mp4\:3002
+     \:753b\:50cf: \:30b9\:30e9\:30a4\:30c9\:306e\:6587\:3092 lang \:3067\:63cf\:304f (iSWVideoImages[nb, lang]\:3001<\:30c7\:30c3\:30ad>_slides_<lang>/)
+     \:58f0:   \:539f\:7a3f\:306e lang \:306e\:8a33 (iSWTalkLangPlan)\:3002\:30ed\:30fc\:30ab\:30eb\:306e\:58f0\:304c lang \:3092\:8a71\:305b\:306a\:3051\:308c\:3070 realtime:$SlideVideoFastVoice
+     \:984c:   \:6307\:793a\:30bb\:30eb\:306e EnglishTitle: (\:82f1\:8a9e)\:3001\:7121\:3051\:308c\:3070\:8a33\:3057\:3066 TaggingRules "SWVideoEdition" \:306b\:7f6e\:3044\:305f\:984c\:30fb\:96c6\:4f1a\:30fb\:8457\:8005
+   \:8db3\:308a\:306a\:3044\:8a33\:306f LLM (NBAccess`$NBLLMQueryFunc) \:3067\:4f5c\:308b: \:30b9\:30e9\:30a4\:30c9\:306e\:6587 (\:4fdd\:5b58\:3060\:3051\:3001\:8868\:793a\:306f\:5909\:3048\:306a\:3044) -> \:539f\:7a3f -> \:984c\:3002
+   LLM \:306e\:5fdc\:7b54\:306e\:4e2d (\:5272\:308a\:8fbc\:307f\:306e\:8a55\:4fa1) \:3067\:52d5\:753b\:306e\:66f8\:304d\:51fa\:3057\:306f\:7d9a\:3051\:306a\:3044: \:8a33\:3057\:7d42\:3048\:305f\:3089\:3001\:3082\:3046\:4e00\:5ea6\:62bc\:3057\:3066\:3082\:3089\:3046 (\:767b\:9332\:3068\:540c\:3058) *)
+If[! ValueQ[$SlideVideoLanguages], $SlideVideoLanguages = Automatic];
+If[! ValueQ[$SlideVideoFastVoice], $SlideVideoFastVoice = "marin"];
+$iSWVideoAgainLabel = "\:52d5\:753b\:4f5c\:6210";   (* \:8a33\:3057\:7d42\:3048\:305f\:3042\:3068\:306b\:300c\:3082\:3046\:4e00\:5ea6\:62bc\:3059\:300d\:30dc\:30bf\:30f3\:306e\:540d\:524d (\:62bc\:3057\:305f\:30dc\:30bf\:30f3\:304c Block \:3067\:6e21\:3059) *)
+$iSWVideoEditionMetaKeys = {"Title", "Event", "Author"};
+
+(* \:52d5\:753b\:306e\:8a00\:8a9e\:306e\:30b3\:30fc\:30c9\:3002\:6307\:5b9a\:306a\:3057 (Automatic / None) \:306f\:8a71\:3059\:8a00\:8a9e *)
+iSWVideoLangOf[nb_NotebookObject, l_] := With[{c = If[l === Automatic || l === None, None, iSWTalkLangCode[l]]},
+  If[StringQ[c], c, SlideTalkLanguage[nb]]];
+iSWVideoLangOf[deck_String, l_] := With[{c = If[l === Automatic || l === None, None, iSWTalkLangCode[l]]},
+  If[StringQ[c], c, iSWDeckTalkLanguage[deck]]];
+
+(* \:5143\:306e\:539f\:7a3f\:306e\:8a00\:8a9e (\:8a33\:3067\:306a\:3044\:539f\:7a3f\:306e\:6587\:5b57\:7a2e\:304b\:3089) *)
+iSWVideoBaseLang[nb_NotebookObject] := With[{t = Quiet[iSWTalkResolve[nb]]}, If[AssociationQ[t], iSWTalkBaseLang[t], SlideTalkLanguage[nb]]];
+
+(* \:52d5\:753b\:306e\:30b9\:30e9\:30a4\:30c9\:3092\:3001\:30c7\:30c3\:30ad\:306e\:8868\:793a\:306e\:8a2d\:5b9a (<\:30c7\:30c3\:30ad>_slides/) \:3067\:63cf\:304f\:304b\:3002\:8a71\:3059\:8a00\:8a9e\:306e\:52d5\:753b\:3067\:3001
+   \:6307\:793a\:30bb\:30eb\:306b SlideLanguage: \:304c\:3042\:308b\:304b\:3001\:8a71\:3059\:8a00\:8a9e\:304c\:5143\:306e\:8a00\:8a9e\:306e\:3068\:304d\:3002\:305d\:308c\:4ee5\:5916\:306f\:305d\:306e\:8a00\:8a9e\:3067\:63cf\:304f (<\:30c7\:30c3\:30ad>_slides_<\:8a00\:8a9e>/) *)
+iSWVideoDeckViewQ[nb_NotebookObject, lang_String, base_String] := lang === SlideTalkLanguage[nb] &&
+  (StringQ[Lookup[Replace[Quiet[iSWDeckLangSpecOf[nb]], Except[_Association] -> <||>], "Slide", None]] || lang === base);
+
+iSWVideoEditionSrc[meta_Association] := Hash[
+  Replace[Lookup[meta, $iSWVideoEditionMetaKeys, ""], Except[_String] -> "", {1}], "SHA256", "HexString"];
+
+iSWVideoEditionStored[nb_NotebookObject, lang_String] := Replace[
+  Quiet[CurrentValue[nb, {TaggingRules, "SWVideoEdition", lang}]],
+  {a_Association :> a, l : {___Rule} :> Association[l], _ -> <||>}];
+
+(* lang \:306e\:7248\:306e\:984c\:30fb\:96c6\:4f1a\:30fb\:8457\:8005 (\:8a33\:306e\:3042\:308b\:3082\:306e\:3060\:3051)\:3002\:539f\:6587\:304c\:5909\:308f\:3063\:3066\:3044\:308c\:3070\:53e4\:3044\:8a33\:306f\:4f7f\:308f\:306a\:3044 *)
+iSWVideoEditionMeta[nb_NotebookObject, lang_String] := Module[{meta, st, out = <||>, et},
+  meta = Replace[Quiet[SlideTalkMeta[nb]], Except[_Association] -> <||>];
+  st = iSWVideoEditionStored[nb, lang];
+  If[Lookup[st, "Src", None] === iSWVideoEditionSrc[meta],
+    out = Select[KeyTake[st, $iSWVideoEditionMetaKeys], StringQ[#] && StringTrim[#] =!= "" &]];
+  et = Lookup[meta, "EnglishTitle", None];
+  If[lang === "en" && StringQ[et] && StringTrim[et] =!= "", out["Title"] = StringTrim[et]];
+  out];
+
+iSWVideoEditionTitle[nb_NotebookObject, lang_String] := With[{m = iSWVideoEditionMeta[nb, lang]},
+  If[StringQ[Lookup[m, "Title", None]], m["Title"], iSWVideoDeckTitle[nb]]];
+
+(* \:984c\:30fb\:96c6\:4f1a\:30fb\:8457\:8005\:306e\:3046\:3061\:3001lang \:3067\:306a\:3044\:6587\:3067\:8a33\:306e\:7121\:3044\:3082\:306e\:304c\:3042\:308b\:304b *)
+iSWVideoEditionMetaNeedQ[nb_NotebookObject, lang_String] := Module[{meta, have},
+  meta = Replace[Quiet[SlideTalkMeta[nb]], Except[_Association] -> <||>];
+  have = iSWVideoEditionMeta[nb, lang];
+  AnyTrue[$iSWVideoEditionMetaKeys, With[{v = Lookup[meta, #, ""]},
+    StringQ[v] && StringTrim[v] =!= "" && iSWTextLang[v] =!= lang && ! KeyExistsQ[have, #]] &]];
+
+(* lang \:306e\:7248\:306b\:8db3\:308a\:306a\:3044\:8a33: \:30b9\:30e9\:30a4\:30c9\:306e\:6587 (\:679a\:3068\:30bb\:30eb\:306e\:6570)\:30fb\:539f\:7a3f (\:679a)\:30fb\:984c\:306a\:3069 *)
+(* slidesQ = False: \:30b9\:30e9\:30a4\:30c9\:306f\:30c7\:30c3\:30ad\:306e\:8868\:793a\:306e\:8a2d\:5b9a\:3067\:63cf\:304f\:306e\:3067\:3001\:30b9\:30e9\:30a4\:30c9\:306e\:6587\:306e\:8a33\:306f\:6570\:3048\:306a\:3044 *)
+iSWVideoEditionLack[nb_NotebookObject, lang_String] := iSWVideoEditionLack[nb, lang, True];
+iSWVideoEditionLack[nb_NotebookObject, lang_String, slidesQ_] := Module[{talk, plan, slideNos = {}, cells = 0, talkLack = {}},
+  talk = Quiet[iSWTalkResolve[nb]];
+  If[AssociationQ[talk],
+    plan = iSWTalkLangPlan[talk, lang];
+    talkLack = Union[plan["Missing"], plan["Stale"]]];
+  If[TrueQ[slidesQ],
+    Do[With[{lack = Select[iSWTRSlideCells[nb, i],
+          iSWTRText[#] =!= "" && MemberQ[{"None", "Stale"}, iSWTRState[#]] && iSWTextLang[iSWTRText[#]] =!= lang &]},
+        If[lack =!= {}, AppendTo[slideNos, i]; cells += Length[lack]]],
+      {i, Length[iSWSlideRanges[nb]]}]];
+  <|"Language" -> lang, "SlideNos" -> slideNos, "SlideCells" -> cells, "Talk" -> talkLack,
+    "Meta" -> iSWVideoEditionMetaNeedQ[nb, lang]|>];
+
+iSWVideoEditionLackQ[l_Association] := l["SlideNos"] =!= {} || l["Talk"] =!= {} || TrueQ[l["Meta"]];
+
+iSWVideoEditionLackText[l_Association] := StringRiffle[Join[
+  If[l["SlideNos"] =!= {},
+    {iSL["\:30b9\:30e9\:30a4\:30c9\:306e\:6587: " <> ToString[Length[l["SlideNos"]]] <> " \:679a (" <> ToString[l["SlideCells"]] <> " \:30bb\:30eb)",
+      "Slide text: " <> ToString[Length[l["SlideNos"]]] <> " slides (" <> ToString[l["SlideCells"]] <> " cells)"]}, {}],
+  If[l["Talk"] =!= {},
+    {iSL["\:539f\:7a3f: " <> ToString[Length[l["Talk"]]] <> " \:679a", "Talks: " <> ToString[Length[l["Talk"]]] <> " slides"]}, {}],
+  If[TrueQ[l["Meta"]], {iSL["\:52d5\:753b\:306e\:984c\:30fb\:96c6\:4f1a\:30fb\:8457\:8005", "The video title, event and author"]}, {}]], "\n"];
+
+(* \:984c\:30fb\:96c6\:4f1a\:30fb\:8457\:8005\:3092 lang \:306b\:8a33\:3057\:3066 TaggingRules {"SWVideoEdition", lang} \:306b\:7f6e\:304f (\:539f\:6587\:306e\:30cf\:30c3\:30b7\:30e5 "Src" \:3082) *)
+iSWVideoEditionMetaTranslate[nb_NotebookObject, lang_String, then_] := Module[{meta, keys, numbered, prompt, src},
+  meta = Replace[Quiet[SlideTalkMeta[nb]], Except[_Association] -> <||>];
+  keys = Select[$iSWVideoEditionMetaKeys, With[{v = Lookup[meta, #, ""]}, StringQ[v] && StringTrim[v] =!= ""] &];
+  If[keys === {} || ! iSWLLMReadyQ[], then[]; Return[Null]];
+  src = iSWVideoEditionSrc[meta];
+  numbered = StringRiffle[MapIndexed["[" <> ToString[First[#2]] <> "] " <> StringReplace[StringTrim[meta[#1]], "\n" -> "\\n"] &, keys], "\n"];
+  prompt = iSWTranslatePrompt[numbered, iSWTalkLangNameEn[lang],
+    iSWDirectivesBlock[nb] <> iSWDictionaryBlock[nb] <>
+      "The entries are the " <> StringRiffle[ToLowerCase /@ keys, ", "] <> " of a talk, for the " <> iSWTalkLangNameEn[lang] <>
+      " edition of its narrated video on YouTube. Keep numbers such as the session number.\n\n"];
+  iSWStatus[nb, iSL["\:52d5\:753b\:306e\:984c\:3092" <> iSWTalkLangName[lang] <> "\:306b\:8a33\:3057\:3066\:3044\:307e\:3059\[Ellipsis]", "Translating the video title to " <> iSWTalkLangName[lang] <> "..."]];
+  With[{n2 = nb, ks = keys, s2 = src, l2 = lang, t2 = then},
+    NBAccess`$NBLLMQueryFunc[prompt,
+      Function[resp, Module[{a = If[StringQ[resp] && ! StringStartsQ[resp, "Error" | "[ERROR]"], iSWParseNumbered[resp], <||>], out = <||>},
+        Do[With[{v = Lookup[a, i, None]}, If[StringQ[v] && StringTrim[v] =!= "", out[ks[[i]]] = StringTrim[v]]], {i, Length[ks]}];
+        If[out =!= <||>,
+          Quiet[CurrentValue[n2, {TaggingRules, "SWVideoEdition", l2}] = Normal[Append[out, "Src" -> s2]]]];
+        t2[]]],
+      n2, Fallback -> iSWFallback[]]]];
+
+(* \:8db3\:308a\:306a\:3044\:8a33\:3092\:4f5c\:308b: \:30b9\:30e9\:30a4\:30c9\:306e\:6587 (\:4fdd\:5b58\:3060\:3051) -> \:539f\:7a3f -> \:984c\:3002\:7d42\:308f\:3063\:305f\:3089\:4fdd\:5b58\:3057\:3066 (\:59cb\:3081\:306b\:4fdd\:5b58\:6e08\:307f\:3060\:3063\:305f\:3068\:304d) \:3082\:3046\:4e00\:5ea6\:62bc\:3059\:3088\:3046\:77e5\:3089\:305b\:308b *)
+iSWVideoEditionTranslate[nb_NotebookObject, lack_Association, again_String] := Module[
+  {lang = lack["Language"], wasSaved = ! iSWUnsavedQ[nb], finish, metaStep, talkStep},
+  If[! iSWRequireLLM[], Return[Failure["Cancelled", <||>]]];
+  finish = Function[
+    $iSWTranslateStoreOnly = False; $iSWSlideTransForce = None;
+    If[wasSaved, Quiet[NotebookSave[nb]]];
+    iSWStatus[nb, iSL[iSWTalkLangName[lang] <> "\:306e\:52d5\:753b\:306b\:8981\:308b\:8a33\:3092\:4f5c\:308a\:307e\:3057\:305f\:3002\:3082\:3046\:4e00\:5ea6\:300c" <> again <> "\:300d\:3092\:62bc\:3057\:3066\:300c" <> iSWTalkLangName[lang] <> "\:300d\:3092\:9078\:3093\:3067\:304f\:3060\:3055\:3044",
+      "The translations for the " <> iSWTalkLangName[lang] <> " video are ready. Press " <> again <> " again and choose " <> iSWTalkLangName[lang]]];
+    MessageDialog[iSL[iSWTalkLangName[lang] <> "\:306e\:52d5\:753b\:306b\:8981\:308b\:8a33\:3092\:4f5c\:308a\:307e\:3057\:305f" <>
+        If[wasSaved, " (\:30c7\:30c3\:30ad\:3092\:4fdd\:5b58\:3057\:307e\:3057\:305f)", " (\:30c7\:30c3\:30ad\:306f\:672a\:4fdd\:5b58\:3067\:3059\:3002\:4fdd\:5b58\:3057\:3066\:304b\:3089)"] <> "\:3002\n" <>
+        "\:3082\:3046\:4e00\:5ea6\:300c" <> again <> "\:300d\:3092\:62bc\:3057\:3066\:300c" <> iSWTalkLangName[lang] <> "\:300d\:3092\:9078\:3076\:3068\:3001\:52d5\:753b\:3092\:4f5c\:308a\:307e\:3059\:3002\n" <>
+        "\:984c: " <> iSWVideoEditionTitle[nb, lang],
+      "The translations for the " <> iSWTalkLangName[lang] <> " video are ready" <>
+        If[wasSaved, " (the deck was saved)", " (the deck is unsaved: save it first)"] <> ".\n" <>
+        "Press " <> again <> " again and choose " <> iSWTalkLangName[lang] <> " to make the video.\n" <>
+        "Title: " <> iSWVideoEditionTitle[nb, lang]]]];
+  metaStep = Function[If[TrueQ[lack["Meta"]], iSWVideoEditionMetaTranslate[nb, lang, finish], finish[]]];
+  talkStep = Function[
+    $iSWTranslateStoreOnly = False; $iSWSlideTransForce = None;
+    If[lack["Talk"] === {}, metaStep[], SlideTalkTranslate[nb, lang, "Then" -> metaStep]]];
+  If[lack["SlideNos"] === {}, talkStep[],
+    $iSWTranslateStoreOnly = True; $iSWSlideTransForce = lang;
+    iSWRegisterSlideChain[nb, lack["SlideNos"], 1, talkStep]];
+  <|"Status" -> "Translating", "Language" -> lang, "Lack" -> lack|>];
+
+(* \:30d1\:30ec\:30c3\:30c8\:3067\:9078\:3079\:308b\:52d5\:753b\:306e\:8a00\:8a9e (\:5148\:982d = \:8a71\:3059\:8a00\:8a9e) *)
+iSWVideoLanguages[nb_NotebookObject] := Module[{cur = SlideTalkLanguage[nb]},
+  DeleteDuplicates[Select[Replace[$SlideVideoLanguages, {
+      Automatic :> {cur, If[cur === "en", "ja", "en"]},
+      l_List :> Join[{cur}, iSWTalkLangCode /@ l],
+      _ :> {cur}}], StringQ]]];
+
+(* \:305d\:306e\:8a00\:8a9e\:306e\:52d5\:753b\:306e\:4eca\:306e\:72b6\:614b (\:7a93\:306b\:51fa\:3059 1 \:884c) *)
+iSWVideoLangState[nb_NotebookObject, lang_String, ___] := Module[{f = iSWVideoOutput[nb, lang], tl, h},
+  If[! FileExistsQ[f], Return[iSL["\:307e\:3060\:3042\:308a\:307e\:305b\:3093 (" <> FileNameTake[f] <> ")", "not made yet (" <> FileNameTake[f] <> ")"]]];
+  tl = Replace[iSWReadJSON[iSWVideoTimelineFile[f]], Except[_Association] -> <||>];
+  h = iSWYTHistory[f];
+  FileNameTake[f] <> " (" <> DateString[FileDate[f], {"Year", "-", "Month", "-", "Day"}] <>
+    If[NumericQ[Lookup[tl, "Duration", None]], ", " <> iSWClock[tl["Duration"]], ""] <> ")" <>
+    If[h =!= {}, iSL["  YouTube \:6e08\:307f: ", "  on YouTube: "] <> ToString[Lookup[Last[h], "URL", ""]], ""]];
+
+(* \:52d5\:753b\:306e\:8a00\:8a9e\:3092\:9078\:3076\:7a93\:30021 \:3064\:3057\:304b\:7121\:3051\:308c\:3070\:805e\:304b\:306a\:3044\:3002\:3084\:3081\:305f\:3089 None *)
+iSWVideoLangPick[nb_NotebookObject, what_String] := Module[{ls, cur, base, r},
+  (* v1.73: \:8a00\:8a9e\:306e\:7121\:3044\:53e4\:3044\:540d\:524d\:306e\:52d5\:753b (<\:30c7\:30c3\:30ad>_narrated.mp4) \:3092\:3001\:305d\:306e\:8a00\:8a9e\:306e\:540d\:524d\:3078\:5148\:306b\:79fb\:3059 *)
+  Quiet[iSWVideoMigrateLegacy[nb]];
+  ls = iSWVideoLanguages[nb];
+  If[Length[ls] < 2, Return[First[ls, None]]];
+  cur = First[ls];
+  base = iSWVideoBaseLang[nb];
+  r = ChoiceDialog[
+    Column[{Style[iSL[what <> ": \:3069\:306e\:8a00\:8a9e\:306e\:52d5\:753b\:306b\:3057\:307e\:3059\:304b", what <> ": which language?"], Bold, 12],
+      Grid[Map[{Style[iSWTalkLangName[#], Bold], Style[iSWVideoLangState[nb, #], 10]} &, ls],
+        Alignment -> Left, Spacings -> {1.5, 0.6}],
+      Pane[Style[iSL["\:52d5\:753b\:306f\:8a00\:8a9e\:3054\:3068\:306b\:5225\:306e\:30d5\:30a1\:30a4\:30eb (<\:30c7\:30c3\:30ad>_narrated_ja.mp4 / _narrated_en.mp4 \:306a\:3069) \:3067\:3059\:3002\:5143\:306e\:539f\:7a3f\:306e\:8a00\:8a9e (" <> iSWTalkLangName[base] <>
+            ") \:3067\:306a\:3044\:52d5\:753b\:306f\:3001\:30b9\:30e9\:30a4\:30c9\:306e\:6587\:3092\:305d\:306e\:8a00\:8a9e\:3067\:63cf\:3044\:305f\:753b\:50cf\:3068\:3001\:539f\:7a3f\:306e\:305d\:306e\:8a00\:8a9e\:306e\:8a33\:306e\:8aad\:307f\:4e0a\:3052\:3067\:4f5c\:308a\:307e\:3059\:3002\:8db3\:308a\:306a\:3044\:8a33 (\:30b9\:30e9\:30a4\:30c9\:306e\:6587\:30fb\:539f\:7a3f\:30fb\:984c) \:306f\:5148\:306b LLM \:3067\:4f5c\:308a\:307e\:3059\:3002",
+          "Each language has its own file (<deck>_narrated_ja.mp4 / _narrated_en.mp4 ...). A video in another language than the original talks (" <> iSWTalkLangName[base] <>
+            ") shows the slide text in that language and reads the talk translated into it. Missing translations (slide text, talks, title) are made first with the LLM."],
+        9, GrayLevel[0.35]], 460]}, Spacings -> 1],
+    Append[Map[iSWTalkLangName[#] -> # &, ls], iSL["\:3084\:3081\:308b", "Cancel"] -> None],
+    WindowTitle -> what];
+  If[StringQ[r], r, None]];
+
 Options[SlideTalkVideo] = {"Output" -> Automatic, "Voice" -> Automatic, "Model" -> Automatic,
-  "Live" -> Automatic, "Parallel" -> Automatic, "Interactive" -> Automatic};
+  "Live" -> Automatic, "Parallel" -> Automatic, "Interactive" -> Automatic, "Language" -> Automatic};
 
 SlideTalkVideo[opts : OptionsPattern[]] := With[{nb = iSWResolveTargetNb[]},
   If[Head[nb] === NotebookObject, SlideTalkVideo[nb, opts],
@@ -9809,8 +10516,16 @@ SlideTalkVideo[opts : OptionsPattern[]] := With[{nb = iSWResolveTargetNb[]},
 SlideTalkVideo[nb_NotebookObject, opts : OptionsPattern[]] := Module[
   {interactive, voice, model, engine, mode, plan = None, texts, lack, choice, lang, img, images, count,
    readings, keys, include, dir, vkey, speech, files, missing, res = None, failedKeys = {}, titles, out, meta, i = 0,
-   videos = <||>, pspeech = <||>, pfiles = <||>, pmissing = {}, vsegs = <||>},
+   videos = <||>, pspeech = <||>, pfiles = <||>, pmissing = {}, vsegs = <||>, edition, elack, vlang, vbase, deckView},
   interactive = Replace[OptionValue["Interactive"], Automatic -> True];
+  (* v1.73: \:52d5\:753b\:306e\:8a00\:8a9e vlang (\:6307\:5b9a\:306a\:3057 = \:8a71\:3059\:8a00\:8a9e)\:3002\:30d5\:30a1\:30a4\:30eb\:306f <\:30c7\:30c3\:30ad>_narrated_<vlang>.mp4\:3002\:4e2d\:8eab\:3082 vlang \:3067\:6c7a\:307e\:308b:
+     \:539f\:7a3f\:306f vlang \:306e\:539f\:7a3f (\:8a33)\:3001\:30b9\:30e9\:30a4\:30c9\:306f\:30c7\:30c3\:30ad\:306e\:8868\:793a\:306e\:8a2d\:5b9a (deckView) \:304b vlang \:3067\:63cf\:304f\:3001\:984c\:306f\:5143\:306e\:8a00\:8a9e\:3067\:306a\:3051\:308c\:3070\:8a33\:3002
+     edition = \:8a71\:3059\:8a00\:8a9e\:3068\:9055\:3046\:8a00\:8a9e (\:30dd\:30b9\:30bf\:30fc\:539f\:7a3f\:306f\:4f7f\:3048\:306a\:3044\:30fb\:30ed\:30fc\:30ab\:30eb\:306e\:58f0\:3092\:5dee\:3057\:66ff\:3048\:308b) *)
+  Quiet[iSWVideoMigrateLegacy[nb]];
+  vlang = iSWVideoLangOf[nb, OptionValue["Language"]];
+  edition = If[vlang =!= SlideTalkLanguage[nb], vlang, None];
+  vbase = iSWVideoBaseLang[nb];
+  deckView = iSWVideoDeckViewQ[nb, vlang, vbase];
   If[iSWPlayActiveQ[],
     Return[iSWVideoFail["SlideVideoBusy", "\:8aad\:307f\:4e0a\:3052\:3092\:518d\:751f\:4e2d\:3067\:3059\:3002\:505c\:6b62\:3057\:3066\:304b\:3089\:4f5c\:3063\:3066\:304f\:3060\:3055\:3044\:3002", "Narration is playing; stop it first."]]];
   If[AssociationQ[$iSWVideoJob],
@@ -9819,25 +10534,40 @@ SlideTalkVideo[nb_NotebookObject, opts : OptionsPattern[]] := Module[
   If[! StringQ[voice],
     Return[iSWVideoFail["SlideVideoNoVoice", "\:4f7f\:3048\:308b\:58f0\:304c\:3042\:308a\:307e\:305b\:3093\:3002" <> iSWVoiceHint[], "No voice is available. " <> iSWVoiceHint[]]]];
   model = Replace[OptionValue["Model"], Automatic :> iSWVoiceModel[]];
+  (* v1.73: \:5225\:306e\:8a00\:8a9e\:306e\:7248\:3067\:3001\:30ed\:30fc\:30ab\:30eb\:306e\:58f0\:304c\:305d\:306e\:8a00\:8a9e\:3092\:8a71\:3059\:3068\:5206\:304b\:3089\:306a\:3051\:308c\:3070 realtime:$SlideVideoFastVoice + gpt-realtime *)
+  If[StringQ[edition] && OptionValue["Voice"] === Automatic && ! iSWVoiceRealtimeQ[voice] &&
+      ! (iSWVoiceInfo[voice] =!= <||> && iSWVoiceSpeaksQ[voice, edition]),
+    voice = "realtime:" <> ToString[$SlideVideoFastVoice];
+    If[OptionValue["Model"] === Automatic || iSWVoiceModelAPI[model] =!= "Realtime", model = iSWVideoFastModel[]]];
   engine = iSWVideoEngine[voice, model];
   mode = SlideTalkMode[];
+  If[StringQ[edition] && mode === "Poster",
+    Return[iSWVideoFail["SlideVideoEditionPoster",
+      "\:5225\:306e\:8a00\:8a9e\:306e\:7248\:306e\:52d5\:753b\:306f\:30b9\:30e9\:30a4\:30c9\:539f\:7a3f\:304b\:3089\:4f5c\:308a\:307e\:3059\:3002\:767a\:8868\:306e\:8a2d\:5b9a\:306e\:300c\:539f\:7a3f\:300d\:3092\:30b9\:30e9\:30a4\:30c9\:539f\:7a3f\:306b\:3057\:3066\:304b\:3089\:62bc\:3057\:3066\:304f\:3060\:3055\:3044\:3002",
+      "A video in another language is made from the slide talks. Switch the talk setting to slide talks first."]]];
+  (* v1.73: \:5225\:306e\:8a00\:8a9e\:306e\:7248: \:8db3\:308a\:306a\:3044\:8a33\:304c\:3042\:308c\:3070\:5148\:306b\:8a33\:3059\:304b\:3092\:805e\:304f (\:8a33\:3059\:3068\:304d\:306f\:8a33\:3057\:7d42\:3048\:3066\:304b\:3089\:3082\:3046\:4e00\:5ea6\:62bc\:3057\:3066\:3082\:3089\:3046) *)
+  If[interactive && vlang =!= vbase && mode =!= "Poster",
+    elack = iSWVideoEditionLack[nb, vlang, ! deckView];
+    If[iSWVideoEditionLackQ[elack],
+      Switch[ChoiceDialog[
+          Column[{Style[iSL[iSWTalkLangName[vlang] <> "\:306e\:52d5\:753b\:306b\:8981\:308b\:8a33\:304c\:8db3\:308a\:307e\:305b\:3093", "Translations are missing for the " <> iSWTalkLangName[vlang] <> " video"], Bold, 12],
+            Style[iSWVideoEditionLackText[elack], 10],
+            Pane[Style[iSL["\:5148\:306b LLM \:3067\:8a33\:3057\:307e\:3059 (\:30b9\:30e9\:30a4\:30c9\:306e\:6587\:306f\:8a33\:3092\:4fdd\:5b58\:3059\:308b\:3060\:3051\:3067\:3001\:8868\:793a\:306f\:5909\:3048\:307e\:305b\:3093\:3002\:539f\:7a3f\:306f\:8a33\:306e\:30bb\:30eb\:3092\:8db3\:3057\:307e\:3059)\:3002\:8a33\:3057\:7d42\:3048\:305f\:3089\:3001\:3082\:3046\:4e00\:5ea6\:62bc\:3057\:3066\:304f\:3060\:3055\:3044\:3002\:300c\:3053\:306e\:307e\:307e\:4f5c\:308b\:300d\:3068\:3001\:8a33\:306e\:7121\:3044\:539f\:7a3f\:306f\:5143\:306e\:8a00\:8a9e\:3067\:8aad\:307f\:3001\:8a33\:306e\:7121\:3044\:6587\:306f\:5143\:306e\:8a00\:8a9e\:3067\:63cf\:304d\:307e\:3059\:3002",
+                "Translate first with the LLM (slide text: the translation is stored, the display is unchanged; talks: translation cells are added). Press again when it is done. \"Make it as is\" reads untranslated talks and draws untranslated text in the original language."],
+              9, GrayLevel[0.35]], 460]}, Spacings -> 1],
+          {iSL["\:8a33\:3057\:3066\:304b\:3089\:4f5c\:308b", "Translate first"] -> "Translate", iSL["\:3053\:306e\:307e\:307e\:4f5c\:308b", "Make it as is"] -> "AsIs",
+           iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"}, WindowTitle -> iSWTalkLangName[vlang]],
+        "Translate", Return[iSWVideoEditionTranslate[nb, elack, $iSWVideoAgainLabel]],
+        "AsIs", Null,
+        _, Return[Failure["Cancelled", <||>]]]]];
   If[mode === "Poster",
     texts = iSWPosterVoiceTexts[nb],
-    plan = iSWTalkLangPlanOf[nb]; texts = plan["Texts"]];
+    plan = If[edition === None, iSWTalkLangPlanOf[nb], iSWTalkLangPlan[iSWTalkResolve[nb], vlang]]; texts = plan["Texts"]];
   If[! AssociationQ[texts] || Length[texts] === 0,
     Return[iSWVideoFail["SlideTalkMissing",
       If[mode === "Poster", "\:30dd\:30b9\:30bf\:30fc\:539f\:7a3f\:304c\:3042\:308a\:307e\:305b\:3093 (\:4f5c\:6210\:30d1\:30ec\:30c3\:30c8\:306e\:300c\:30dd\:30b9\:30bf\:30fc\:539f\:7a3f\:300d\:3067\:4f5c\:308a\:307e\:3059)\:3002", "\:767a\:8868\:306e\:539f\:7a3f\:304c\:3042\:308a\:307e\:305b\:3093 (\:30b9\:30e9\:30a4\:30c9\:306b\:30c8\:30fc\:30af\:30bb\:30eb\:3092\:5165\:308c\:3066\:304f\:3060\:3055\:3044)\:3002"],
       If[mode === "Poster", "No poster talk (write it with Poster talk in the build palette).", "No talk (add talk cells to the slides)."]]]];
-  (* \:8a71\:3059\:8a00\:8a9e\:306e\:8a33\:304c\:6b20\:3051\:3066\:3044\:308c\:3070\:77e5\:3089\:305b\:308b (\:8a33\:3059\:306e\:306f\:4f5c\:6210\:30d1\:30ec\:30c3\:30c8\:306e\:300c\:539f\:7a3f\:3092\:8a33\:3059\:300d) *)
-  If[AssociationQ[plan] && interactive,
-    lack = Union[plan["Missing"], plan["Stale"]];
-    If[lack =!= {} && ! TrueQ[ChoiceDialog[
-        iSL["\:8a71\:3059\:8a00\:8a9e\:306f" <> iSWTalkLangName[plan["Language"]] <> "\:3067\:3059\:304c\:3001" <> ToString[Length[lack]] <>
-            " \:679a\:306b\:65b0\:3057\:3044\:8a33\:304c\:3042\:308a\:307e\:305b\:3093\:3002\:8a33\:306e\:7121\:3044\:679a\:306f\:5143\:306e\:539f\:7a3f (" <> iSWTalkLangName[plan["Base"]] <> ") \:3067\:8aad\:307f\:307e\:3059\:3002\n\:5148\:306b\:8a33\:3059\:3068\:304d\:306f\:4f5c\:6210\:30d1\:30ec\:30c3\:30c8\:306e\:300c\:539f\:7a3f\:3092\:8a33\:3059\:300d\:3092\:62bc\:3057\:3066\:304f\:3060\:3055\:3044\:3002",
-          "The speaking language is " <> iSWTalkLangName[plan["Language"]] <> ", but " <> ToString[Length[lack]] <>
-            " slide(s) have no current translation; they are read in the original (" <> iSWTalkLangName[plan["Base"]] <> ").\nTo translate first, use Translate talks in the build palette."],
-        {iSL["\:3053\:306e\:307e\:307e\:4f5c\:308b", "Make it as is"] -> True, iSL["\:3084\:3081\:308b", "Cancel"] -> False}]],
-      Return[Failure["Cancelled", <||>]]]];
+  (* v1.73: \:8a33\:306e\:8db3\:308a\:306a\:3044\:679a\:306f\:4e0a\:306e\:7a93\:3067\:805e\:304f (\:5143\:306e\:8a00\:8a9e\:3067\:306a\:3044\:52d5\:753b\:306e\:3068\:304d) *)
   (* GPT-Live \:306f\:5b9f\:6642\:9593\:3067\:3057\:304b\:8a71\:3055\:306a\:3044: \:9332\:308b\:304b\:3001\:540c\:3058\:58f0\:306e gpt-realtime \:3067\:901f\:304f\:4f5c\:308b\:304b *)
   If[engine === "Live",
     choice = Switch[OptionValue["Live"],
@@ -9851,6 +10581,9 @@ SlideTalkVideo[nb_NotebookObject, opts : OptionsPattern[]] := Module[
             "The voice \"" <> iSWRealtimeVoiceOf[voice] <> "\" exists only on GPT-Live, so it is recorded with " <> model <> ": the talk is read aloud and recorded slide by slide, about " <>
               ToString[Max[1, Round[iSWVideoEstimate[texts]/60.]]] <> " min (no questions meanwhile)."],
           {iSL[model <> " \:3067\:9332\:308b (\:5b9f\:6642\:9593)", "Record with " <> model <> " (real time)"] -> "Record",
+           (* v1.73: \:5225\:306e\:58f0 ($SlideVideoFastVoice) \:306e gpt-realtime \:3067\:901f\:304f\:4f5c\:308b *)
+           iSL["\:58f0 " <> ToString[$SlideVideoFastVoice] <> " \:306e " <> iSWVideoFastModel[] <> " \:3067\:901f\:304f\:4f5c\:308b",
+             "Render fast with the voice " <> ToString[$SlideVideoFastVoice] <> " on " <> iSWVideoFastModel[]] -> "FastAlt",
            iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"}],
         True, ChoiceDialog[
         iSL["\:97f3\:58f0\:30e2\:30c7\:30eb " <> model <> " (GPT-Live) \:306f\:5b9f\:6642\:9593\:3067\:3057\:304b\:58f0\:3092\:4f5c\:308c\:307e\:305b\:3093\:3002\:9332\:308b\:3068\:304d\:306f\:539f\:7a3f\:3092\:30b9\:30d4\:30fc\:30ab\:30fc\:3067\:8aad\:307f\:4e0a\:3052\:306a\:304c\:3089 1 \:679a\:305a\:3064\:9332\:97f3\:3059\:308b\:306e\:3067\:3001\:304a\:3088\:305d " <>
@@ -9864,6 +10597,7 @@ SlideTalkVideo[nb_NotebookObject, opts : OptionsPattern[]] := Module[
          iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"}]]];
     Switch[choice,
       "Fast", model = iSWVideoFastModel[]; engine = "Realtime",
+      "FastAlt", voice = "realtime:" <> ToString[$SlideVideoFastVoice]; model = iSWVideoFastModel[]; engine = "Realtime",
       "Record", Null,
       _, Return[Failure["Cancelled", <||>]]]];
   (* v1.68: GPT-Live \:5c02\:7528\:306e\:58f0\:306f gpt-realtime-* \:3067\:4f5c\:308c\:306a\:3044 (\:97f3\:58f0\:30e2\:30c7\:30eb\:304c gpt-realtime-* \:306e\:3068\:304d\:30fb\:300c\:901f\:304f\:4f5c\:308b\:300d) *)
@@ -9895,8 +10629,8 @@ SlideTalkVideo[nb_NotebookObject, opts : OptionsPattern[]] := Module[
     Return[iSWVideoFail["SlideVideoNoFFmpeg",
       "ffmpeg \:304c\:898b\:3064\:304b\:308a\:307e\:305b\:3093\:3002winget install Gyan.FFmpeg \:3067\:5165\:308c\:308b\:304b\:3001$SlideFFmpegPath \:306b\:30d1\:30b9\:3092\:8a2d\:5b9a\:3057\:3066\:304f\:3060\:3055\:3044\:3002",
       "ffmpeg was not found. Install it (winget install Gyan.FFmpeg) or set $SlideFFmpegPath."]]];
-  (* \:30b9\:30e9\:30a4\:30c9\:306e\:753b\:50cf *)
-  img = iSWVideoImages[nb];
+  (* \:30b9\:30e9\:30a4\:30c9\:306e\:753b\:50cf (v1.73: \:5225\:306e\:8a00\:8a9e\:306e\:7248\:306f\:305d\:306e\:8a00\:8a9e\:3067\:63cf\:304f) *)
+  img = iSWVideoImages[nb, If[deckView, None, vlang]];
   If[FailureQ[img], Return[img]];
   images = img["Files"];
   count = Length[images];
@@ -9924,11 +10658,12 @@ SlideTalkVideo[nb_NotebookObject, opts : OptionsPattern[]] := Module[
       "Duration" -> Replace[Lookup[v, "Duration", 0.], Except[_?NumericQ] -> 0.],
       "Pieces" -> MapIndexed[<|"At" -> Lookup[#1, "At", None], "Audio" -> Lookup[pfiles, Key[{k, First[#2]}], None]|> &,
         Select[Replace[Lookup[v, "Pieces", {}], Except[_List] -> {}], AssociationQ]]|>], videos];
-  titles = Replace[Quiet[iSWSlideTitles[nb]], Except[_List] -> {}];
-  out = Replace[OptionValue["Output"], Automatic :> iSWVideoOutput[nb]];
+  titles = Replace[Quiet[If[deckView, iSWSlideTitles[nb], iSWSlideTitlesLang[nb, vlang]]], Except[_List] -> {}];
+  out = Replace[OptionValue["Output"], Automatic :> iSWVideoOutput[nb, vlang]];
   meta = <|"Notebook" -> nb, "Deck" -> Replace[Quiet[NotebookFileName[nb]], Except[_String] -> ""],
-    "Title" -> iSWVideoDeckTitle[nb], "Voice" -> voice, "Model" -> If[engine === "Local", None, model],
-    "Engine" -> engine, "Language" -> If[AssociationQ[plan], plan["Language"], Quiet[SlideTalkLanguage[nb]]],
+    "Title" -> If[vlang === vbase, iSWVideoDeckTitle[nb], iSWVideoEditionTitle[nb, vlang]],
+    "Voice" -> voice, "Model" -> If[engine === "Local", None, model],
+    "Engine" -> engine, "Language" -> vlang,
     "Mode" -> mode, "SlidesDigest" -> iSWVideoDeckDigest[nb],
     "TalkDigest" -> Hash[{vkey, Normal[speech], Normal[pspeech]}, "SHA256", "HexString"]|>;
   If[engine === "Live",
@@ -9989,10 +10724,14 @@ SlideTalkVideoStatus[] := <|
 iSWVideoComposePollPeek[job_Association] := If[Quiet[ProcessStatus[job["Process"]]] === "Running",
   <|"Status" -> "Running", "Seconds" -> iSWFFmpegProgress[job["ProgressFile"]]|>, <|"Status" -> "Finishing"|>];
 
-iSWTalkVideoAction[nb_] := Module[{r},
-  r = SlideTalkVideo[nb];
+iSWTalkVideoAction[nb_] := Module[{r, lang},
+  (* v1.73: \:3069\:306e\:8a00\:8a9e\:306e\:52d5\:753b\:304b (\:8a71\:3059\:8a00\:8a9e\:3068\:3082\:3046\:4e00\:3064\:3002$SlideVideoLanguages) *)
+  lang = If[Head[nb] === NotebookObject, iSWVideoLangPick[nb, iSL["\:52d5\:753b\:4f5c\:6210", "Video"]], None];
+  If[! StringQ[lang], Return[Failure["Cancelled", <||>]]];
+  r = Block[{$iSWVideoAgainLabel = iSL["\:52d5\:753b\:4f5c\:6210", "Video"]}, SlideTalkVideo[nb, "Language" -> lang]];
   Which[
     FailureQ[r] && First[r] === "Cancelled", Null,
+    AssociationQ[r] && r["Status"] === "Translating", Null,
     FailureQ[r],
       iSWStatusClearLater[nb];
       MessageDialog[iSL["\:52d5\:753b\:3092\:4f5c\:308c\:307e\:305b\:3093\:3067\:3057\:305f:\n", "Could not make the video:\n"] <> iSWVideoFailText[r]],
@@ -10345,11 +11084,13 @@ iSWYTTruncateBytes[s_String, n_Integer] := Module[{t = s},
   While[Length[StringToByteArray[t, "UTF-8"]] > n, t = StringDrop[t, -Max[1, Ceiling[(Length[StringToByteArray[t, "UTF-8"]] - n)/3]]]];
   t];
 
-iSWYTDescription[meta_Association, tl_Association, title_String, chapters_] := Module[{lines, ch},
+iSWYTDescription[meta_Association, tl_Association, title_String, chapters_] := iSWYTDescription[meta, tl, title, chapters, {}];
+(* v1.73: extra = \:898b\:51fa\:3057\:306e\:3042\:3068\:306b\:8db3\:3059\:884c (\:5225\:306e\:8a00\:8a9e\:306e\:7248\:306a\:3089 "Japanese version: <URL>") *)
+iSWYTDescription[meta_Association, tl_Association, title_String, chapters_, extra_List] := Module[{lines, ch},
   lines = {title,
     StringRiffle[Select[{iSWYTOneLine[Lookup[meta, "Event", ""]], iSWYTOneLine[Lookup[meta, "Date", ""]]}, # =!= "" &], " "],
     iSWYTOneLine[Lookup[meta, "Author", ""]]};
-  lines = Select[lines, # =!= "" &];
+  lines = Select[Join[lines, iSWYTOneLine /@ Select[extra, StringQ]], # =!= "" &];
   ch = If[TrueQ[chapters], iSWVideoChapters[Lookup[tl, "Slides", {}], title], {}];
   If[ch =!= {}, lines = Join[lines, {""}, (iSWClock[#[[1]]] <> " " <> #[[2]]) & /@ ch]];
   iSWYTTruncateBytes[StringRiffle[lines, "\n"], 4900]];
@@ -10367,23 +11108,40 @@ SlideYouTubeUpload[opts : OptionsPattern[]] := With[{nb = iSWResolveTargetNb[]},
 
 SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] := Module[
   {interactive, nb = None, deck = None, file, tl, res, cur, meta, pl, title, desc, tags, privacy, category, lang,
-   size, fdate, prev, token, metadata, video, id, url, status, entry, method, choice},
+   size, fdate, prev, token, metadata, video, id, url, status, entry, method, choice, edition = None, langOpt, extra = {},
+   vlang = None, vbase = None},
   interactive = Replace[OptionValue["Interactive"], Automatic -> True];
+  (* v1.73: "File" \:3092\:6e21\:3055\:306a\:3051\:308c\:3070\:3001\:52d5\:753b\:306e\:8a00\:8a9e vlang ("Language"\:3001\:6307\:5b9a\:306a\:3057 = \:8a71\:3059\:8a00\:8a9e) \:306e <\:30c7\:30c3\:30ad>_narrated_<vlang>.mp4\:3002
+     \:8a00\:8a9e\:306e\:7121\:3044\:53e4\:3044\:540d\:524d (<\:30c7\:30c3\:30ad>_narrated.mp4) \:306f\:5148\:306b\:305d\:306e\:8a00\:8a9e\:306e\:540d\:524d\:3078\:79fb\:3059\:3002
+     edition = \:5143\:306e\:539f\:7a3f\:306e\:8a00\:8a9e vbase \:3067\:306a\:3044\:52d5\:753b: \:984c\:30fb\:96c6\:4f1a\:30fb\:8457\:8005\:306f\:8a33\:3001\:8aac\:660e\:6b04\:306b\:5143\:306e\:8a00\:8a9e\:306e\:52d5\:753b\:306e URL *)
   Which[
     Head[src] === NotebookObject,
       nb = src; deck = Quiet[NotebookFileName[nb]];
-      file = Replace[OptionValue["File"], Automatic :> iSWVideoOutput[nb]],
+      If[OptionValue["File"] === Automatic,
+        Quiet[iSWVideoMigrateLegacy[nb]];
+        vlang = iSWVideoLangOf[nb, OptionValue["Language"]]; vbase = iSWVideoBaseLang[nb]];
+      file = Replace[OptionValue["File"], Automatic :> iSWVideoOutput[nb, vlang]],
     StringQ[src] && ToLowerCase[FileExtension[src]] === "nb",
-      deck = src; file = Replace[OptionValue["File"], Automatic :> FileNameJoin[{DirectoryName[src], FileBaseName[src] <> "_narrated.mp4"}]],
+      deck = src;
+      If[OptionValue["File"] === Automatic,
+        Quiet[iSWVideoMigrateLegacy[src]];
+        vlang = iSWVideoLangOf[src, OptionValue["Language"]]; vbase = iSWDeckTalkLanguage[src]];
+      file = Replace[OptionValue["File"], Automatic :> iSWVideoOutputOfDeck[src, vlang]],
     StringQ[src],
       file = src,
     True, Return[iSWVideoFail["SlideYouTubeNoVideo", "\:52d5\:753b\:304c\:6307\:5b9a\:3055\:308c\:3066\:3044\:307e\:305b\:3093\:3002", "No video was given."]]];
+  edition = If[StringQ[vlang] && StringQ[vbase] && vlang =!= vbase, vlang, None];
+  langOpt = If[StringQ[vlang], {"Language" -> vlang}, {}];
   (* \:52d5\:753b\:304c\:7121\:3051\:308c\:3070 (\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:304b\:3089\:306a\:3089) \:5148\:306b\:4f5c\:308b *)
   If[! FileExistsQ[file],
     If[Head[nb] === NotebookObject && interactive && TrueQ[ChoiceDialog[
-        iSL["\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b\:304c\:307e\:3060\:3042\:308a\:307e\:305b\:3093\:3002\:5148\:306b\:4f5c\:3063\:3066\:304b\:3089\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3057\:307e\:3059\:304b?", "There is no narrated video yet. Make it first, then upload?"],
+        If[StringQ[vlang],
+          iSL[iSWTalkLangName[vlang] <> "\:306e\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b (" <> FileNameTake[file] <> ") \:304c\:307e\:3060\:3042\:308a\:307e\:305b\:3093\:3002\:5148\:306b\:4f5c\:3063\:3066\:304b\:3089\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3057\:307e\:3059\:304b?",
+            "There is no " <> iSWTalkLangName[vlang] <> " narrated video (" <> FileNameTake[file] <> ") yet. Make it first, then upload?"],
+          iSL["\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b\:304c\:307e\:3060\:3042\:308a\:307e\:305b\:3093\:3002\:5148\:306b\:4f5c\:3063\:3066\:304b\:3089\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3057\:307e\:3059\:304b?", "There is no narrated video yet. Make it first, then upload?"]],
         {iSL["\:4f5c\:3063\:3066\:304b\:3089\:4e0a\:3052\:308b", "Make it, then upload"] -> True, iSL["\:3084\:3081\:308b", "Cancel"] -> False}]],
-      res = SlideTalkVideo[nb];
+      res = SlideTalkVideo[nb, Sequence @@ langOpt];
+      If[AssociationQ[res] && res["Status"] === "Translating", Return[res]];
       If[! (AssociationQ[res] && res["Status"] === "Done"),
         Return[Which[FailureQ[res], res,
           AssociationQ[res] && res["Status"] === "Recording",
@@ -10402,7 +11160,8 @@ SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] :
           {iSL["\:4f5c\:308a\:76f4\:3057\:3066\:304b\:3089\:4e0a\:3052\:308b", "Remake, then upload"] -> "Remake", iSL["\:3053\:306e\:307e\:307e\:4e0a\:3052\:308b", "Upload as is"] -> "AsIs",
            iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"}],
         "Remake",
-          res = SlideTalkVideo[nb];
+          res = SlideTalkVideo[nb, Sequence @@ langOpt];
+          If[AssociationQ[res] && res["Status"] === "Translating", Return[res]];
           If[! (AssociationQ[res] && res["Status"] === "Done"),
             Return[If[FailureQ[res], res, iSWVideoFail["SlideYouTubeNoVideo", "\:52d5\:753b\:3092\:4f5c\:308a\:76f4\:305b\:307e\:305b\:3093\:3067\:3057\:305f\:3002", "Could not remake the video."]]]];
           tl = Replace[iSWReadJSON[iSWVideoTimelineFile[file]], Except[_Association] -> <||>],
@@ -10420,10 +11179,17 @@ SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] :
   If[Head[nb] === NotebookObject && Quiet[CurrentValue[nb, {TaggingRules, "SourceVault", "CloudPublishable"}]] === False,
     Return[iSWVideoFail["SlideYouTubePrivate", "\:3053\:306e\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:306f\:975e\:516c\:958b (Private) \:3068\:5ba3\:8a00\:3055\:308c\:3066\:3044\:308b\:306e\:3067 YouTube \:3078\:306f\:4e0a\:3052\:307e\:305b\:3093\:3002",
       "This notebook is declared Private, so it is not uploaded to YouTube."]]];
-  title = Replace[OptionValue["Title"], Automatic :> With[{t = Lookup[tl, "Title", Lookup[meta, "Title", ""]]},
+  (* v1.73: \:5225\:306e\:8a00\:8a9e\:306e\:7248: \:984c\:30fb\:96c6\:4f1a\:30fb\:8457\:8005\:306f\:305d\:306e\:8a00\:8a9e\:306e\:8a33 (\:3042\:308c\:3070)\:3001\:5143\:306e\:8a00\:8a9e\:306e\:52d5\:753b\:3092\:4e0a\:3052\:3066\:3044\:308c\:3070\:8aac\:660e\:6b04\:306b\:305d\:306e URL *)
+  If[StringQ[edition],
+    If[Head[nb] === NotebookObject, meta = Join[meta, iSWVideoEditionMeta[nb, edition]]];
+    With[{h = iSWYTHistory[StringReplace[file, "_narrated_" <> vlang <> ".mp4" ~~ EndOfString -> "_narrated_" <> vbase <> ".mp4"]]},
+      If[h =!= {} && StringQ[Lookup[Last[h], "URL", None]],
+        extra = {iSWTalkLangNameEn[vbase] <> " version: " <> Last[h]["URL"]}]]];
+  title = Replace[OptionValue["Title"], Automatic :> With[{t = If[StringQ[edition] && Head[nb] === NotebookObject,
+        iSWVideoEditionTitle[nb, edition], Lookup[tl, "Title", Lookup[meta, "Title", ""]]]},
     If[StringQ[t] && StringTrim[t] =!= "", t, FileBaseName[file]]]];
   title = StringTake[iSWYTOneLine[title], UpTo[100]];
-  desc = Replace[OptionValue["Description"], Automatic :> iSWYTDescription[meta, tl, title, OptionValue["Chapters"]]];
+  desc = Replace[OptionValue["Description"], Automatic :> iSWYTDescription[meta, tl, title, OptionValue["Chapters"], extra]];
   desc = iSWYTTruncateBytes[StringReplace[ToString[desc], {"<" -> "\:ff1c", ">" -> "\:ff1e"}], 4900];
   tags = Replace[OptionValue["Tags"], Automatic :> Select[DeleteDuplicates[
       iSWYTOneLine /@ Flatten[{Lookup[meta, "Event", ""], Lookup[meta, "Aliases", {}]}]], # =!= "" && StringLength[#] <= 30 &]];
@@ -10431,8 +11197,10 @@ SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] :
   privacy = Replace[OptionValue["Privacy"], Automatic :> $SlideYouTubePrivacy];
   If[! MemberQ[{"unlisted", "private", "public"}, privacy], privacy = "unlisted"];
   category = ToString[Replace[OptionValue["Category"], Automatic :> $SlideYouTubeCategory]];
-  lang = Replace[OptionValue["Language"], Automatic :> Replace[Lookup[tl, "Language", None],
-    Except[_String] :> If[Head[nb] === NotebookObject, Quiet[SlideTalkLanguage[nb]], None]]];
+  lang = If[StringQ[vlang], vlang, Replace[OptionValue["Language"], Automatic :> Replace[Lookup[tl, "Language", None],
+    Except[_String] :> If[Head[nb] === NotebookObject, Quiet[SlideTalkLanguage[nb]], None]]]];
+  (* v1.73: YouTube \:306e\:8a00\:8a9e\:306f\:30b3\:30fc\:30c9 ("English" -> "en") *)
+  If[StringQ[lang], lang = Replace[iSWTalkLangCode[lang], Except[_String] -> lang]];
   size = FileByteCount[file];
   fdate = DateString[FileDate[file], "ISODateTime"];
   (* \:540c\:3058\:30d5\:30a1\:30a4\:30eb\:3092\:524d\:306b\:4e0a\:3052\:3066\:3044\:308c\:3070\:77e5\:3089\:305b\:308b *)
@@ -10464,6 +11232,8 @@ SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] :
       Column[{Style[iSL["YouTube \:306b\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3057\:307e\:3059", "Upload to YouTube"], Bold, 12],
         Grid[{
           {iSL["\:984c", "Title"], title},
+          (* v1.73 *)
+          If[StringQ[lang], {iSL["\:8a00\:8a9e", "Language"], iSWTalkLangName[lang] <> If[StringQ[edition], iSL[" (\:5143\:306e\:539f\:7a3f\:306f" <> iSWTalkLangName[vbase] <> "\:3002\:8a33\:306e\:7248)", " (translated from " <> iSWTalkLangName[vbase] <> ")"], ""]}, Nothing],
           {iSL["\:516c\:958b\:7bc4\:56f2", "Visibility"], Switch[privacy, "unlisted", iSL["\:9650\:5b9a\:516c\:958b (\:30ea\:30f3\:30af\:3092\:77e5\:3063\:3066\:3044\:308b\:4eba\:3060\:3051\:304c\:898b\:3089\:308c\:308b)", "Unlisted (anyone with the link)"],
             "private", iSL["\:975e\:516c\:958b", "Private"], _, iSL["\:516c\:958b", "Public"]]},
           {iSL["\:9577\:3055", "Length"], If[NumericQ[Lookup[tl, "Duration", None]], iSWClock[tl["Duration"]], "?"]},
@@ -10739,10 +11509,13 @@ iSWYTOfferBrowserQ[f_] := TrueQ[ChoiceDialog[
   {iSL["\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b", "Upload in the browser"] -> True, iSL["\:3084\:3081\:308b", "Cancel"] -> False}, WindowTitle -> "YouTube"]];
 
 (* \:62bc\:3057\:305f\:3089\:3059\:3050\:72b6\:614b\:884c\:306b\:51fa\:3059 (\:51fa\:306a\:3051\:308c\:3070\:30dc\:30bf\:30f3\:306e\:51e6\:7406\:304c\:59cb\:307e\:3063\:3066\:3044\:306a\:3044)\:3002\:9014\:4e2d\:306e\:30e1\:30c3\:30bb\:30fc\:30b8\:3082\:62fe\:3044\:3001\:60f3\:5b9a\:5916\:306e\:623b\:308a\:5024\:306f\:898b\:305b\:308b *)
-iSWYouTubeAction[nb_] := Module[{ed, r, msgs},
+iSWYouTubeAction[nb_] := Module[{ed, r, msgs, lang},
   iSWTrace["YT action >"];
+  (* v1.73: \:3069\:306e\:8a00\:8a9e\:306e\:52d5\:753b\:3092\:4e0a\:3052\:308b\:304b (\:8a71\:3059\:8a00\:8a9e\:3068\:3082\:3046\:4e00\:3064\:3002$SlideVideoLanguages) *)
+  lang = If[Head[nb] === NotebookObject, iSWVideoLangPick[nb, "YouTube"], None];
+  If[! StringQ[lang], iSWTrace["YT action < no language"]; Return[Failure["Cancelled", <||>]]];
   iSWStatus[nb, iSL["YouTube: \:6e96\:5099\:3057\:3066\:3044\:307e\:3059...", "YouTube: preparing..."]];
-  ed = EvaluationData[SlideYouTubeUpload[nb]];
+  ed = EvaluationData[Block[{$iSWVideoAgainLabel = "YouTube"}, SlideYouTubeUpload[nb, "Language" -> lang]]];
   r = ed["Result"];
   msgs = Take[Replace[ed["MessagesText"], Except[_List] -> {}], UpTo[4]];
   iSWTrace["YT action < " <> ToString[Head[r]] <> If[FailureQ[r], " " <> ToString[First[r]], ""] <>
@@ -10852,7 +11625,7 @@ iSWRefreshTalkGenLabel[] := ($iSWTalkGenLabel =
 
 (* v1.2: "Safe"->True \:3067 ClaudeCode \:3068\:5b8c\:5168\:975e\:5e72\:6e09
    (LoadPaletteSettings \:3082 P:/M: \:8a2d\:5b9a\:6b04\:3082\:7701\:7565)\:3002\:30d5\:30ea\:30fc\:30ba\:5207\:308a\:5206\:3051\:7528 *)
-$SlideWorkflowInteractiveVersion = "1.70";
+$SlideWorkflowInteractiveVersion = "1.71";
 Options[ShowSlidePalette] = {"Safe" -> False};
 
 (* v1.39: \:30d1\:30ec\:30c3\:30c8\:3092\:300c\:4f5c\:6210\:300d\:3068\:300c\:767a\:8868\:300d\:306b\:5206\:3051\:308b\:3002\:4f5c\:6210 = \:30b9\:30e9\:30a4\:30c9\:3068\:539f\:7a3f\:30fb\:60f3\:5b9a\:554f\:7b54\:3092\:4f5c\:308b (\:77e5\:8b58\:30b0\:30e9\:30d5 / 1 \:679a\:305a\:3064 /
@@ -11052,6 +11825,12 @@ ShowSlidePalette[OptionsPattern[]] := Module[{safe = TrueQ[OptionValue["Safe"]]}
         iSWTip[iSWButton2[iSL["\:30dd\:30b9\:30bf\:30fc", "Poster"], RGBColor[0.4, 0.45, 0.65],
             With[{nb = iSWNotebook[]}, If[nb =!= $Failed, iSWPosterAction[nb]]]],
           iSL["\:30b9\:30e9\:30a4\:30c9\:3092 KG \:306e\:90e8\:3067\:675f\:306d\:3066 A0 \:30dd\:30b9\:30bf\:30fc\:306b\:7d44\:307f\:3001<deck>_poster.pdf / .png \:3092\:66f8\:304d\:51fa\:3059 (v1.54)", "Lay the slides out as an A0 poster (blocks = KG parts) and write <deck>_poster.pdf / .png (v1.54)"]]],
+      (* v1.72: \:8a00\:8a9e\:306e\:7d44\:307f\:5408\:308f\:305b (\:30b9\:30e9\:30a4\:30c9\:306e\:4e3b\:8a00\:8a9e\:30fb\:5c0f\:3055\:3044\:5b57\:306e\:4f75\:8a18\:30fb\:97f3\:58f0\:30fb\:5b57\:5e55) \:3092\:6307\:793a\:30bb\:30eb\:306b\:66f8\:304f *)
+      iSWTip[iSWButton[iSL["\:8a00\:8a9e\:306e\:8a2d\:5b9a", "Languages"],
+          RGBColor[0.3, 0.45, 0.6],
+          With[{nb = iSWNotebook[]}, If[nb =!= $Failed, SlideLanguageDialog[nb]]]],
+        iSL["\:30b9\:30e9\:30a4\:30c9\:306e\:4e3b\:8a00\:8a9e\:30fb\:5c0f\:3055\:3044\:5b57\:3067\:4f75\:8a18\:3059\:308b\:8a00\:8a9e\:30fb\:97f3\:58f0\:30fb\:5b57\:5e55\:306e\:7d44\:307f\:5408\:308f\:305b\:3092\:9078\:3093\:3067\:6307\:793a\:30bb\:30eb\:306b\:66f8\:304f\:3002\:300c\:767b\:9332\:300d\:3067 mp4 \:3068\:767b\:9332\:7c3f\:304c\:305d\:306e\:8a2d\:5b9a\:306b\:306a\:308b",
+          "Choose the slide language, a small second language, the voice and the subtitles; written to the directive cell. Register then makes the mp4 and the registry follow them"]],
       iSWButtonRow[
         iSWTip[iSWButton2[iSL["\:767b\:9332", "Register"], RGBColor[0.35, 0.55, 0.4],
           With[{nb = iSWNotebook[]}, If[nb =!= $Failed, iSWTalkRegisterAction[nb]]]],
@@ -11133,12 +11912,12 @@ ShowSlideTalkPalette[] := (
       iSWButtonRow[
         iSWTip[iSWButton2[iSL["\:52d5\:753b\:4f5c\:6210", "Video"], RGBColor[0.3, 0.45, 0.65],
             With[{nb = iSWNotebook[]}, If[nb =!= $Failed, iSWTalkVideoAction[nb]]]],
-          iSL["\:767a\:8868\:306e\:8a2d\:5b9a\:306e\:58f0 (\:767a\:8868\:30dc\:30a4\:30b9\:30fb\:97f3\:58f0\:30e2\:30c7\:30eb) \:3067\:539f\:7a3f\:3092\:8aad\:3093\:3060\:97f3\:58f0\:3068\:30b9\:30e9\:30a4\:30c9\:3092\:5408\:308f\:305b\:3066 <\:30c7\:30c3\:30ad>_narrated.mp4 \:3092\:4f5c\:308b\:3002\:30ed\:30fc\:30ab\:30eb\:306e\:58f0\:3068 gpt-realtime \:306f\:518d\:751f\:305b\:305a\:306b\:901f\:304f\:4f5c\:308b\:3002gpt-live-1 \:306f\:8aad\:307f\:4e0a\:3052\:306a\:304c\:3089\:9332\:308b (\:5b9f\:6642\:9593\:3002\:540c\:3058\:58f0\:306e gpt-realtime \:3067\:901f\:304f\:4f5c\:308b\:3053\:3068\:3082\:3067\:304d\:308b)",
-            "Make <deck>_narrated.mp4: the slides with the talk read in the voice from the talk settings (voice + voice model). Local voices and gpt-realtime render fast without playing; gpt-live-1 records while reading aloud (real time, or render fast with gpt-realtime in the same voice)"]],
+          iSL["\:767a\:8868\:306e\:8a2d\:5b9a\:306e\:58f0 (\:767a\:8868\:30dc\:30a4\:30b9\:30fb\:97f3\:58f0\:30e2\:30c7\:30eb) \:3067\:539f\:7a3f\:3092\:8aad\:3093\:3060\:97f3\:58f0\:3068\:30b9\:30e9\:30a4\:30c9\:3092\:5408\:308f\:305b\:3066 <\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>.mp4 \:3092\:4f5c\:308b\:3002\:30ed\:30fc\:30ab\:30eb\:306e\:58f0\:3068 gpt-realtime \:306f\:518d\:751f\:305b\:305a\:306b\:901f\:304f\:4f5c\:308b\:3002gpt-live-1 \:306f\:8aad\:307f\:4e0a\:3052\:306a\:304c\:3089\:9332\:308b (\:5b9f\:6642\:9593\:3002\:540c\:3058\:58f0\:306e gpt-realtime \:3067\:901f\:304f\:4f5c\:308b\:3053\:3068\:3082\:3067\:304d\:308b)\:3002v1.73: \:62bc\:3059\:3068\:8a00\:8a9e (\:8a71\:3059\:8a00\:8a9e / \:82f1\:8a9e) \:3092\:9078\:3076\:3002\:82f1\:8a9e\:306f\:82f1\:8a9e\:306e\:30b9\:30e9\:30a4\:30c9\:3068\:539f\:7a3f\:306e\:82f1\:8a33\:306e\:8aad\:307f\:4e0a\:3052\:3067 <\:30c7\:30c3\:30ad>_narrated_en.mp4 (\:8db3\:308a\:306a\:3044\:8a33\:306f\:5148\:306b\:4f5c\:308b)",
+            "Make <deck>_narrated_<lang>.mp4: the slides with the talk read in the voice from the talk settings (voice + voice model). Local voices and gpt-realtime render fast without playing; gpt-live-1 records while reading aloud (real time, or render fast with gpt-realtime in the same voice). v1.73: choose the language first; English makes <deck>_narrated_en.mp4 from the English slides and the translated talk (missing translations are made first)"]],
         iSWTip[iSWButton2["YouTube", RGBColor[0.75, 0.22, 0.2],
             With[{nb = iSWNotebook[]}, If[nb =!= $Failed, iSWYouTubeAction[nb]]]],
-          iSL["\:4f5c\:3063\:305f\:52d5\:753b\:3092 YouTube \:306b\:9650\:5b9a\:516c\:958b (\:30ea\:30f3\:30af\:3092\:77e5\:3063\:3066\:3044\:308b\:4eba\:3060\:3051) \:3067\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3059\:308b\:3002\:8aac\:660e\:6b04\:306b\:679a\:3054\:3068\:306e\:30c1\:30e3\:30d7\:30bf\:30fc\:3002\:521d\:56de\:306f OAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8\:306e\:767b\:9332\:3068\:30d6\:30e9\:30a6\:30b6\:3067\:306e\:8a31\:53ef\:3002PrivacyLevel 0.5 \:4ee5\:4e0a\:3068\:975e\:516c\:958b\:306e\:30ce\:30fc\:30c8\:306f\:4e0a\:3052\:306a\:3044\:3002Google \:306e\:9ad8\:5ea6\:306a\:4fdd\:8b77\:6a5f\:80fd (Advanced Protection) \:306e\:30a2\:30ab\:30a6\:30f3\:30c8\:306f\:8a31\:53ef\:3067\:304d\:306a\:3044 (\:30a8\:30e9\:30fc 400: policy_enforced) \:306e\:3067\:300c\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b\:300d= YouTube Studio \:3067\:4e0a\:3052\:3001\:984c\:30fb\:8aac\:660e\:30fb\:30bf\:30b0\:3092\:5199\:3057\:3066 URL \:3092\:8a18\:9332",
-            "Upload the video to YouTube as unlisted (anyone with the link), with per-slide chapters in the description. The first time: register an OAuth client and allow it in the browser. Talks with PrivacyLevel 0.5+ and Private notebooks are not uploaded. Accounts in Google's Advanced Protection cannot allow it (Error 400: policy_enforced): use \"Upload in the browser\" (YouTube Studio; the title, description and tags are prepared and the URL is recorded)"]]],
+          iSL["\:4f5c\:3063\:305f\:52d5\:753b\:3092 YouTube \:306b\:9650\:5b9a\:516c\:958b (\:30ea\:30f3\:30af\:3092\:77e5\:3063\:3066\:3044\:308b\:4eba\:3060\:3051) \:3067\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3059\:308b\:3002\:8aac\:660e\:6b04\:306b\:679a\:3054\:3068\:306e\:30c1\:30e3\:30d7\:30bf\:30fc\:3002\:521d\:56de\:306f OAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8\:306e\:767b\:9332\:3068\:30d6\:30e9\:30a6\:30b6\:3067\:306e\:8a31\:53ef\:3002PrivacyLevel 0.5 \:4ee5\:4e0a\:3068\:975e\:516c\:958b\:306e\:30ce\:30fc\:30c8\:306f\:4e0a\:3052\:306a\:3044\:3002Google \:306e\:9ad8\:5ea6\:306a\:4fdd\:8b77\:6a5f\:80fd (Advanced Protection) \:306e\:30a2\:30ab\:30a6\:30f3\:30c8\:306f\:8a31\:53ef\:3067\:304d\:306a\:3044 (\:30a8\:30e9\:30fc 400: policy_enforced) \:306e\:3067\:300c\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b\:300d= YouTube Studio \:3067\:4e0a\:3052\:3001\:984c\:30fb\:8aac\:660e\:30fb\:30bf\:30b0\:3092\:5199\:3057\:3066 URL \:3092\:8a18\:9332\:3002v1.73: \:62bc\:3059\:3068\:8a00\:8a9e (\:8a71\:3059\:8a00\:8a9e / \:82f1\:8a9e) \:3092\:9078\:3076\:3002\:82f1\:8a9e\:306f <\:30c7\:30c3\:30ad>_narrated_en.mp4 (\:7121\:3051\:308c\:3070\:4f5c\:308b) \:3092\:82f1\:8a9e\:306e\:984c (EnglishTitle: \:304b\:8a33) \:3068\:30c1\:30e3\:30d7\:30bf\:30fc\:3067\:4e0a\:3052\:3001\:8aac\:660e\:6b04\:306b\:5143\:306e\:52d5\:753b\:306e URL",
+            "Upload the video to YouTube as unlisted (anyone with the link), with per-slide chapters in the description. The first time: register an OAuth client and allow it in the browser. Talks with PrivacyLevel 0.5+ and Private notebooks are not uploaded. Accounts in Google's Advanced Protection cannot allow it (Error 400: policy_enforced): use \"Upload in the browser\" (YouTube Studio; the title, description and tags are prepared and the URL is recorded). v1.73: choose the language first; English uploads <deck>_narrated_en.mp4 (made if missing) with the English title (EnglishTitle: or translated) and chapters, linking the original video"]]],
 
       (* 5. \:767a\:8868\:306e\:8a2d\:5b9a (\:62bc\:3059\:305f\:3073\:306b\:6b21\:3078) *)
       iSWSectionLabel[" \:767a\:8868\:306e\:8a2d\:5b9a", " Talk settings"],
@@ -11161,8 +11940,8 @@ ShowSlideTalkPalette[] := (
         iSL["\:97f3\:58f0\:4f1a\:8a71 (\:5fdc\:7b54 on / realtime: \:306e\:58f0) \:306e\:30d7\:30ed\:30d0\:30a4\:30c0\:3002\:62bc\:3059\:305f\:3073\:306b\:6b21\:3078",
           "Provider for voice answering (answer on / realtime: voices). Click to cycle"]],
       iSWSettingButton[$iSWVoiceModelLabel, SlideCycleVoiceModel[],
-        iSL["\:97f3\:58f0\:4f1a\:8a71\:306e\:30e2\:30c7\:30eb\:3002\:62bc\:3059\:305f\:3073\:306b\:6b21\:3078 (gpt-realtime-2.1 / gpt-realtime-2.1-mini / gpt-live-1)\:3002gpt-live-1 \:306f\:5168\:4e8c\:91cd\:3067\:3001\:30b9\:30e9\:30a4\:30c9\:64cd\:4f5c\:3068\:8cea\:554f\:306f SourceVault\:30fb\:30a6\:30a7\:30d6\:3078\:59d4\:8b72\:3057\:3066\:7b54\:3048\:308b\:3002\:5fdc\:7b54 off \[RightArrow] on \:3067\:53cd\:6620",
-          "Voice answering model; click to cycle (gpt-realtime-2.1 / -mini / gpt-live-1). gpt-live-1 is full duplex and answers by delegating to slide control, SourceVault and the web. Takes effect when answering restarts"]],
+        iSL["\:97f3\:58f0\:4f1a\:8a71\:306e\:30e2\:30c7\:30eb\:3002\:62bc\:3059\:305f\:3073\:306b\:6b21\:3078 (gpt-realtime-2.1 / gpt-realtime-2.1-mini / gpt-live-1 / gpt-live-1.1)\:3002gpt-live-* \:306f\:5168\:4e8c\:91cd\:3067\:3001\:30b9\:30e9\:30a4\:30c9\:64cd\:4f5c\:3068\:8cea\:554f\:306f SourceVault\:30fb\:30a6\:30a7\:30d6\:3078\:59d4\:8b72\:3057\:3066\:7b54\:3048\:308b\:3002\:5fdc\:7b54 off \[RightArrow] on \:3067\:53cd\:6620",
+          "Voice answering model; click to cycle (gpt-realtime-2.1 / -mini / gpt-live-1 / gpt-live-1.1). gpt-live-* is full duplex and answers by delegating to slide control, SourceVault and the web. Takes effect when answering restarts"]],
       iSWSettingButton[$iSWQuestionModeLabel, SlideCycleQuestionMode[],
         iSL["\:767a\:8868\:4e2d\:306e\:8cea\:554f\:306e\:53d7\:3051\:65b9 (\:62bc\:3059\:305f\:3073\:306b\:6b21\:3078)\:3002\:8cea\:554f\:30bf\:30a4\:30e0 = 1 \:679a\:3054\:3068\:306b\:8cea\:554f\:6642\:9593 (\:8aad\:307f\:4e0a\:3052\:4e2d\:306f\:30de\:30a4\:30af\:5207)\:3002\:7279\:5b9a\:30ef\:30fc\:30c9 = \:8aad\:307f\:4e0a\:3052\:4e2d\:306b\:300c\:8cea\:554f\:300d\:300c\:30b9\:30e9\:30a4\:30c9\:300d\:306a\:3069\:304c\:805e\:3053\:3048\:305f\:3089\:767a\:8868\:3092\:6b62\:3081\:3066\:8cea\:7591\:3002\:4e8c\:6bb5\:69cb\:3048 = \:805e\:304d\:624b\:306e\:58f0\:3067\:6b62\:3081\:3001\:8cea\:554f\:304b\:306f gpt-live \:304c\:5224\:65ad\:3002\:7279\:5b9a\:30ef\:30fc\:30c9 / \:4e8c\:6bb5\:69cb\:3048\:306f gpt-live-1 \:306e\:3068\:304d\:3060\:3051 (* \:306f\:4eca\:306e\:30e2\:30c7\:30eb\:3067\:306f\:8cea\:554f\:30bf\:30a4\:30e0)",
           "How questions are taken during a talk (click to cycle). Question time = a window after each slide (mic off while reading). Keywords = stop the talk when a listener says an allowed word. Two-stage = stop on a listener's voice; gpt-live judges if it was a question. Keywords / two-stage need gpt-live-1 (* = question time with the current model)"]]
@@ -15525,6 +16304,112 @@ SlideSetTalkLanguage[nb_NotebookObject, langIn_String, OptionsPattern[]] := Modu
   iSWStatus[nb, iSL["\:8a71\:3059\:8a00\:8a9e: ", "Speaking language: "] <> iSWTalkLangInfoText[nb]];
   iSWStatusClearLater[nb];
   <|"Language" -> lang, "Directive" -> hit, "View" -> view|>];
+
+(* ---- v1.72: \:8a00\:8a9e\:306e\:7d44\:307f\:5408\:308f\:305b (\:30b9\:30e9\:30a4\:30c9\:306e\:4e3b\:8a00\:8a9e\:30fb\:4f75\:8a18\:30fb\:97f3\:58f0\:30fb\:5b57\:5e55) \:3092\:6307\:793a\:30bb\:30eb\:306b\:66f8\:304f ----
+   SlideSetLanguages[nb, <|"SlideLanguage" -> "en", "SecondaryLanguage" -> None, "Language" -> "jv", "Subtitle" -> "ja"|>]
+   None / "" = \:305d\:306e\:884c\:3092\:7a7a\:306b\:3059\:308b (= \:6307\:5b9a\:306a\:3057)\:3002\:30ad\:30fc\:3092\:6e21\:3055\:306a\:304b\:3063\:305f\:884c\:306f\:89e6\:3089\:306a\:3044\:3002
+   \:66f8\:304f\:5148\:306f Title: / SlideURL: \:306a\:3069\:306e\:30e1\:30bf\:884c\:3092\:6301\:3064\:6700\:521d\:306e\:6307\:793a\:30bb\:30eb (\:7121\:3051\:308c\:3070\:6700\:521d\:306e\:6307\:793a\:30bb\:30eb\:3001\:305d\:308c\:3082\:7121\:3051\:308c\:3070\:5148\:982d\:306b\:4f5c\:308b) *)
+$iSWLanguageKeys = {"SlideLanguage", "SecondaryLanguage", "Language", "Subtitle", "MultiLangTracks"};
+
+(* \:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:306e\:6bb5: {"ja", "en"} / "ja, en" -> "ja, en"\:30022 \:3064\:672a\:6e80\:306f "" (\:4f5c\:3089\:306a\:3044) *)
+iSWTracksText[v_List] := With[{c = DeleteDuplicates[Select[iSWLangOrNone /@ v, StringQ]]},
+  If[Length[c] >= 2, StringRiffle[c, ", "], ""]];
+iSWTracksText[v_String] := iSWTracksText[StringSplit[v, {",", "/", "\:3001", WhitespaceCharacter ..}]];
+iSWTracksText[_] := "";
+
+SlideSetLanguages[spec_Association] := With[{nb = iSWNotebook[]},
+  If[nb === $Failed, $Failed, SlideSetLanguages[nb, spec]]];
+SlideSetLanguages[nb_NotebookObject, specIn_Association] := Module[
+  {spec, dcs, reads, target, c, lines, done = {}, lastMeta, out, newText},
+  spec = Association[KeyValueMap[#1 -> If[#1 === "MultiLangTracks", iSWTracksText[#2], Replace[iSWLangOrNone[#2], None -> ""]] &,
+    KeyTake[specIn, $iSWLanguageKeys]]];
+  If[spec === <||>, Return[<||>]];
+  dcs = Replace[Quiet[Cells[nb, CellStyle -> "Directive"]], Except[_List] -> {}];
+  reads = Select[{#, Quiet[NotebookRead[#]]} & /@ dcs, Head[#[[2]]] === Cell &];
+  target = SelectFirst[reads, AnyTrue[StringSplit[iCellText[#[[2]]], "\n"], ListQ[iSWDirectiveMetaLine[#]] &] &,
+    If[reads === {}, None, First[reads]]];
+  If[target === None,
+    (* \:6307\:793a\:30bb\:30eb\:304c\:7121\:3044: \:5148\:982d\:306b\:4f5c\:308b *)
+    SelectionMove[nb, Before, Notebook];
+    NotebookWrite[nb, Cell[StringRiffle[KeyValueMap[#1 <> ": " <> #2 &, spec], "\n"], "Directive"]];
+    Return[Join[spec, <|"Directive" -> "Created"|>]]];
+  c = target[[2]];
+  lines = StringSplit[StringReplace[iCellText[c], "\r\n" -> "\n"], "\n", All];
+  out = Map[With[{kv = iSWDirectiveMetaLine[#]},
+      If[ListQ[kv] && KeyExistsQ[spec, kv[[1]]] && ! MemberQ[done, kv[[1]]],
+        AppendTo[done, kv[[1]]]; kv[[1]] <> ": " <> spec[kv[[1]]],
+        #]] &, lines];
+  (* \:7121\:304b\:3063\:305f\:30ad\:30fc\:306f\:30e1\:30bf\:884c\:306e\:6700\:5f8c\:306e\:5f8c\:308d\:3078 *)
+  lastMeta = Max[0, Flatten[Position[ListQ[iSWDirectiveMetaLine[#]] & /@ out, True]]];
+  (* \:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:306e\:6bb5\:306f\:3001\:4f5c\:3089\:306a\:3044\:306a\:3089\:884c\:3092\:8db3\:3055\:306a\:3044 (\:4eca\:307e\:3067\:306e\:30c7\:30c3\:30ad\:306e\:6307\:793a\:30bb\:30eb\:3092\:5897\:3084\:3055\:306a\:3044) *)
+  With[{add = KeyValueMap[#1 <> ": " <> #2 &,
+      KeySelect[KeyDrop[spec, done], ! (# === "MultiLangTracks" && spec["MultiLangTracks"] === "") &]]},
+    If[add =!= {}, out = Join[Take[out, lastMeta], add, Drop[out, lastMeta]]]];
+  newText = StringRiffle[out, "\n"];
+  NotebookWrite[target[[1]], Cell[newText, Sequence @@ Rest[List @@ c]]];
+  Quiet[iSWRefreshTalkLangLabel[nb]];
+  iSWStatus[nb, iSL["\:8a00\:8a9e\:306e\:8a2d\:5b9a: ", "Languages: "] <> Quiet[iSWRegisterLangSummary[nb]]];
+  iSWStatusClearLater[nb];
+  spec];
+
+(* \:7d44\:307f\:5408\:308f\:305b\:306e\:898b\:672c (\:30c0\:30a4\:30a2\:30ed\:30b0\:306e\:30dc\:30bf\:30f3) *)
+$SlideLanguagePresets = {
+  iSL["\:65e5\:672c\:8a9e\:306e\:307f (\:65e2\:5b9a)", "Japanese only (default)"] ->
+    <|"SlideLanguage" -> None, "SecondaryLanguage" -> None, "Language" -> "ja", "Subtitle" -> None|>,
+  iSL["\:65e5\:672c\:8a9e\:30b9\:30e9\:30a4\:30c9 + \:82f1\:8a9e\:306e\:4f75\:8a18", "Japanese slides + small English"] ->
+    <|"SlideLanguage" -> "ja", "SecondaryLanguage" -> "en", "Language" -> "ja", "Subtitle" -> None|>,
+  iSL["\:65e5\:672c\:8a9e\:30b9\:30e9\:30a4\:30c9 + \:82f1\:8a9e\:306e\:4f75\:8a18 + \:82f1\:8a9e\:5b57\:5e55", "Japanese slides + small English + English subtitles"] ->
+    <|"SlideLanguage" -> "ja", "SecondaryLanguage" -> "en", "Language" -> "ja", "Subtitle" -> "en"|>,
+  iSL["\:82f1\:8a9e\:30b9\:30e9\:30a4\:30c9\:30fb\:30b8\:30e3\:30ef\:8a9e\:306e\:97f3\:58f0\:30fb\:65e5\:672c\:8a9e\:5b57\:5e55", "English slides, Javanese voice, Japanese subtitles"] ->
+    <|"SlideLanguage" -> "en", "SecondaryLanguage" -> None, "Language" -> "jv", "Subtitle" -> "ja"|>,
+  iSL["\:82f1\:8a9e\:30b9\:30e9\:30a4\:30c9\:30fb\:82f1\:8a9e\:306e\:97f3\:58f0\:30fb\:65e5\:672c\:8a9e\:5b57\:5e55", "English slides, English voice, Japanese subtitles"] ->
+    <|"SlideLanguage" -> "en", "SecondaryLanguage" -> None, "Language" -> "en", "Subtitle" -> "ja"|>,
+  (* \:591a\:8a00\:8a9e Sliden \:30ef\:30fc\:30eb\:30c9 (NCG Gallery): \:53c2\:52a0\:8005\:304c\:624b\:5143\:3067 \:65e5\:672c\:8a9e / English \:3092\:9078\:3076\:300216:9 \:306e mp4 \:306f\:305d\:306e\:307e\:307e *)
+  iSL["\:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9: \:65e5\:672c\:8a9e / \:82f1\:8a9e\:3092\:53c2\:52a0\:8005\:304c\:5207\:308a\:66ff\:3048 (\:97f3\:58f0\:306f\:65e5\:672c\:8a9e)", "Multi-language world: viewers switch Japanese / English (Japanese voice)"] ->
+    <|"SlideLanguage" -> None, "SecondaryLanguage" -> None, "Language" -> "ja", "Subtitle" -> None, "MultiLangTracks" -> {"ja", "en"}|>,
+  iSL["\:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9: \:65e5\:672c\:8a9e / \:82f1\:8a9e\:3092\:5207\:308a\:66ff\:3048 + \:82f1\:8a9e\:5b57\:5e55", "Multi-language world: Japanese / English + English subtitles"] ->
+    <|"SlideLanguage" -> None, "SecondaryLanguage" -> None, "Language" -> "ja", "Subtitle" -> "en", "MultiLangTracks" -> {"ja", "en"}|>};
+
+$iSWLanguageChoices := Join[{"" -> iSL["(\:6307\:5b9a\:306a\:3057)", "(none)"]},
+  (# -> iSWTalkLangName[#]) & /@ {"ja", "en", "jv", "zh", "ko", "fr", "de", "es"}];
+
+(* \:8a00\:8a9e\:306e\:8a2d\:5b9a\:306e\:30c0\:30a4\:30a2\:30ed\:30b0: \:898b\:672c\:3092\:9078\:3076\:304b 4 \:3064\:3092\:9078\:3093\:3067\:300c\:6307\:793a\:30bb\:30eb\:306b\:66f8\:304f\:300d\:3002\:305d\:306e\:3042\:3068\:300c\:767b\:9332\:300d\:3067 mp4\:30fb\:767b\:9332\:7c3f\:304c\:305d\:306e\:8a2d\:5b9a\:306b\:306a\:308b *)
+SlideLanguageDialog[] := With[{nb = iSWNotebook[]}, If[nb === $Failed, $Failed, SlideLanguageDialog[nb]]];
+SlideLanguageDialog[nb_NotebookObject] := Module[{meta = Quiet[iSWDeckMetaOf[nb]], init, tr0},
+  init = AssociationMap[Replace[iSWLangOrNone[Lookup[meta, #, None]], None -> ""] &, DeleteCases[$iSWLanguageKeys, "MultiLangTracks"]];
+  (* \:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:306e\:6bb5 (\:6bb5 0 / \:6bb5 1) *)
+  tr0 = With[{t = Lookup[meta, "MultiLangTracks", None]}, If[MatchQ[t, {_String, __String}], Take[t, 2], {"", ""}]];
+  With[{n2 = nb, i0 = init, t0 = tr0, presets = $SlideLanguagePresets, choices = $iSWLanguageChoices},
+    CreateDialog[DynamicModule[{sl = i0["SlideLanguage"], se = i0["SecondaryLanguage"], vo = i0["Language"], su = i0["Subtitle"],
+        ta = t0[[1]], tb = t0[[2]]},
+      Column[{
+        Style[iSL["\:767a\:8868\:306e\:8a00\:8a9e\:306e\:7d44\:307f\:5408\:308f\:305b", "Language combination of the talk"], Bold, 14],
+        Style[iSL["\:898b\:672c:", "Presets:"], 11],
+        Column[Map[Function[p, Button[p[[1]],
+            (sl = Replace[p[[2]]["SlideLanguage"], None -> ""]; se = Replace[p[[2]]["SecondaryLanguage"], None -> ""];
+             vo = Replace[p[[2]]["Language"], None -> ""]; su = Replace[p[[2]]["Subtitle"], None -> ""];
+             {ta, tb} = With[{t = Lookup[p[[2]], "MultiLangTracks", None]}, If[MatchQ[t, {_String, __String}], Take[t, 2], {"", ""}]]),
+            Appearance -> "Frameless", BaseStyle -> {FontColor -> RGBColor[0.2, 0.35, 0.65], 11}]], presets]],
+        Grid[{
+          {iSL["\:30b9\:30e9\:30a4\:30c9\:306e\:4e3b\:8a00\:8a9e", "Slide language"], PopupMenu[Dynamic[sl], choices], Style[iSL["\:7a7a = \:8868\:793a\:306e\:307e\:307e", "none = as shown"], 9, Gray]},
+          {iSL["\:5c0f\:3055\:3044\:5b57\:306e\:4f75\:8a18", "Small second language"], PopupMenu[Dynamic[se], choices], Style[iSL["\:7a7a = \:4f75\:8a18\:306a\:3057", "none = no second line"], 9, Gray]},
+          {iSL["\:97f3\:58f0", "Voice"], PopupMenu[Dynamic[vo], choices], Style[iSL["\:7a7a = \:5143\:306e\:539f\:7a3f\:306e\:8a00\:8a9e", "none = the script's language"], 9, Gray]},
+          {iSL["\:5b57\:5e55", "Subtitles"], PopupMenu[Dynamic[su], choices], Style[iSL["VRChat \:3067\:306f\:30c1\:30e3\:30c3\:30c8\:6b04\:306b\:6d41\:3059", "sent to the VRChat chatbox"], 9, Gray]},
+          {iSL["\:591a\:8a00\:8a9e\:30ef\:30fc\:30eb\:30c9\:306e\:6bb5", "Multi-language world tracks"],
+            Row[{PopupMenu[Dynamic[ta], choices], " / ", PopupMenu[Dynamic[tb], choices]}],
+            Style[iSL["NCG Gallery \:306e \:65e5\:672c\:8a9e / English \:306e\:30dc\:30bf\:30f3\:3067\:9078\:3076\:6bb5 (\:4e0a / \:4e0b)\:3002\:7a7a = \:4f5c\:3089\:306a\:3044",
+              "the tracks chosen by the world's buttons (top / bottom); none = not made"], 9, Gray]}},
+          Alignment -> Left, Spacings -> {1, 0.8}],
+        Style[iSL["\:66f8\:3044\:305f\:3042\:3068\:300c\:767b\:9332\:300d\:3092\:62bc\:3059\:3068\:3001\:8db3\:308a\:306a\:3044\:8a33\:3092\:4f5c\:3063\:3066\:304b\:3089 mp4 \:3068\:767b\:9332\:7c3f\:3092\:3053\:306e\:8a2d\:5b9a\:306b\:3057\:307e\:3059\:3002",
+          "After writing, press Register: missing translations are made, then the mp4 and the registry follow these settings."], 10, GrayLevel[0.35]],
+        Row[{
+          Button[iSL["\:6307\:793a\:30bb\:30eb\:306b\:66f8\:304f", "Write to the directive cell"],
+            (SlideSetLanguages[n2, <|"SlideLanguage" -> sl, "SecondaryLanguage" -> se, "Language" -> vo, "Subtitle" -> su,
+               "MultiLangTracks" -> {ta, tb}|>];
+             DialogReturn[]), Method -> "Queued"],
+          Button[iSL["\:3084\:3081\:308b", "Cancel"], DialogReturn[]]}, Spacer[10]]},
+        Spacings -> 1]],
+      WindowTitle -> iSL["\:767a\:8868\:306e\:8a00\:8a9e", "Talk languages"]]]];
 
 (* \:30d1\:30ec\:30c3\:30c8: \:8a71\:3059\:8a00\:8a9e\:3092\:9806\:306b (\:5143\:306e\:539f\:7a3f\:306e\:8a00\:8a9e \[RightArrow] \:8a33\:306e\:3042\:308b\:8a00\:8a9e \[RightArrow] \[Ellipsis]) *)
 SlideCycleTalkLanguage[] := With[{nb = iSWNotebook[]}, If[nb === $Failed, $Failed, SlideCycleTalkLanguage[nb]]];

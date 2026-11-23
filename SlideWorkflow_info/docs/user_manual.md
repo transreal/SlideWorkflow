@@ -1145,8 +1145,8 @@ $SlidePlayAnswering       (* realtime: の声で再生するときに質問(音�
 $SlideReadingFile         (* 全デッキ共通の読みの辞書ファイル。既定 Automatic = SourceVault の slidedecks/readings.txt *)
 $SlideRealtimeVoices      (* ボイスモデルのトグルに並べるクラウド音声(OpenAI Realtime / GPT-Live)の声名(既定 {"marin","cedar","harema","shida"})。一覧には "realtime:<声>" として出る。harema(日本語・女声)と shida(日本語・男声)は GPT-Live 専用で、音声モデルが gpt-live-* のときだけ出る。ポスター音声と動画の「速く作る」(gpt-realtime で作る)には使えない(v1.68) *)
 $SlideLiveDefaultVoice    (* 音声モデルが GPT-Live (gpt-live-1 など) のときの既定のクラウドの声(既定 "harema"。v1.70)。発表ボイスがローカルの声のまま「応答on」にすると音声応答はこの声で話し、声のトグルではクラウドの声の先頭に並ぶ。gpt-realtime-* のときは従来どおり $SourceVaultRealtimeVoice ("marin")。None で従来の動作 *)
-$SlideVoiceModel          (* 音声会話のモデル。既定 Automatic = $SlideVoiceDefaultModel (gpt-live-1。v1.36 から。そのプロバイダの一覧に無ければ $SourceVaultRealtimeModel)。"gpt-realtime-2.1" などを直接指定もできる。パレット「音声モデル」行 *)
-$SlideVoiceDefaultModel   (* $SlideVoiceModel が Automatic のときに使うモデル(既定 "gpt-live-1")。SourceVault 全体の既定($SourceVaultRealtimeModel)は変えない *)
+$SlideVoiceModel          (* 音声会話のモデル。既定 Automatic = $SlideVoiceDefaultModel (gpt-live-1.1。v1.71 から。v1.36〜v1.70 は gpt-live-1。そのプロバイダの一覧に無ければ $SourceVaultRealtimeModel)。"gpt-realtime-2.1" などを直接指定もできる。パレット「音声モデル」行 *)
+$SlideVoiceDefaultModel   (* $SlideVoiceModel が Automatic のときに使うモデル(既定 "gpt-live-1.1"、v1.70 までは "gpt-live-1")。SourceVault 全体の既定($SourceVaultRealtimeModel)は変えない *)
 $SlideVoiceProvider       (* 音声会話のプロバイダ。既定 Automatic = 登録簿の先頭("OpenAI")。候補は SlideVoiceModels[] のキー。パレット「音声プロバイダ」行 *)
 $SlideQuestionMode        (* 発表中の質問の受け方。"QuestionTime"(既定) | "Words" | "Detect"。詳細は 10.4 *)
 $SlideInterruptWords      (* "Words" モードで発表を止めてよい語のリスト(既定 Automatic = $SourceVaultRealtimeInterruptWords = {"質問","スライド"}) *)
@@ -1236,7 +1236,7 @@ SlideToggleMic["Quiet" -> True]
 
 #### 音声会話のモデル(gpt-realtime / gpt-live)
 
-パレットの「設定」欄に「音声プロバイダ: OpenAI」「音声モデル: …」の 2 行があり、押すたびに次の候補へ切り替わります。既定のモデルは v1.36 から`$SlideVoiceDefaultModel`(`"gpt-live-1"`)です。関数では次を使います。
+パレットの「設定」欄に「音声プロバイダ: OpenAI」「音声モデル: …」の 2 行があり、押すたびに次の候補へ切り替わります。既定のモデルは`$SlideVoiceDefaultModel`(v1.71 から`"gpt-live-1.1"`、v1.36〜v1.70 は`"gpt-live-1"`)です。関数では次を使います。
 
 - `SlideVoiceModels[]` — プロバイダ -> 選べる音声会話モデルの一覧(SourceVault_realtimeの登録簿。未ロードなら組み込みの既定)。
 - `SlideCycleVoiceProvider[]` — `$SlideVoiceProvider`を次のプロバイダへ切り替えます(モデルがそのプロバイダに無ければ既定に戻す)。パレットの「音声プロバイダ」行。
@@ -1249,12 +1249,12 @@ SlideToggleMic["Quiet" -> True]
 SlideVoiceModels[]
 SlideCycleVoiceProvider[]
 SlideCycleVoiceModel[]
-SlideSetVoiceModel["gpt-live-1"]
+SlideSetVoiceModel["gpt-live-1.1"]
 SlideSetVoiceModel[Automatic]
 ```
 
 - **gpt-realtime-2.1 / -mini**: 1 つのモデルが聞いて考えて話します。スライド操作と資料の問い合わせは関数呼び出し(`show_slide` / `ask_sourcevault`)です。
-- **gpt-live-1**(GPT-Live、既定): 聞きながら話せる全二重の音声モデルです。作業は「クライアント委譲」でアプリ側へ回ってきます。スライド操作(「次のスライド」「3枚目を見せて」「〜のスライドを出して」)と発表内容の質問は、ワーカーが書き起こしから依頼を読み取り、Realtime と同じ処理(スライド操作 / SourceVault の資料 / 許可を得てからウェブ)で答えます。手元の資料に無いときは「ウェブで調べてもよいですか」と尋ね、「はい」でウェブを引きます。音声は 1 分 $0.05(秒単位の課金)。「情報」に通話秒数が出ます。モデルには、質疑を開くまで部屋の音を渡しません(スピーカー自身の音声応答の声を、スピーカーの自分の声を拾わないようにするため)。
+- **gpt-live-1.1 / gpt-live-1**(GPT-Live、既定は gpt-live-1.1): 聞きながら話せる全二重の音声モデルです。gpt-live-1 では、harema の声の高さが不安定になります。2026-11-21 の録音では、男声並みに下がる区間や急に高くなる区間がありました。gpt-live-1.1 では安定していました。作業は「クライアント委譲」でアプリ側へ回ってきます。スライド操作(「次のスライド」「3枚目を見せて」「〜のスライドを出して」)と発表内容の質問は、ワーカーが書き起こしから依頼を読み取り、Realtime と同じ処理(スライド操作 / SourceVault の資料 / 許可を得てからウェブ)で答えます。手元の資料に無いときは「ウェブで調べてもよいですか」と尋ね、「はい」でウェブを引きます。音声は 1 分 $0.05(秒単位の課金)。「情報」に通話秒数が出ます。モデルには、質疑を開くまで部屋の音を渡しません(スピーカー自身の音声応答の声を、スピーカーの自分の声を拾わないようにするため)。
 
 原稿の読み上げ・質問受付・マイクの操作はどちらのモデルでも同じです。動いている音声会話のモデルは途中で変えられないので、切り替えは「応答off→on」(または次の再生)から効きます。
 
@@ -1266,11 +1266,11 @@ SlideSetVoiceModel[Automatic]
 - `SlideCycleQuestionMode[]` — 質問タイム → 特定ワード → 二段構え の順に切り替えます(パレットの「質問: …」行)。
 - `SlideSetQuestionMode["QuestionTime" | "Words" | "Detect"]` — 直接指定します。
 
-選んだモードが今のモデルで効かないとき(gpt-live-1 以外での「特定ワード」「二段構え」)は、質問タイムとして動きます。
+選んだモードが今のモデルで効かないとき(gpt-live-* 以外での「特定ワード」「二段構え」)は、質問タイムとして動きます。
 
 - **質問タイム**(`"QuestionTime"`、既定・全モデル): 1枚読むごとに`$SlideQuestionSeconds`の間だけ質問を待ちます。読み上げ中はマイクを切ります。
-- **特定ワード**(`"Words"`、gpt-live-1のみ): 読み上げ中もマイクを聞き、聞き手が「質問」「スライド」(`$SlideInterruptWords`)を含む言葉で話しかけたときだけ発表を止めます。gpt-liveが「はい、どうぞ」と促し、質疑中は何でも受け付けます。独り言は無視します。
-- **二段構え**(`"Detect"`、gpt-live-1のみ): 聞き手の声が0.35秒続いたら発表を止め、質問かどうかはgpt-liveが判断します(独り言なら黙って数秒後に再開)。二段構えは読み上げ中も聞いているため質問タイムの待ちは取りません。
+- **特定ワード**(`"Words"`、gpt-live-*のみ): 読み上げ中もマイクを聞き、聞き手が「質問」「スライド」(`$SlideInterruptWords`)を含む言葉で話しかけたときだけ発表を止めます。gpt-liveが「はい、どうぞ」と促し、質疑中は何でも受け付けます。独り言は無視します。
+- **二段構え**(`"Detect"`、gpt-live-*のみ): 聞き手の声が0.35秒続いたら発表を止め、質問かどうかはgpt-liveが判断します(独り言なら黙って数秒後に再開)。二段構えは読み上げ中も聞いているため質問タイムの待ちは取りません。
 
 ```wolfram
 SlideSetQuestionMode["Words"]

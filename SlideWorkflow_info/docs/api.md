@@ -104,7 +104,8 @@ n枚目をm番目へ移動する。
 
 ### SlideDeckImages[nbfile, opts] → {Image...}
 全スライドを16:9画像リストとして安定に生成する(クリップボード/ウィンドウ非依存)。
-Options: `ImageSize -> $SlideImageSize`, `"Slides" -> All | 範囲` (対象スライド指定), `"Environment" -> "SlideShow"` (ScreenStyleEnvironment), `"WindowWidth" -> 960`, `"IncludeInput" -> Automatic` (`$SlideIncludeInput`を参照。`Automatic|True|False|"Visual"`。個別セルは`CellTags->"ShowInput"`で常に残せる), `"Verbose" -> False`, `"Margins" -> Automatic` ($SlideMarginsまたは`{{left,right},{bottom,top}}` px), `"Reflow" -> True`, `"MaxWindowWidth" -> 1600`, `"VideoMarker" -> False` (v1.69: True で動画セルを一色の矩形として描く。読み上げ動画の合成位置の計測用)
+Options: `ImageSize -> $SlideImageSize`, `"Slides" -> All | 範囲` (対象スライド指定), `"Environment" -> "SlideShow"` (ScreenStyleEnvironment), `"WindowWidth" -> 960`, `"IncludeInput" -> Automatic` (`$SlideIncludeInput`を参照。`Automatic|True|False|"Visual"`。個別セルは`CellTags->"ShowInput"`で常に残せる), `"Verbose" -> False`, `"Margins" -> Automatic` ($SlideMarginsまたは`{{left,right},{bottom,top}}` px), `"Reflow" -> True`, `"MaxWindowWidth" -> 1600`, `"VideoMarker" -> False` (v1.69: True で動画セルを一色の矩形として描く。読み上げ動画の合成位置の計測用), `"Languages" -> Automatic` (v1.72: Automatic = 指示セルの `SlideLanguage:` / `SecondaryLanguage:` | `<|"Slide" -> 主言語, "Secondary" -> 併記|>` | None = 表示のまま)
+スライドの言語 (v1.72): 指示セルに `SlideLanguage:` (主言語) / `SecondaryLanguage:` (小さい字で併記。倍率 `$SlideSecondaryMagnification`、色 `$SlideSecondaryColor`) があれば、書き出しのときだけセルを差し替えて描く (ノートブックの表示は変えない)。各セルの原文と訳 (英訳の保存形式) のうち言語の合う側を使う。どちらも未指定なら表示のまま。
 動画セル (v1.69) は代表フレーム (`poster=`、既定 `$SlideVideoPoster` = 最後のフレーム) の画像に置き換えて描く。全面の動画 (`## !video`) は全面画像と同じく画素のまま中央に合成。
 **自動リフロー(`"Reflow"`)**: 内容が縦に収まらないスライドは、そのままでは縦横一律に縮小され幅も縮むため右に大きな余白が残る(実測: 高さ1215pxのスライドが0.79倍→右余白439px)。`"Reflow" -> True`(既定)は折返し幅 `WindowWidth` を段階的に広げて再描画し、**最終的な内容幅が最大になる幅**を探索する(広げすぎると図など不動要素が相対的に小さくなり再び余白が増えるため、単純な最大化ではなく最良点を選ぶ)。最初から収まるスライドは初回描画で確定するので出力・処理時間とも従来と同一。上限は `"MaxWindowWidth"`(pt)で、そこまで広げても収まらない場合のみ従来どおり縮小して `SlideDeckImages::ovflw` を出す。`"Verbose" -> True` でリフロー後の幅を表示。
 
@@ -113,28 +114,36 @@ Options: `ImageSize -> $SlideImageSize`, `"Slides" -> All | 範囲` (対象ス�
 Options: `SlideDeckImages`と同じ
 
 ### SlideDeckExportVideo[nbfile | images, mp4file, opts] → String
-Sliden(VRChat)互換のmp4(30fps、1枚≒1秒、先頭29フレーム+末尾スライド重複)を書き出す。
-Options: `"Durations" -> Automatic | {秒...}` (各スライドの表示秒数), `FrameRate -> 30`, `BitRate -> Automatic` (`$SlideVideoBitRate`、既定 8 Mbps。v1.65)
+Sliden(VRChat)互換のmp4(30fps、1枚≒1秒、先頭29フレーム+末尾に最後の枚 8 フレーム、長さ = 枚数 + 0.23 秒 (v1.72))を書き出す。以前の末尾 30 フレーム (長さ = 枚数 + 0.97 秒) は、四捨五入でページ数を数える Sliden で最後に 1 ページ余った。
+Options: `"Durations" -> Automatic | {秒...}` (各スライドの表示秒数), `FrameRate -> 30`, `BitRate -> Automatic` (`$SlideVideoBitRate`、既定 8 Mbps。v1.65), `"Tracks" -> None` (v1.72: `{"ja", "en"}` など = 言語ごとに描いた枚を上から段に積む 1920 x 1080k の多言語 Sliden ワールド用。BitRate は段数倍)。`SlideDeckImages` のオプションも渡せる。
 例: `SlideDeckExportVideo["deck.nb", "out.mp4", "Durations" -> {3, 5, 4}]`
 
 ## 読み上げ付きの動画 (録画) と YouTube の限定公開 (v1.59)
 発表パレットの「動画」節: **動画作成** (`SlideTalkVideo`) と **YouTube** (`SlideYouTubeUpload`)。
 
 ### SlideTalkVideo[] / SlideTalkVideo[nb, opts] → Association
-発表の設定で選んだ声 (発表ボイス `$SlideVoice` + 音声モデル `$SlideVoiceModel`) で原稿を読んだ音声と、スライドの画像を合わせて `<デッキ>_narrated.mp4` を作る。原稿はライブの再生と同じ (話す言語の訳、無ければ元の原稿。原稿モードがポスターならポスター原稿の枚だけ) で、読みの辞書も当てる。
+発表の設定で選んだ声 (発表ボイス `$SlideVoice` + 音声モデル `$SlideVoiceModel`) で原稿を読んだ音声と、スライドの画像を合わせて `<デッキ>_narrated_<言語>.mp4` を作る。原稿はライブの再生と同じ (話す言語の訳、無ければ元の原稿。原稿モードがポスターならポスター原稿の枚だけ) で、読みの辞書も当てる。v1.72 までの言語の無い名前 `<デッキ>_narrated.mp4` は、時刻表の言語の名前へ自動で移す (mp4・時刻表・YouTube の記録)。
 - ローカルの声 (Piper / AivisSpeech): 合成した wav をそのまま使う (再生しない。`<デッキ>_voice/` は再生と共通のキャッシュ)。
 - `realtime:` の声 + gpt-realtime-*: `SourceVaultRealtimeRender` が **再生せずに** wav へ書く (実時間より速い。1 枚 1 セッションを `$SlideTalkVideoParallel` 本並べる)。キャッシュ名は `rt-<モデル>-<声>`。
 - クラウドの声 (`realtime:`) は、デッキの機密度 (デッキに指定した PrivacyLevel とノートの Private 宣言の大きい方) が 0.5 以上なら使わず、`Failure["SlideCloudVoicePrivate", <|"PrivacyLevel" -> pl, ...|>]` を返す (2026-10-31)。ローカルの声 (AivisSpeech など) を選ぶ。
-- `realtime:` の声 + gpt-live-1: GPT-Live は実時間でしか話さないので、押すと「gpt-live-1 で録る (実時間) / 同じ声の gpt-realtime で速く作る / やめる」を聞く。録るときは原稿を読み上げながら 1 枚ずつ録音し (質問は受けない、ワーカー 1.13 の narrate `"record"`)、読み終えると自動で動画にする。止めても録れた枚は残り、次は続きから録る。
+- `realtime:` の声 + gpt-live-*: GPT-Live は実時間でしか話さないので、押すと「gpt-live-1 で録る (実時間) / 同じ声の gpt-realtime で速く作る / 声 `$SlideVideoFastVoice` の gpt-realtime で速く作る / やめる」を聞く。録るときは原稿を読み上げながら 1 枚ずつ録音し (質問は受けない、ワーカー 1.13 の narrate `"record"`)、読み終えると自動で動画にする。止めても録れた枚は残り、次は続きから録る。
 - 枚の長さ = `$SlideTalkVideoLeadIn` (0.5 s) + 声 + `$SlideVoiceGap` (0.8 s)。原稿の無い枚は 3 秒、最後の枚に `$SlideTalkVideoTail` (1.5 s)。
 - 画像は `<デッキ>_slides/NN.png` (保存済みなら別プロセスで描く)。描画のハッシュ (`<デッキ>_state.json` の `ImagesSlidesDigest`) が同じなら描き直さない。
 - 合成は ffmpeg 1 回 (`iSWFFmpegExe` = 完全なパス、無ければ `winget install Gyan.FFmpeg` か `$SlideFFmpegPath`): 画像は concat demuxer、声はカーネルが枚の長さどおりに 1 本の wav (48 kHz) にまとめる、H.264 (`-tune stillimage`, CRF `$SlideTalkVideoQuality`) + AAC 48 kHz、`$SlideTalkVideoFrameRate` fps。ffmpeg には ASCII のパスだけを渡す (作業フォルダへ写す)。実測: 47 枚・29 分の発表 (ほのか) で 70 秒、57 MB。
-- 隣に時刻表 `<デッキ>_narrated.json` (各枚の Start / Duration / Title / Narrated、SlidesDigest) を書く。YouTube のチャプターの元。
-Options: `"Output"`, `"Voice"`, `"Model"`, `"Live"` (Automatic = 聞く | `"Record"` | `"Fast"`), `"Parallel"`, `"Interactive"`。
-戻り値: `<|"Status" -> "Done", "File", "Duration", "Slides", "Missing" (声の無い枚), "Timeline", ...|>`、録音を始めたときは `<|"Status" -> "Recording", "From", "Slides"|>`。
+- 隣に時刻表 `<デッキ>_narrated_<言語>.json` (各枚の Start / Duration / Title / Narrated、SlidesDigest) を書く。YouTube のチャプターの元。
+- 別の言語の版 (v1.73): `"Language" -> "en"` など話す言語と違う言語を渡すと `<デッキ>_narrated_en.mp4` を作る。スライドの文をその言語で描いた画像 (`<デッキ>_slides_en/`、記録は `ImagesSlidesDigest_en` など)、原稿のその言語の訳の読み上げ、枚の題もその言語。ポスター原稿のモードでは作れない。足りない訳 (スライドの文・原稿・動画の題・集会・著者) があれば先に訳すかを聞く (訳すと `<|"Status" -> "Translating"|>` を返し、終わったらもう一度押す。題は `EnglishTitle:` があればそれ)。ローカルの声がその言語を話せないときは `realtime:$SlideVideoFastVoice` と gpt-realtime で作る。パレットの「動画作成」は、押すと言語 (`$SlideVideoLanguages`) を選ぶ。
+Options: `"Output"`, `"Voice"`, `"Model"`, `"Live"` (Automatic = 聞く | `"Record"` | `"Fast"`), `"Parallel"`, `"Interactive"`, `"Language"` (v1.73、既定 Automatic = 話す言語)。
+戻り値: `<|"Status" -> "Done", "File", "Duration", "Slides", "Missing" (声の無い枚), "Timeline", ...|>`、録音を始めたときは `<|"Status" -> "Recording", "From", "Slides"|>`、訳を作り始めたときは `<|"Status" -> "Translating", ...|>`。
 
 ### SlideTalkVideoStatus[] → Association
 `<|"Recording" (gpt-live-1 で録っている最中), "Encoding" (ffmpeg の進み), "Last" (最後の結果)|>`。
+
+### $SlideVideoLanguages
+型: Automatic | {String...}, 初期値: `Automatic`
+発表パレットの「動画作成」「YouTube」で選べる動画の言語 (v1.73)。`Automatic` = 話す言語と、もう一つ (話す言語が英語なら日本語、それ以外は英語)。`{"ja"}` のように 1 つだけにすると選ぶ窓を出さない。
+### $SlideVideoFastVoice
+型: String, 初期値: `"marin"`
+動画を gpt-realtime で速く作るときの声 (v1.73)。GPT-Live 専用の声 (harema など) の代わりと、別の言語の版でローカルの声がその言語を話せないときに使う。
 
 ### SlidePosterAudio[] / SlidePosterAudio[nb, opts] → <|"Status" -> "Done", "File", "Format", "Duration", "Slides", "Timeline", "Synthesized", "Reused"|> (v1.61)
 ポスター原稿 (SlidePosterTalk セル。前置きの Opening は最初の枚の頭) を、発表の設定の声 (発表ボイス + 音声モデル) で読んだ **1 本の音声ファイル**
@@ -150,15 +159,16 @@ Options: `"Output"`, `"Voice"`, `"Model"`, `"Live"` (Automatic = 聞く | `"Reco
 
 ### SlideYouTubeUpload[] / SlideYouTubeUpload[nb | deck.nb | video.mp4, opts] → Association
 読み上げ付きの動画を YouTube Data API v3 で **限定公開 (unlisted)** でアップロードする (再開可能アップロード、8 MiB ずつ、5xx は位置を訊いて続きから)。
-- 題 = 指示セルの `Title:` (無ければデッキ名)。説明欄 = 題・集会と日付・著者 + 時刻表から作る **チャプター** (同じ題目の続きはまとめ、10 秒未満の章は次の題目に譲る。3 つ未満なら付けない)。
+- 題 = 指示セルの `Title:` (無ければデッキ名)。説明欄 = 題・集会と日付・著者 + 時刻表 (`<デッキ>_narrated_<言語>.json`) から作る **チャプター** (同じ題目の続きはまとめ、10 秒未満の章は次の題目に譲る。3 つ未満なら付けない)。
 - 動画が無い / スライドが動画より新しいときは作り直すかを聞く。同じファイルを前に上げていれば知らせる (`"Force" -> True` で上げる)。
 - **上げない**: 指示セルの `PrivacyLevel:` が 0.5 以上の発表、非公開 (TaggingRules SourceVault/CloudPublishable = False) と宣言したノート。上げる前に必ず確認のダイアログを出す。
-- 上げた記録は `<デッキ>_narrated_youtube.json`、URL はクリップボードへ。
-- **ブラウザで上げる (v1.67)**: Google アカウントが「高度な保護機能 (Advanced Protection)」に入っていると、Google の審査を通っていない自作の OAuth クライアントには YouTube への投稿を許可できない (google.com/device が「アクセスをブロック: SlideWorkflow は高度な保護機能で承認されていません」= エラー 400: policy_enforced)。そのときは確認のダイアログ (またはデバイスコードの窓) の「ブラウザで上げる」を押す: YouTube Studio のアップロード画面を開き、動画のパスをクリップボードに置き、題・説明 (チャプター)・タグを「コピー」ボタンで写せる窓を出す。上げたあと動画のリンクを窓に貼って「記録して確かめる」と、API で上げたときと同じ `<デッキ>_narrated_youtube.json` に `"Method" -> "Browser"` で残る (次に同じ動画を上げようとすると「前に上げています」と出る)。**題・説明・タグは自動では入らない** (Studio で手で貼る)。記録のあと公開ページ (watch) の題・説明を読み、題がファイル名のまま・説明が空なら窓を閉じずに「Studio で編集を開く」へ案内する (貼って保存したら「確かめる」)。前にブラウザで上げた動画は、もう一度「YouTube」を押すと出る「題・説明を貼り直す」で同じ窓を開き直せる (Studio の編集画面が開き、題がクリップボードに入る)。
+- 上げた記録は `<デッキ>_narrated_<言語>_youtube.json`、URL はクリップボードへ。
+- 別の言語の版 (v1.73): ノートブック (またはデッキ) と `"Language" -> "en"` など話す言語と違う言語を渡すと、その言語の版 (`<デッキ>_narrated_en.mp4`、無ければ `SlideTalkVideo[nb, "Language" -> "en"]` で作る) を上げる。題は指示セルの `EnglishTitle:` (英語のとき) か訳した題、説明欄の集会・著者も訳、元の言語の動画を上げていればその URL を説明欄に書く。YouTube の言語 (defaultLanguage) もその言語。`"File"` を渡したときの `"Language"` は YouTube の言語だけ。パレットの「YouTube」は、押すと言語を選ぶ。
+- **ブラウザで上げる (v1.67)**: Google アカウントが「高度な保護機能 (Advanced Protection)」に入っていると、Google の審査を通っていない自作の OAuth クライアントには YouTube への投稿を許可できない (google.com/device が「アクセスをブロック: SlideWorkflow は高度な保護機能で承認されていません」= エラー 400: policy_enforced)。そのときは確認のダイアログ (またはデバイスコードの窓) の「ブラウザで上げる」を押す: YouTube Studio のアップロード画面を開き、動画のパスをクリップボードに置き、題・説明 (チャプター)・タグを「コピー」ボタンで写せる窓を出す。上げたあと動画のリンクを窓に貼って「記録して確かめる」と、API で上げたときと同じ記録ファイルに `"Method" -> "Browser"` で残る (次に同じ動画を上げようとすると「前に上げています」と出る)。**題・説明・タグは自動では入らない** (Studio で手で貼る)。記録のあと公開ページ (watch) の題・説明を読み、題がファイル名のまま・説明が空なら窓を閉じずに「Studio で編集を開く」へ案内する (貼って保存したら「確かめる」)。前にブラウザで上げた動画は、もう一度「YouTube」を押すと出る「題・説明を貼り直す」で同じ窓を開き直せる (Studio の編集画面が開き、題がクリップボードに入る)。
 - 上げ方: `"Method"` / `$SlideYouTubeMethod` = `Automatic` (既定。許可済みなら API、まだなら確認のダイアログで「Google で許可して上げる」か「ブラウザで上げる」を選ぶ) | `"API"` | `"Browser"` (いつもブラウザ。高度な保護機能のアカウントはこれにしておくとよい)。ブラウザで上げるのは人の操作が要るので `"Interactive" -> False` では失敗 (`SlideYouTubeBrowserInteractive`) を返す。
 
-Options: `"File"`, `"Title"`, `"Description"`, `"Tags"`, `"Privacy"` (既定 `$SlideYouTubePrivacy = "unlisted"`), `"Category"` (既定 `$SlideYouTubeCategory = "27"` 教育), `"Language"`, `"MadeForKids"` (False), `"Chapters"` (True), `"Interactive"`, `"Force"`, `"Method"` (v1.67、既定 `$SlideYouTubeMethod = Automatic`)。
-戻り値: `<|"Status" -> "Uploaded", "VideoId", "URL", "Privacy", "Title", ...|>`。ブラウザで上げるときは窓を開いた時点で `<|"Status" -> "Browser", "File", "Title"|>` (記録は窓のボタンで)。
+Options: `"File"`, `"Title"`, `"Description"`, `"Tags"`, `"Privacy"` (既定 `$SlideYouTubePrivacy = "unlisted"`), `"Category"` (既定 `$SlideYouTubeCategory = "27"` 教育), `"Language"` (v1.73: 動画の言語。`"File"` なしなら動画の選択、あれば YouTube の言語だけ), `"MadeForKids"` (False), `"Chapters"` (True), `"Interactive"`, `"Force"`, `"Method"` (v1.67、既定 `$SlideYouTubeMethod = Automatic`)。
+戻り値: `<|"Status" -> "Uploaded", "VideoId", "URL", "Privacy", "Title", ...|>`。ブラウザで上げるときは窓を開いた時点で `<|"Status" -> "Browser", "File", "Title"|>` (記録は窓のボタンで)。訳を作り始めたときは `<|"Status" -> "Translating"|>`。
 
 ### SlideYouTubeClient[] / SlideYouTubeClient[id, secret] / SlideYouTubeClient[File[json]] / SlideYouTubeClient[None]
 OAuth クライアント (Google Cloud の「OAuth クライアント ID」、種類は **テレビと入力が限られたデバイス**) を NBAccess 管轄の SystemCredential に保存する。`SlideYouTubeClientQ[]` で登録の有無 (値は返さない)。
@@ -192,10 +202,10 @@ HTTP の差し込み口 (テスト用)。`<|Method, URL, Headers, Body, TimeCons
 - **gpt-live-1 で読み上げ動画を録るとき**: 片は 1 つずつ別の wav に録る (`<デッキ>_voice/` の `{枚, "vN"}`)。時刻は待たずに前の片の直後に続けて録り、動画の終わりも待たない。動画の中の置き場所は合成が At どおりに決める (ライブの遅れに左右されない)。11-10 までは片の録音先を引くところで `{枚, "v1"}` を `Lookup` に渡して複数の鍵として引かれ、片が 1 つも録れていなかった (gpt-live の読み上げ動画は動画中が無音)。いまは `Key[..]` で引く。
 - **GPT-Live の読み上げ動画をやり直した実測 (11-10 12:50)**: 片の録音と確かめが 1 つも動かなかった。FE のカーネルに朝の版の 3 引数の `iSWPlaySlideRealtime` が残り、Get し直しても引数の形の違う古い定義が新しい定義より先に当たっていた。いまはこの版で引数の形を変えた関数の定義を先に `Clear` してから定義する (動画の節の関数 89 個と `iSWPlaySlideRealtime` / `iSWVideoSegments` / `iSWVideoCompose`)。
   - 同じ実測で GPT-Live は、前の読み上げの約 1.5 秒後に頼んだ片を 10 秒読まず、再依頼で原稿に無い話 (「では次に、研究の概要をお話しします…」) をし、その後の原稿も読まなかった。録音では、違う文 (書き起こしと原稿の一致度 0.45 未満) か何も話さなかった読み上げを、**音声会話を作り直してから** `$SlideLiveNarrationGap` (既定 3 秒) 置いて頼み直す (2 回まで。始めた直後の 1 回目は 2 回とも読めた)。GPT-Live の録音と動画の枚の片は、読み終わりから次の読み上げまでも `$SlideLiveNarrationGap` 空ける。発表中は会話を作り直さない (質疑の文脈を消さない)。
-  - **確かめの 3 つの基準 (11-10 13:35 の録り直しの実測から)**: (1) 話した文と原稿の 2 文字の組の一致度 0.6 以上、(2) 原稿の終わり (最後の 5 文字か 15%) を話した文の終わりで読んだ (0.6 以上)、(3) 録音では、声の鳴っている秒数 (50 ms ごとの RMS > 0.02) が原稿を毎秒 7 文字で読んだ長さの 55% 以上。実測では、正しい読み上げは一致度 1.0、言い換え (「再生前の説明です」→「再生の前に簡単に説明します」) は 0.62 で終わりの基準 0.17、途中で切れた読み上げ (書き起こし「…閉じる軌」、声 1.2 秒) は 0.92 で終わりの基準 0.25。1 つ目だけでは後の 2 つを通していた。読みの辞書で仮名にした語は書き起こしでは漢字のこともあるので、元の原稿とも比べて良い方を取る。
+  - **確かめの 3 つの基準 (11-10 13:35 の録り直しの実測から)**: (1) 話した文と原稿の 2 文字の組の一致度 0.6 以上、(2) 原稿の終わり (最後の 5 文字か 15%) を話した文の終わりで読んだ (0.6 以上)、(3) 録音では、声の鳴っている秒数 (50 ms ごとの RMS > 0.02) が原稿を毎秒 7 文字で読んだ長さの 55% 以上。実測では、正しい読み上げは一致度 1.0、言い換え (「再生の前に簡単に説明します」) は 0.62 で終わりの基準 0.17、途中で切れた読み上げ (書き起こし「…閉じる軌」、声 1.2 秒) は 0.92 で終わりの基準 0.25。1 つ目だけでは後の 2 つを通していた。読みの辞書で仮名にした語は書き起こしでは漢字のこともあるので、元の原稿とも比べて良い方を取る。
 - **「登録」(11-10 に確かめた)**: 登録簿の原稿は、動画の枚は再生前の原稿 → 再生中の原稿 (改行でつなぐ) の 1 つの文、動画だけの枚は空。登録簿の JSON と md には動画の情報も `vtalk` 行も入らない。Sliden mp4 は動画の枚が代表フレームの静止画 (1 枚 1 秒)。開いて表示を切り替えて保存しても描画ハッシュは変わらない (動画セルの `ImageSizeCache` は FE が表示環境ごとに書き直すので、描画ハッシュでは外す。外す前は登録のたびに mp4 を作り直し、想定問答も「変わった枚」になっていた)。保存前の開いたデッキから登録しても (軽い読み取りの経路) 同じ原稿になる。
 - **読み上げ動画 (`SlideTalkVideo`、YouTube 用)**: 枚の画像を描くとき動画セルを一色の矩形で描いて位置を測り (`videos.json`)、ffmpeg の `overlay` でその矩形に実動画を合成する (filter_complex はファイルに書いて `-/filter_complex` (ffmpeg 7 以降) で渡す)。前の原稿の間は台紙 (代表フレーム)、動画が終わると最後のフレームで止まる (`eof_action=repeat`)。片の声は wav の中のその時刻に置く。埋め込み動画の音声は使わない。gpt-live-1 で録るときは片ごとに別の wav (`{枚, "v1"}`)。
-- 時刻表 `<デッキ>_narrated.json` の各枚に `Video` (Start / Duration)。
+- 時刻表 `<デッキ>_narrated_<言語>.json` の各枚に `Video` (Start / Duration)。
 
 ### 関数
 - `SlideInsertVideo[]` (ファイル選択) / `SlideInsertVideo[nb, path, "Width" -> pt, "Poster" -> spec, "Talk" -> True]` — 動画セル (+ 再生中の原稿セル) を挿入。`SlideInsertVideoTalk[]` — 再生中の原稿セルだけ。
@@ -285,7 +295,7 @@ Scores / Margins)。実測 (CIHCD9、A0 2 列 × 4 段): 面積率 0.64〜0.87 �
 ポスター PDF を web に置き、ポスターの QR をその URL にする。指示セルに
 ```
 PosterURL: https://transreal.sakura.ne.jp/cn/CIHCD9-poster.pdf
-PosterHost: sftp://transreal@transreal.sakura.ne.jp/home/transreal/www/cn
+PosterHost: sftp://transreal@transreal.sakura.ne.jp/home/username/www/cn
 ```
 と書くと (`PosterHost:` が無ければ `Host:` と同じ場所)、「登録」(`SlideDeckRegister`) が `<deck>_poster.pdf` を `PosterURL:` の末尾の名前で sftp 配置する
 (戻り値の `"PosterUpload"` キー)。`SlideURL:` + `Host:` があれば mp4 も配置する (両方あれば両方へ。`SlideURL:` が無くても `PosterURL:` だけで登録できる)。
@@ -450,6 +460,22 @@ Base = 元の原稿の言語 (文字種から推定)、Translated = 言語ごと
 
 `SlidePlay[nb, "Translate" -> Automatic | True | False]`: 話す言語の訳が欠けている/古いとき、Automatic は「訳してから再生 / このまま再生 / やめる」を聞く。ローカルの声 (Piper / AivisSpeech は日本語) が話す言語を読めないときも知らせる (英語などは realtime: の声を選ぶ)。
 
+#### SlideSetLanguages[nb, <|"SlideLanguage" -> ..., "SecondaryLanguage" -> ..., "Language" -> ..., "Subtitle" -> ...|>] → Association (v1.72)
+発表の言語の組み合わせを指示セルに書く。`SlideLanguage` = スライドの主言語、`SecondaryLanguage` = 小さい字で併記する言語、`Language` = 音声、`Subtitle` = 字幕、`MultiLangTracks` = 多言語 Sliden ワールドの段 (2 つ未満は空 = 作らない)。None / "" はその行を空 (指定なし) に。渡さなかったキーの行は触らない。メタ行を持つ最初の指示セルに書き、指示セルが無ければ先頭に作る。そのあと「登録」で mp4 (主言語 + 併記) と登録簿 (音声の言語の原稿と字幕) がその設定になる。
+例: `SlideSetLanguages[nb, <|"SlideLanguage" -> "en", "SecondaryLanguage" -> None, "Language" -> "jv", "Subtitle" -> "ja"|>]`
+指示セルのキー (v1.72): `SlideLanguage:` / `SecondaryLanguage:` / `MultiLangURL:` (多言語ワールド用の段重ね mp4 の URL。無く `MultiLangTracks:` と `SlideURL:` があれば名前に `_multilang`) / `MultiLangTracks:` (`ja, en`)。v1.73: `EnglishTitle:` (英語の版の動画の題)。登録は言語の設定に足りない訳があれば、訳してから登録するかを聞く (訳し終えたらもう一度「登録」)。登録簿には音声の言語の原稿、字幕 (`Subtitle`) の文、`MultiLangURL` / `MultiLangTracks` も入る。
+#### SlideLanguageDialog[] / SlideLanguageDialog[nb]
+言語の組み合わせ (スライドの主言語・併記・音声・字幕・多言語ワールドの段) を見本 (`$SlideLanguagePresets`) か選択で決めて指示セルに書くダイアログ (v1.72)。作成パレットの「言語の設定」。
+#### $SlideLanguagePresets
+型: List, 初期値: 組み込みの見本
+言語の設定のダイアログの見本 (v1.72): `{名前 -> <|"SlideLanguage", "SecondaryLanguage", "Language", "Subtitle", "MultiLangTracks"|>, ...}`。`MultiLangTracks` = 多言語 Sliden ワールドの段の言語 (例 `{"ja", "en"}`、空 = 作らない)。
+#### $SlideSecondaryMagnification
+型: Real, 初期値: `0.6`
+併記 (`SecondaryLanguage:`) の文の大きさ (元のセルに対する倍率、v1.72)。
+#### $SlideSecondaryColor
+型: Color, 初期値: `GrayLevel[0.38]`
+併記 (`SecondaryLanguage:`) の文の色 (v1.72)。
+
 ### SlideTalkBuild[deck, opts] → String
 (v1.30: パレットから外した。原稿を md に書き出したいときに呼ぶ) 発表シナリオを生成して`<deck>_talk.md`へ書き出す。LLMが使えるときは非同期(SlideExpandと同じ経路)で、使えないときは骨格(SlideTalkSkeleton)を同期で書く。
 Options: `"Output" -> Automatic`, `"UseLLM" -> Automatic`, `"Notebook" -> Automatic`, `"OpenResult" -> False` に加えSlideTalkPromptのオプション
@@ -462,7 +488,7 @@ Options: `"Output" -> Automatic`, `"UseLLM" -> Automatic`, `"Notebook" -> Automa
 ```
 Title: 計算と自然 32
 SlideURL: https://transreal.sakura.ne.jp/cn/32.mp4
-Host: sftp://transreal@transreal.sakura.ne.jp/home/transreal/www/cn
+Host: sftp://transreal@transreal.sakura.ne.jp/home/username/www/cn
 PosterURL: https://transreal.sakura.ne.jp/cn/32_poster.pdf
 Language: en
 ```
@@ -699,18 +725,18 @@ v1.70: 音声モデルが GPT-Live (gpt-live-1 など) のときの既定のク�
 
 ### $SlideVoiceModel
 型: String | Automatic, 初期値: `Automatic`
-音声会話(読み上げと質疑)のモデル。既定`Automatic`は`$SlideVoiceDefaultModel`(v1.36から`"gpt-live-1"`。そのプロバイダの一覧に無ければ`$SourceVaultRealtimeModel`)。`"gpt-realtime-2.1"`などを直接指定もできる。`"gpt-live-1"`はGPT-Live(全二重: 聞きながら話す)。GPT-Liveはクライアント委譲で動き、スライド操作(次/前/最初/最後/N枚目/「〜のスライド」)と発表内容の質問はワーカーが書き起こしから読み取って、Realtimeと同じハンドラ(スライド操作 / SourceVault / 許可を得てウェブ)で答える。原稿の読み上げ・質問受付・マイク制御はどちらのモデルでも同じ操作。動いている音声応答のモデルは途中で変えられないので、応答off→on(または次の再生)から効く。
+音声会話(読み上げと質疑)のモデル。既定`Automatic`は`$SlideVoiceDefaultModel`(v1.71から`"gpt-live-1.1"`、v1.36〜v1.70は`"gpt-live-1"`。そのプロバイダの一覧に無ければ`$SourceVaultRealtimeModel`)。`"gpt-realtime-2.1"`などを直接指定もできる。`"gpt-live-1.1"`と`"gpt-live-1"`はGPT-Live(全二重: 聞きながら話す)。gpt-live-1 では harema の声の高さが不安定になる (2026-11-21 の録音で、男声並みに下がる区間があった)。GPT-Liveはクライアント委譲で動き、スライド操作(次/前/最初/最後/N枚目/「〜のスライド」)と発表内容の質問はワーカーが書き起こしから読み取って、Realtimeと同じハンドラ(スライド操作 / SourceVault / 許可を得てウェブ)で答える。原稿の読み上げ・質問受付・マイク制御はどちらのモデルでも同じ操作。動いている音声応答のモデルは途中で変えられないので、応答off→on(または次の再生)から効く。パレット「設定」の「音声モデル」行で切り替えられる(gpt-realtime-2.1 / -mini / gpt-live-1 / gpt-live-1.1)。
 
 ### $SlideVoiceDefaultModel
-型: String, 初期値: `"gpt-live-1"`
+型: String, 初期値: `"gpt-live-1.1"` (v1.70 までは `"gpt-live-1"`)
 `$SlideVoiceModel`が`Automatic`のときに使うモデル。SourceVault全体の既定(`$SourceVaultRealtimeModel`)は変えない。
 
 ### SlideVoiceModels[] → Association
-プロバイダ → 選べるモデル名の一覧(`SourceVaultRealtimeModels["ByProvider"]`。SourceVault_realtime未ロードなら組み込みの`<|"OpenAI" -> {"gpt-realtime-2.1", "gpt-realtime-2.1-mini", "gpt-live-1"}|>`)。
+プロバイダ → 選べるモデル名の一覧(`SourceVaultRealtimeModels["ByProvider"]`。SourceVault_realtime未ロードなら組み込みの`<|"OpenAI" -> {"gpt-realtime-2.1", "gpt-realtime-2.1-mini", "gpt-live-1", "gpt-live-1.1"}|>`)。
 
 ### $SlideQuestionMode / $SlideInterruptWords
 型: String, 初期値: `"QuestionTime"` / `Automatic`
-発表中の質問の受け方。`"QuestionTime"`(既定、全モデル)=1枚読むごとに質問時間を取り、読み上げ中はマイクを切る。`"Words"`(特定ワード、gpt-live-1のみ)=読み上げ中もワーカーがマイクをローカルで聞き、エコーより大きい聞き手の声で`$SlideInterruptWords`(既定 `$SourceVaultRealtimeInterruptWords` = 質問 / スライド)が聞こえたときだけ発表を止めて質疑(質疑中は何でも受け付ける)。`"Detect"`(二段構え、gpt-live-1のみ)=聞き手の声を検知したら止め、質問かどうかはgpt-liveが判断(独り言なら黙って再開)。質疑が静かになったら中断した文から「それでは、説明に戻ります」で再開し、質疑中にスライドが動いていれば元のスライドへ戻す。特定ワードには`SourceVaultRealtimeInstall["Vosk" -> True]`と`SourceVaultSpeechModel[]`が要る(無い間は二段構えで動く)。Words/Detectはgpt-live-1以外では質問タイムで動く。
+発表中の質問の受け方。`"QuestionTime"`(既定、全モデル)=1枚読むごとに質問時間を取り、読み上げ中はマイクを切る。`"Words"`(特定ワード、gpt-live-*のみ)=読み上げ中もワーカーがマイクをローカルで聞き、エコーより大きい聞き手の声で`$SlideInterruptWords`(既定 `$SourceVaultRealtimeInterruptWords` = 質問 / スライド)が聞こえたときだけ発表を止めて質疑(質疑中は何でも受け付ける)。`"Detect"`(二段構え、gpt-live-*のみ)=聞き手の声を検知したら止め、質問かどうかはgpt-liveが判断(独り言なら黙って再開)。質疑が静かになったら中断した文から「それでは、説明に戻ります」で再開し、質疑中にスライドが動いていれば元のスライドへ戻す。特定ワードには`SourceVaultRealtimeInstall["Vosk" -> True]`と`SourceVaultSpeechModel[]`が要る(無い間は二段構えで動く)。Words/Detectはgpt-live-*以外では質問タイムで動く。
 
 ### SlideCycleQuestionMode[] / SlideSetQuestionMode[mode]
 パレットの設定欄「質問: <モード>」と同じ(質問タイム → 特定ワード → 二段構え)。`SlideSetQuestionMode["QuestionTime"|"Words"|"Detect"]`で直接指定。今のモデルで効かないモードには「*」が付く。
@@ -795,7 +821,7 @@ Options: `"Seconds" -> 10.`, `"IncludeMouse" -> False` (マウスボタンも候
 ## インタラクティブ編集 (SlideWorkflow.wl に統合済み)
 
 ### $SlideWorkflowInteractiveVersion
-型: String, 初期値: interactive レイヤーの版番号
+型: String, 初期値: `"1.71"`
 統合済みインタラクティブレイヤー(旧 SlideWorkflow_interactive.wl)のバージョン識別子。
 
 ### ShowSlidePalette[]
