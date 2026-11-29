@@ -113,6 +113,9 @@ SlideDeckExportImages[nbfile, "output/images"]
 
 (* 5. Sliden互換のmp4として書き出す(FFmpeg必要な場合あり) *)
 SlideDeckExportVideo[nbfile, "output/presentation.mp4"]
+
+(* 6. 16:9横長のPDF(1枚1ページ)として書き出す *)
+SlideDeckExportPDF[nbfile, "output/presentation.pdf"]
 ```
 
 ### 主な機能
@@ -122,6 +125,7 @@ SlideDeckExportVideo[nbfile, "output/presentation.mp4"]
 - **デッキ参照**: `SlideDeckSlides`(コア分解関数、Appendix領域も分離)、`SlideDeckOverview`(番号・タイトル・セル数・画像有無のDataset表示)。
 - **スライド単位編集**: `SlideDeckReplaceSlide` / `SlideDeckInsertSlide` / `SlideDeckDeleteSlide` / `SlideDeckMoveSlide`。既定で`.bak`付き上書き、`"Target"`指定で別名保存可能。
 - **安定した画像書き出し**: `SlideDeckImages` / `SlideDeckExportImages` によるクリップボード・ウィンドウ非依存の16:9ラスタライズ(headless環境対応)。内容が縦に収まらないスライドは `"Reflow"` オプション(既定 `True`、上限は`"MaxWindowWidth"`)により折返し幅を自動探索し、余白を抑えて縮小率を最小化する。書き出しに含めるInput/Codeセルは `$SlideIncludeInput`(既定`Automatic`、ノートブックの表示どおり)で制御でき、個別セルは`CellTags->"ShowInput"`で常に残せる。
+- **PDF書き出し (v1.74)**: `SlideDeckExportPDF` が各スライドを16:9横長の1ページ(960x540 pt、PowerPointの16:9と同じ大きさ)にしたPDFを書き出す。既定はベクタ(文字を選択・検索できる。画像・mp4と同じ折り返し・位置で置き、ベクタにできない枚だけ画像)。`"Method"->"Raster"`は画像・mp4と同じ描画を2倍の解像度で描いた画像のページ(文字・図の枚は劣化しない圧縮、写真の多い枚はJPEG)。SlideWorkflowが書いたのでない同名のPDFは上書きしない。作成パレット「確認・書き出し」の「PDF」ボタンからも書き出せる(押すと作り方を聞く)。
 - **動画書き出し・アップロード**: `SlideDeckExportVideo` によるSliden(VRChat)互換mp4の生成(表示秒数のカスタマイズ可)。パレットからの書き出しは `$SlideExportExternal`(既定`Automatic`)で別プロセス(wolframscript)実行とFE内処理を自動フォールバック切り替え(登録時のmp4作り直しはフォールバックせず、毎回別プロセスの起動を試し、失敗時はライセンス席に関する案内を表示)。生成したmp4(およびポスターPDF)はsftp経由で `SlideDeckUpload` / `SlideDeckRegister` により公開・登録でき、パスワードは `SlideUploadCredential` / `SlideUploadCredentialQ` で資格情報ストアに保管・確認・削除できる。
 - **読み上げ付き動画とYouTube公開**: `SlideTalkVideo` が、発表で選んだ声(ローカル音声合成またはリアルタイム音声)で原稿を読み上げた音声とスライド画像を合成し、`<デッキ>_narrated.mp4` を作成する。リアルタイム音声は再生せずに音声ファイルへ書き出して高速に作成でき(並列数は`$SlideTalkVideoParallel`)、実時間でしか話さないモデルでは実時間録音も選べる。音声・画像はキャッシュされ、中断しても続きから再開できる。機密度が0.5以上のデッキではクラウド音声を使わず、ローカルの声を選ぶよう案内して中止する。作成した動画は `SlideYouTubeUpload` でYouTubeに限定公開としてアップロードできる(いずれも発表パレットの「動画」節から操作可能。SourceVault併用)。
 - **テーマ管理**: `$SlideTheme` / `SlideThemeColor` によるスライド・図の配色統一。

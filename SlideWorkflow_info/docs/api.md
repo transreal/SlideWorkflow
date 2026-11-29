@@ -100,11 +100,11 @@ n枚目(リスト可)を削除する。
 ### SlideDeckMoveSlide[nbfile, n, m]
 n枚目をm番目へ移動する。
 
-## 画像・動画出力
+## 画像・動画・PDF 出力
 
 ### SlideDeckImages[nbfile, opts] → {Image...}
 全スライドを16:9画像リストとして安定に生成する(クリップボード/ウィンドウ非依存)。
-Options: `ImageSize -> $SlideImageSize`, `"Slides" -> All | 範囲` (対象スライド指定), `"Environment" -> "SlideShow"` (ScreenStyleEnvironment), `"WindowWidth" -> 960`, `"IncludeInput" -> Automatic` (`$SlideIncludeInput`を参照。`Automatic|True|False|"Visual"`。個別セルは`CellTags->"ShowInput"`で常に残せる), `"Verbose" -> False`, `"Margins" -> Automatic` ($SlideMarginsまたは`{{left,right},{bottom,top}}` px), `"Reflow" -> True`, `"MaxWindowWidth" -> 1600`, `"VideoMarker" -> False` (v1.69: True で動画セルを一色の矩形として描く。読み上げ動画の合成位置の計測用), `"Languages" -> Automatic` (v1.72: Automatic = 指示セルの `SlideLanguage:` / `SecondaryLanguage:` | `<|"Slide" -> 主言語, "Secondary" -> 併記|>` | None = 表示のまま)
+Options: `ImageSize -> $SlideImageSize`, `"Scale" -> 1` (v1.74: ImageSize と余白を何倍の画素で描くか。配置・文字の大きさは同じで画素だけ増える。2 で 3840x2160), `"Slides" -> All | 範囲` (対象スライド指定), `"Environment" -> "SlideShow"` (ScreenStyleEnvironment), `"WindowWidth" -> 960`, `"IncludeInput" -> Automatic` (`$SlideIncludeInput`を参照。`Automatic|True|False|"Visual"`。個別セルは`CellTags->"ShowInput"`で常に残せる), `"Verbose" -> False`, `"Margins" -> Automatic` ($SlideMarginsまたは`{{left,right},{bottom,top}}` px), `"Reflow" -> True`, `"MaxWindowWidth" -> 1600`, `"VideoMarker" -> False` (v1.69: True で動画セルを一色の矩形として描く。読み上げ動画の合成位置の計測用), `"Languages" -> Automatic` (v1.72: Automatic = 指示セルの `SlideLanguage:` / `SecondaryLanguage:` | `<|"Slide" -> 主言語, "Secondary" -> 併記|>` | None = 表示のまま)
 スライドの言語 (v1.72): 指示セルに `SlideLanguage:` (主言語) / `SecondaryLanguage:` (小さい字で併記。倍率 `$SlideSecondaryMagnification`、色 `$SlideSecondaryColor`) があれば、書き出しのときだけセルを差し替えて描く (ノートブックの表示は変えない)。各セルの原文と訳 (英訳の保存形式) のうち言語の合う側を使う。どちらも未指定なら表示のまま。
 動画セル (v1.69) は代表フレーム (`poster=`、既定 `$SlideVideoPoster` = 最後のフレーム) の画像に置き換えて描く。全面の動画 (`## !video`) は全面画像と同じく画素のまま中央に合成。
 **自動リフロー(`"Reflow"`)**: 内容が縦に収まらないスライドは、そのままでは縦横一律に縮小され幅も縮むため右に大きな余白が残る(実測: 高さ1215pxのスライドが0.79倍→右余白439px)。`"Reflow" -> True`(既定)は折返し幅 `WindowWidth` を段階的に広げて再描画し、**最終的な内容幅が最大になる幅**を探索する(広げすぎると図など不動要素が相対的に小さくなり再び余白が増えるため、単純な最大化ではなく最良点を選ぶ)。最初から収まるスライドは初回描画で確定するので出力・処理時間とも従来と同一。上限は `"MaxWindowWidth"`(pt)で、そこまで広げても収まらない場合のみ従来どおり縮小して `SlideDeckImages::ovflw` を出す。`"Verbose" -> True` でリフロー後の幅を表示。
@@ -117,6 +117,24 @@ Options: `SlideDeckImages`と同じ
 Sliden(VRChat)互換のmp4(30fps、1枚≒1秒、先頭29フレーム+末尾に最後の枚 8 フレーム、長さ = 枚数 + 0.23 秒 (v1.72))を書き出す。以前の末尾 30 フレーム (長さ = 枚数 + 0.97 秒) は、四捨五入でページ数を数える Sliden で最後に 1 ページ余った。
 Options: `"Durations" -> Automatic | {秒...}` (各スライドの表示秒数), `FrameRate -> 30`, `BitRate -> Automatic` (`$SlideVideoBitRate`、既定 8 Mbps。v1.65), `"Tracks" -> None` (v1.72: `{"ja", "en"}` など = 言語ごとに描いた枚を上から段に積む 1920 x 1080k の多言語 Sliden ワールド用。BitRate は段数倍)。`SlideDeckImages` のオプションも渡せる。
 例: `SlideDeckExportVideo["deck.nb", "out.mp4", "Durations" -> {3, 5, 4}]`
+
+### SlideDeckExportPDF[nbfile | NotebookObject] / SlideDeckExportPDF[nbfile | Notebook | NotebookObject, pdffile, opts] → String (v1.74)
+各スライドを 16:9 横長の 1 ページにした PDF を書き出し、パスを返す。既定の出力は `<deck>.pdf` (デッキと同じフォルダ)。
+- ページは `$SlidePDFPageSize` = `{960, 540}` pt (13.33 x 7.5 インチ、PowerPoint の 16:9 と同じ大きさ)。
+- 作り方は `"Method"` (既定 `$SlidePDFMethod` = `"Vector"`):
+  - **`"Vector"`: 文字を選択・検索できる PDF**。各枚で画像と同じ折り返し幅・縮小率を決め (`iRasterizeSlide` の Vector 枝)、FE の `ExportPacket[Notebook, "PDF"]` で内容を切り抜いたベクタの PDF を作って、画像と同じ位置・倍率でページに貼る (Form XObject)。全面の貼り付け画像は元の画素のまま、全面の図 (Graphics) はベクタのまま。ベクタの切り抜きの大きさが画像と 3% (4 pt) 以上違う枚 (折り返しが違う) と、ベクタにできない枚は画像のページにして `SlideDeckExportPDF::raster` で枚番号を知らせる。
+  - `"Raster"`: `SlideDeckImages` と同じ描画 (画像・mp4 と同じ見た目) を `"Resolution"` 倍 (既定 `$SlidePDFResolution` = 2、3840x2160 px) で描いた画像のページ。文字も画像になる。
+- 仕組みの要点: `ExportPacket` は窓の幅でなく **印刷の用紙の幅** (既定 468 pt) で折り返し、`PrintingStyleEnvironment` で描く。`PrintingStyleEnvironment -> "SlideShow"`、`ShowCellBracket -> False`、用紙の幅 = W - 10 pt (`$iSWVectorPaperInset`) で `Rasterize` (窓の幅 W) と同じ切り抜きになる (11-28 実測)。FE の 1 ページの PDF は cairo の出力 (古典的な xref) で、カーネルがオブジェクトの番号を付け替えて写す (xref ストリームの PDF は扱わず画像に戻す)。WL の `Export[f.pdf, {g1, g2}]` は 1 ページに横並びになり、FE の印刷はセルの余白を含めて置くので使わない。
+- 画像のページの圧縮は `"ImageEncoding" -> Automatic`: 文字・図の枚は劣化しない PNG の圧縮 (FlateDecode + PNG predictor)、写真の多い枚 (画素あたり 0.35 バイトを超え、JPEG が半分以下になる枚) は JPEG (DCTDecode)。`"PNG"` / `"JPEG"` で固定できる。JPEG の品質は `"JPEGQuality" -> 0.92`。
+- PDF の題・著者 (Info) は指示セルの `Title:` / `Author:` > 表紙 (SlideDeckBuild の題と著者) > ファイル名。`"Title"` / `"Author"` で指定できる。
+- **SlideWorkflow が書き出したのでない同名の PDF は上書きしない** (`Failure["SlidePDFExists", ..]`)。`"Overwrite" -> True` で上書き、`False` なら自分の PDF も上書きしない。目印は Info の `/Creator (SlideWorkflow ..)` (ファイルの先頭)。書き出しは一時ファイル `<pdf>.part` に書いてから置き換える。
+- Options: `"Method" -> Automatic`, `"Resolution" -> Automatic`, `"PageSize" -> Automatic`, `"ImageEncoding" -> Automatic`, `"JPEGQuality" -> 0.92`, `"Title" -> Automatic`, `"Author" -> Automatic`, `"Overwrite" -> Automatic`, `"ProgressFunction" -> None` (枚ごとに `f[k, 全枚数]`) と `SlideDeckImages` のオプション (`"Slides"`、`"Languages"` など。`ImageSize` と `"Scale"` は PDF が決める)。
+- 実測 (計算と自然 37、47 枚、headless): ベクタ = 57 秒・7.3 MB (47 枚ともベクタ、画像との平均の差 0.008)、画像 2 倍 = 42 秒・27 MB、画像 1 倍 = 30 秒・11 MB。
+- パレット: 作成パレット「確認・書き出し」の **PDF** (画像 / mp4 / PDF の 3 つ並び)。押すと作り方 (ベクタ / 画像 / やめる、最初のボタンが `$SlidePDFMethod`) を聞く。保存済みなら別プロセスで書き出し (FE を占有しない)、未保存なら FE 内。同名の他人の PDF があれば「上書き / 別名 (`<deck>_slides.pdf`) / やめる」を聞く。書き出した PDF を開く。
+例: `SlideDeckExportPDF["deck.nb"]` (ベクタ)、`SlideDeckExportPDF["deck.nb", "handout.pdf", "Method" -> "Raster", "Resolution" -> 1, "Slides" -> 1 ;; 10]`
+
+### $SlidePDFMethod / $SlidePDFResolution / $SlidePDFPageSize (v1.74)
+`SlideDeckExportPDF` の既定の作り方 (既定 `"Vector"`)、画像のページの描画の倍率 (既定 2)、ページの大きさ (既定 `{960, 540}` pt)。
 
 ## 読み上げ付きの動画 (録画) と YouTube の限定公開 (v1.59)
 発表パレットの「動画」節: **動画作成** (`SlideTalkVideo`) と **YouTube** (`SlideYouTubeUpload`)。
@@ -134,6 +152,8 @@ Options: `"Durations" -> Automatic | {秒...}` (各スライドの表示秒数),
 - 別の言語の版 (v1.73): `"Language" -> "en"` など話す言語と違う言語を渡すと `<デッキ>_narrated_en.mp4` を作る。スライドの文をその言語で描いた画像 (`<デッキ>_slides_en/`、記録は `ImagesSlidesDigest_en` など)、原稿のその言語の訳の読み上げ、枚の題もその言語。ポスター原稿のモードでは作れない。足りない訳 (スライドの文・原稿・動画の題・集会・著者) があれば先に訳すかを聞く (訳すと `<|"Status" -> "Translating"|>` を返し、終わったらもう一度押す。題は `EnglishTitle:` があればそれ)。ローカルの声がその言語を話せないときは `realtime:$SlideVideoFastVoice` と gpt-realtime で作る。パレットの「動画作成」は、押すと言語 (`$SlideVideoLanguages`) を選ぶ。
 Options: `"Output"`, `"Voice"`, `"Model"`, `"Live"` (Automatic = 聞く | `"Record"` | `"Fast"`), `"Parallel"`, `"Interactive"`, `"Language"` (v1.73、既定 Automatic = 話す言語)。
 戻り値: `<|"Status" -> "Done", "File", "Duration", "Slides", "Missing" (声の無い枚), "Timeline", ...|>`、録音を始めたときは `<|"Status" -> "Recording", "From", "Slides"|>`、訳を作り始めたときは `<|"Status" -> "Translating", ...|>`。
+
+デッキに未保存の変更があると、スライドの画像は別プロセスで描けず FE の中で描くことになる (終わるまで FE が使えない)。対話で実行したときは先に「保存して続ける / FE の中で描く / やめる」を聞き、やめると `Failure["Cancelled", ..]` を返す。
 
 ### SlideTalkVideoStatus[] → Association
 `<|"Recording" (gpt-live-1 で録っている最中), "Encoding" (ffmpeg の進み), "Last" (最後の結果)|>`。
@@ -195,6 +215,7 @@ HTTP の差し込み口 (テスト用)。`<|Method, URL, Headers, Body, TimeCons
 
 ### 動き
 - **スライドショーで初めて表示されたとき** に自動で始まる (`$SlideVideoAutoPlay`、既定 True。Working では始めない。SlidePlay が動いているときは SlidePlay が制御)。**クリックで再生 / 一時停止** (終わっていれば頭から)。手で戻って来た枚は自動では始まらない (クリック)。
+- 2026-11-28: 自動再生は **その動画セルの枚がいま表示している枚のときだけ** (セルでの `CounterValue["SlideShowNavigationBar"]` と表示中の枚を比べる。分からないときは SlideWorkflow のボタンの処理中でなければ従来どおり)。デッキを `NotebookGet` / `NotebookRead` で読むと、FE は表示していない枚の動画セルまで組み立てて初期化を走らせる。以前は未保存のデッキの YouTube 動画の書き出しでこれが起き、8 本が一斉に再生されて FE が固まった。あわせて、スライドショーと作業画面の切り替え (`SlideToggleScreenEnvironment`) は「未保存」に数えない (別プロセスで書き出せる)。読み上げ動画の画像は、未保存のデッキなら先に保存するかを聞く。
 - **パレットの再生 (`SlidePlay`)**: 再生前の原稿を読む → `$SlideVideoGap` (0.5 秒) → 動画を頭から再生 → 再生中の原稿の片を時刻どおりに読む → 動画と片の遅い方が終わってから `$SlideVoiceGap` → (質問タイムならここで質問を受ける) → 次の枚。原稿の無い動画の枚も進む。一時停止で動画も止まり、再開で続きから (Realtime の声はその枚の頭から読み直す = 動画も頭から)。停止で動画も止まる。
 - **静止画の書き出し** (画像 / **Sliden mp4** / ポスター / QA の画像) は代表フレームに差し替える (VRChat の Sliden には動画を入れられないので 1 枚の静止画になる。登録簿の原稿は再生前 + 再生中を続けて読む形で焼かれる)。
 - **片の時刻 (11-10)**: 声は送ってから話し始めるまで遅れる (実測: GPT-Live 約 4 秒、gpt-realtime 約 1.5 秒、ローカルの声は合成済みならほぼ 0)。片は「動画の At 秒 - 遅れ」に送る。遅れは話し始め (ワーカーの状態 `Speaking`) を見て測り、声のモデルごとの移動平均で直す (既定は `$SlideSpeechLatency` の Local 0.3 / Realtime 1.5 / **Live 4**)。最初の片が遅れより前 (`vtalk:` で時刻なし、`@0` など) なら、片を先に送り、その声が話し始めたときに動画を (At 秒の位置から) 始める。話し始めが見えなければ「遅れ + 3 秒」で始める。ローカルの声は片も再生前に合成しておく (`$SlidePrepareBeforePlay`)。
@@ -206,6 +227,8 @@ HTTP の差し込み口 (テスト用)。`<|Method, URL, Headers, Body, TimeCons
 - **「登録」(11-10 に確かめた)**: 登録簿の原稿は、動画の枚は再生前の原稿 → 再生中の原稿 (改行でつなぐ) の 1 つの文、動画だけの枚は空。登録簿の JSON と md には動画の情報も `vtalk` 行も入らない。Sliden mp4 は動画の枚が代表フレームの静止画 (1 枚 1 秒)。開いて表示を切り替えて保存しても描画ハッシュは変わらない (動画セルの `ImageSizeCache` は FE が表示環境ごとに書き直すので、描画ハッシュでは外す。外す前は登録のたびに mp4 を作り直し、想定問答も「変わった枚」になっていた)。保存前の開いたデッキから登録しても (軽い読み取りの経路) 同じ原稿になる。
 - **読み上げ動画 (`SlideTalkVideo`、YouTube 用)**: 枚の画像を描くとき動画セルを一色の矩形で描いて位置を測り (`videos.json`)、ffmpeg の `overlay` でその矩形に実動画を合成する (filter_complex はファイルに書いて `-/filter_complex` (ffmpeg 7 以降) で渡す)。前の原稿の間は台紙 (代表フレーム)、動画が終わると最後のフレームで止まる (`eof_action=repeat`)。片の声は wav の中のその時刻に置く。埋め込み動画の音声は使わない。gpt-live-1 で録るときは片ごとに別の wav (`{枚, "v1"}`)。
 - 時刻表 `<デッキ>_narrated_<言語>.json` の各枚に `Video` (Start / Duration)。
+
+スライドショーで動画セルが初めて組み立てられたときの自動再生 (`$SlideVideoAutoPlay`) は、そのセルがいま表示している枚にある場合に限る。表示中の枚かどうか判定できないときは、SlideWorkflow のボタンの処理中でなければ再生する。`NotebookGet` などで FE が表示していない枚の動画セルを組み立てても再生しない。
 
 ### 関数
 - `SlideInsertVideo[]` (ファイル選択) / `SlideInsertVideo[nb, path, "Width" -> pt, "Poster" -> spec, "Talk" -> True]` — 動画セル (+ 再生中の原稿セル) を挿入。`SlideInsertVideoTalk[]` — 再生中の原稿セルだけ。
@@ -877,6 +900,8 @@ Options: `"Figures" -> {}` (mdの`<<FIG1>>`..に対応するGraphics/Graphics3D/
 
 ### SlideToggleScreenEnvironment[]
 対象ノートブックのスクリーン環境をWorking⇄SlideShowで切り替える(書式メニューの「スクリーンスタイル環境」と同じ)。メモ・指示・辞書・文献・プロンプトの各セルはWorkingで可視、SlideShowで非表示になる。
+
+環境の切り替え (と道具バーの退避) は内容の変更とみなさない。保存済みのデッキは切り替えた後も「未保存」扱いにならず、書き出しで別プロセスを使える。
 
 ### SlideEnsureDeckStyles[nb]
 デッキにメタセル用スタイル定義(Note/Directive/Dictionary/Bibliography/References/SlidePrompt/SlideTalk/SlideQA。SlideShow 環境で非表示)を埋め込む。パレットの挿入・展開・表示切替から自動で呼ばれ、documentation.wl の DocInsert* もこの定義を使う。

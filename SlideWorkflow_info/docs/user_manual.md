@@ -221,7 +221,7 @@ SlideDeckMoveSlide["lecture1.nb", 5, 2]
 
 全スライドを16:9画像のリストとして安定生成します。
 
-オプション: `ImageSize->$SlideImageSize`、`"Slides"->All`または範囲、`"Environment"->"SlideShow"`、`"WindowWidth"->960`、`"IncludeInput"->Automatic`($SlideIncludeInputに従う。`True`/`False`/`"Visual"`も指定可)、`"Verbose"->False`、`"Margins"->Automatic`($SlideMarginsまたは`{{left,right},{bottom,top}}` px)
+オプション: `ImageSize->$SlideImageSize`、`"Scale"->1`(v1.74: 何倍の画素で描くか。配置・文字の大きさは同じで、2なら3840x2160)、`"Slides"->All`または範囲、`"Environment"->"SlideShow"`、`"WindowWidth"->960`、`"IncludeInput"->Automatic`($SlideIncludeInputに従う。`True`/`False`/`"Visual"`も指定可)、`"Verbose"->False`、`"Margins"->Automatic`($SlideMarginsまたは`{{left,right},{bottom,top}}` px)
 
 ```wolfram
 images = SlideDeckImages["lecture1.nb", "Slides" -> {1, 2, 3}];
@@ -245,9 +245,25 @@ SlideDeckExportImages["lecture1.nb", "C:\\slides\\out"]
 SlideDeckExportVideo["lecture1.nb", "C:\\slides\\lecture1.mp4"]
 ```
 
+### `SlideDeckExportPDF` (v1.74)
+
+各スライドを16:9横長の1ページ(960x540 pt = 13.33x7.5インチ、PowerPointの16:9と同じ大きさ)にしたPDFを書き出し、パスを返します。既定の出力はデッキと同じフォルダの`<デッキ名>.pdf`です。作り方は2通りです。
+
+- **ベクタ**(`"Method"->"Vector"`、既定): 文字を選択・検索できるPDFです。各スライドを画像・mp4と同じ折り返し幅・縮小率・位置で置くので、見た目は画像・mp4とほぼ同じです。全面に貼った画像は元の画素のまま入ります。ベクタにできなかった枚(折り返しが画像と違ってしまった枚など)は画像のページにして、`SlideDeckExportPDF::raster`で枚番号を知らせます。
+- **画像**(`"Method"->"Raster"`): 画像・mp4と同じ描画を2倍の解像度(3840x2160 px)で描いた画像のページです。文字も画像になります。
+
+オプション: `"Method"->Automatic`(既定`$SlidePDFMethod`="Vector")、`"Resolution"->Automatic`(画像のページの倍率。既定`$SlidePDFResolution`=2。1にすると1920x1080 pxで、ファイルが小さく速い)、`"PageSize"->Automatic`(既定`$SlidePDFPageSize`={960,540} pt)、`"ImageEncoding"->Automatic`(文字・図の枚は劣化しない圧縮、写真の多い枚はJPEG。`"PNG"`/`"JPEG"`で固定)、`"JPEGQuality"->0.92`、`"Title"`/`"Author"`(既定は指示セルの`Title:`/`Author:`、無ければ表紙)、`"Overwrite"->Automatic`、`"Slides"`などの`SlideDeckImages`のオプション
+
+SlideWorkflowが書き出したのでない同名のPDFは上書きしません(`Failure["SlidePDFExists", ...]`を返します。`"Overwrite"->True`で上書き)。パレットでは作成パレット「確認・書き出し」の**PDF**ボタン(画像・mp4の右)で書き出せます。押すと作り方(ベクタ / 画像)を聞きます。保存済みのデッキは別プロセスで書き出すのでFEは操作できます。書き終えるとPDFを開きます。実測では47枚のデッキで、ベクタが57秒・7.3 MB、画像の2倍が42秒・27 MB、1倍が30秒・11 MBでした。
+
+```wolfram
+SlideDeckExportPDF["lecture1.nb"]                                       (* lecture1.pdf (ベクタ) *)
+SlideDeckExportPDF["lecture1.nb", "C:\\slides\\handout.pdf", "Method" -> "Raster", "Resolution" -> 1]
+```
+
 ### `$SlideExportExternal`
 
-パレットからの画像/mp4書き出しを別プロセス(wolframscript)で行うかどうかの設定です。既定`Automatic`は1度だけ別プロセス起動を試み、ライセンス席不足などで起動できなければ以後はフロントエンド内処理にフォールバックします(状態欄に席の案内を出します)。`True`/`False`で固定もできます。
+パレットからの画像/mp4/PDF書き出しを別プロセス(wolframscript)で行うかどうかの設定です。既定`Automatic`は1度だけ別プロセス起動を試み、ライセンス席不足などで起動できなければ以後はフロントエンド内処理にフォールバックします(状態欄に席の案内を出します)。`True`/`False`で固定もできます。
 
 登録(`SlideDeckRegister`)でのmp4の作り直しにはフォールバックがありません(v1.62)。そのため`Automatic`でも**毎回別プロセスの起動を試し直し**、起動できないときは次の案内を出します。
 

@@ -54,6 +54,10 @@ SlideDeckMoveSlide::usage = "SlideDeckMoveSlide[nbfile, n, m] n \:679a\:76ee\:30
 SlideDeckImages::usage = "SlideDeckImages[nbfile] \:5168\:30b9\:30e9\:30a4\:30c9\:3092 16:9 \:753b\:50cf\:30ea\:30b9\:30c8\:3068\:3057\:3066\:5b89\:5b9a\:306b\:751f\:6210\:3059\:308b(\:30af\:30ea\:30c3\:30d7\:30dc\:30fc\:30c9/\:30a6\:30a3\:30f3\:30c9\:30a6\:975e\:4f9d\:5b58)\:3002\:30aa\:30d7\:30b7\:30e7\:30f3: ImageSize->$SlideImageSize, \"Slides\"->All|\:7bc4\:56f2, \"Environment\"->\"SlideShow\", \"WindowWidth\"->960, \"IncludeInput\"->Automatic($SlideIncludeInput)|True|False|\"Visual\", \"Verbose\"->False, \"Margins\"->Automatic($SlideMargins, {{left,right},{bottom,top}} px)\:3002";
 SlideDeckExportImages::usage = "SlideDeckExportImages[nbfile] / SlideDeckExportImages[nbfile, dir] \:5404\:30b9\:30e9\:30a4\:30c9\:3092 dir/01.png.. \:3068\:3057\:3066\:66f8\:304d\:51fa\:3057\:30d1\:30b9\:306e\:30ea\:30b9\:30c8\:3092\:8fd4\:3059\:3002\:30aa\:30d7\:30b7\:30e7\:30f3\:306f SlideDeckImages \:3068\:540c\:3058\:3002";
 SlideDeckExportVideo::usage = "SlideDeckExportVideo[nbfile|images, mp4file] Sliden(VRChat) \:4e92\:63db\:306e mp4(30fps, 1\:679a\:22521\:79d2, \:5148\:982d29\:30d5\:30ec\:30fc\:30e0+\:672b\:5c3e\:306b\:6700\:5f8c\:306e\:679a 8 \:30d5\:30ec\:30fc\:30e0\:3001\:9577\:3055 = \:679a\:6570 + 0.23 \:79d2 (v1.72))\:3092\:66f8\:304d\:51fa\:3059\:3002\:30aa\:30d7\:30b7\:30e7\:30f3: \"Durations\"->Automatic|\:79d2\:30ea\:30b9\:30c8, FrameRate->30, BitRate->Automatic ($SlideVideoBitRate)\:3002";
+SlideDeckExportPDF::usage = "SlideDeckExportPDF[nbfile | nb] / SlideDeckExportPDF[source, pdffile, opts] \:306f\:5404\:30b9\:30e9\:30a4\:30c9\:3092 16:9 \:6a2a\:9577\:306e 1 \:30da\:30fc\:30b8\:306b\:3057\:305f PDF \:3092\:66f8\:304d\:51fa\:3059 (v1.74)\:3002\:30da\:30fc\:30b8\:306f 960x540 pt (13.33x7.5 \:30a4\:30f3\:30c1\:3001PowerPoint \:306e 16:9 \:3068\:540c\:3058\:5927\:304d\:3055)\:3002\"Method\" -> \"Vector\" (\:65e2\:5b9a $SlidePDFMethod) \:306f\:6587\:5b57\:3092\:9078\:629e\:30fb\:691c\:7d22\:3067\:304d\:308b PDF: \:753b\:50cf\:3068\:540c\:3058\:6298\:308a\:8fd4\:3057\:5e45\:30fb\:7e2e\:5c0f\:7387\:30fb\:4f4d\:7f6e\:3067\:3001\:5404\:679a\:3092 FE \:306e\:30d9\:30af\:30bf\:306e PDF \:306b\:3057\:3066\:8cbc\:308b (\:5168\:9762\:306e\:8cbc\:308a\:4ed8\:3051\:753b\:50cf\:306f\:5143\:306e\:753b\:7d20\:306e\:307e\:307e\:3001\:30d9\:30af\:30bf\:306b\:3067\:304d\:306a\:3044\:679a\:306f\:753b\:50cf\:306e\:30da\:30fc\:30b8\:306b\:3057\:3066 SlideDeckExportPDF::raster \:3067\:77e5\:3089\:305b\:308b)\:3002\"Method\" -> \"Raster\" \:306f\:753b\:50cf\:30fbmp4 \:3068\:540c\:3058\:63cf\:753b\:3092 \"Resolution\" \:500d (\:65e2\:5b9a $SlidePDFResolution = 2\:30013840x2160 px) \:3067\:63cf\:3044\:305f\:753b\:50cf\:306e\:30da\:30fc\:30b8 (\:6587\:5b57\:3082\:753b\:50cf)\:3002\:65e2\:5b9a\:306e\:51fa\:529b\:306f <deck>.pdf\:3002SlideWorkflow \:304c\:66f8\:304d\:51fa\:3057\:305f\:306e\:3067\:306a\:3044\:540c\:540d\:306e PDF \:306f\:4e0a\:66f8\:304d\:3057\:306a\:3044 (Failure \"SlidePDFExists\"\:3002\"Overwrite\" -> True \:3067\:4e0a\:66f8\:304d)\:3002opts: \"Method\" / \"Resolution\" / \"PageSize\" ({w, h} pt\:3001\:65e2\:5b9a $SlidePDFPageSize) / \"ImageEncoding\" (\:753b\:50cf\:306e\:5727\:7e2e: Automatic = \:6587\:5b57\:306e\:679a\:306f\:52a3\:5316\:3057\:306a\:3044 PNG \:306e\:5727\:7e2e\:3001\:5199\:771f\:306e\:591a\:3044\:679a\:306f JPEG | \"PNG\" | \"JPEG\") / \"JPEGQuality\" (\:65e2\:5b9a 0.92) / \"Title\" / \"Author\" (Automatic = \:6307\:793a\:30bb\:30eb\:306e Title: / Author:\:3001\:7121\:3051\:308c\:3070\:8868\:7d19) / \"Overwrite\" / \"ProgressFunction\" (\:679a\:3054\:3068\:306b f[k, \:5168\:679a\:6570]) \:3068 SlideDeckImages \:306e\:30aa\:30d7\:30b7\:30e7\:30f3 (\"Slides\" \:306a\:3069)\:3002\:623b\:308a\:5024\:306f PDF \:306e\:30d1\:30b9\:3002";
+$SlidePDFResolution::usage = "$SlidePDFResolution (\:65e2\:5b9a 2) \:306f SlideDeckExportPDF \:306e\:65e2\:5b9a\:306e\:63cf\:753b\:306e\:500d\:7387 (1 = 1920x1080 px\:30012 = 3840x2160 px\:30013 = 5760x3240 px)\:3002\:898b\:305f\:76ee (\:914d\:7f6e\:30fb\:6587\:5b57\:306e\:5927\:304d\:3055) \:306f\:500d\:7387\:306b\:3088\:3089\:305a\:540c\:3058\:3002";
+$SlidePDFPageSize::usage = "$SlidePDFPageSize (\:65e2\:5b9a {960, 540}) \:306f SlideDeckExportPDF \:306e\:30da\:30fc\:30b8\:306e\:5927\:304d\:3055 (pt)\:3002{960, 540} \:306f 13.33x7.5 \:30a4\:30f3\:30c1 (PowerPoint \:306e 16:9)\:3002";
+$SlidePDFMethod::usage = "$SlidePDFMethod (\:65e2\:5b9a \"Vector\") \:306f SlideDeckExportPDF \:306e\:65e2\:5b9a\:306e\:4f5c\:308a\:65b9\:3002\"Vector\" = \:6587\:5b57\:3092\:9078\:629e\:30fb\:691c\:7d22\:3067\:304d\:308b PDF\:3001\"Raster\" = \:753b\:50cf\:30fbmp4 \:3068\:540c\:3058\:63cf\:753b\:306e\:753b\:50cf\:306e\:30da\:30fc\:30b8\:3002\:30d1\:30ec\:30c3\:30c8\:306e\:300cPDF\:300d\:3067\:306f\:62bc\:3057\:305f\:3068\:304d\:306b\:9078\:3076 (\:6700\:521d\:306e\:30dc\:30bf\:30f3\:304c\:3053\:306e\:5024)\:3002";
 $SlideVideoBitRate::usage = "$SlideVideoBitRate SlideDeckExportVideo \:306e\:6620\:50cf\:306e\:30d3\:30c3\:30c8\:30ec\:30fc\:30c8\:306e\:65e2\:5b9a (\:65e2\:5b9a Quantity[8, \"Megabits\"/\"Seconds\"])\:3002Automatic \:306a\:3089 SlideShowVideo \:306b\:4efb\:305b\:308b (\:7d04 1 Mbps\:30011 \:679a 115 KB \:307b\:3069\:3067\:5934\:6253\:3061)\:3002";
 
 (* --- \:767a\:8868\:30b7\:30ca\:30ea\:30aa (talk) / \:767a\:8868\:767b\:9332\:7c3f --- *)
@@ -2118,6 +2122,7 @@ Options[SlideDeckImages] = {
   "IncludeInput" -> Automatic,      (* Automatic: \:56f3\:3092\:542b\:3080 Input \:306e\:307f\:6b8b\:3059 / True: \:5168\:90e8\:6b8b\:3059 *)
   "Verbose" -> False,
   "VideoMarker" -> False,           (* v1.69: True = \:52d5\:753b\:30bb\:30eb\:3092\:4e00\:8272\:306e\:77e9\:5f62\:3067\:63cf\:304f (\:5408\:6210\:306e\:4f4d\:7f6e\:3092\:6e2c\:308b) *)
+  "Scale" -> 1,                     (* v1.74: ImageSize \:3068\:4f59\:767d\:306e\:500d\:7387 (\:914d\:7f6e\:30fb\:6587\:5b57\:306e\:5927\:304d\:3055\:306f\:540c\:3058\:3067\:753b\:7d20\:3060\:3051\:5897\:3084\:3059\:3002PDF \:306f\:65e2\:5b9a 2) *)
   (* v1.72: Automatic = \:6307\:793a\:30bb\:30eb\:306e SlideLanguage: / SecondaryLanguage: / <|"Slide" -> \:4e3b\:8a00\:8a9e, "Secondary" -> \:4f75\:8a18|> / None = \:8868\:793a\:306e\:307e\:307e *)
   "Languages" -> Automatic,
   StyleDefinitions -> Automatic,
@@ -2176,7 +2181,7 @@ iRasterizeSlide[cells_List, opts_Association] := Module[
   filtered = iRasterFilterCells[iSWVideoCellsToStills[cells, TrueQ[Lookup[opts, "VideoMarker", False]]], opts["IncludeInput"]];
   If[filtered === {},
     Message[SlideDeckImages::emptyslide, opts["Number"]];
-    Return[Image[ConstantArray[1., Reverse[target]]]]];
+    Return[If[TrueQ[opts["Vector"]], <|"Kind" -> "Empty"|>, Image[ConstantArray[1., Reverse[target]]]]]];
   (* \:5168\:9762 1 \:753b\:50cf\:306e\:30da\:30fc\:30b8\:306f\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:4f59\:767d\:3092\:901a\:3055\:305a\:30d4\:30af\:30bb\:30eb\:5408\:6210\:3059\:308b *)
   If[iSingleGraphicsSlideQ[filtered],
     g = ToExpression[First[Cases[filtered, Cell[BoxData[b_GraphicsBox], ___] :> b, {1}, 1]]];
@@ -2185,8 +2190,17 @@ iRasterizeSlide[cells_List, opts_Association] := Module[
        (2880x1620 \:3067\:3082 800x450 \:3067\:3082\:540c\:3058\:3001\:5b9f\:6e2c\:3002\:30d9\:30af\:30bf\:306e Graphics \:306f 1920 \:306b\:306a\:308b)\:3001\:305d\:308c\:3092 1920 \:306b\:62e1\:5927\:3057\:3066\:3044\:305f\:306e\:3067
        PDF \:3092\:8cbc\:3063\:305f\:679a\:306e\:6587\:5b57\:304c\:8aad\:3081\:306a\:304b\:3063\:305f\:3002\:753b\:9762\:306b\:5408\:308f\:305b\:3066\:7e2e\:3080\:306e\:306f\:6b63\:5e38\:306a\:306e\:3067 ovflw \:306f\:51fa\:3055\:306a\:3044 (slideno 0) *)
     If[ImageQ[g],
-      Return[iComposeCanvas[iSlideFlattenImage[g, opts["Background"]], target, opts["Background"], "Center", 0, True]]];
-    ras = Rasterize[g, "Image", ImageSize -> {target[[1]], Automatic}, ImageResolution -> 72];
+      (* v1.74: \:30d9\:30af\:30bf\:306e PDF \:3067\:306f\:8cbc\:308a\:4ed8\:3051\:305f\:753b\:50cf\:3092\:5143\:306e\:753b\:7d20\:306e\:307e\:307e\:7f6e\:304f *)
+      Return[If[TrueQ[opts["Vector"]],
+        <|"Kind" -> "Image", "Image" -> iSlideFlattenImage[g, opts["Background"]]|>,
+        iComposeCanvas[iSlideFlattenImage[g, opts["Background"]], target, opts["Background"], "Center", 0, True]]]];
+    (* v1.74: "Scale" \:500d\:3067\:63cf\:304f\:3068\:304d\:3082\:56f3\:306e\:5927\:304d\:3055 (pt) \:306f\:540c\:3058\:306b\:3057\:3066\:753b\:7d20\:3060\:3051\:5897\:3084\:3059 (ls = 1 \:306a\:3089\:5f93\:6765\:3069\:304a\:308a) *)
+    ras = With[{ls = Replace[Lookup[opts, "LayoutScale", 1], Except[_?(NumericQ[#] && # > 0 &)] -> 1]},
+      Rasterize[g, "Image", ImageSize -> {target[[1]]/ls, Automatic}, ImageResolution -> 72*ls]];
+    (* v1.74: \:30d9\:30af\:30bf\:306e PDF \:3067\:306f\:5168\:9762\:306e\:56f3\:3082\:30d9\:30af\:30bf\:3067 (\:3067\:304d\:306a\:3051\:308c\:3070\:753b\:50cf) *)
+    If[TrueQ[opts["Vector"]],
+      Return[<|"Kind" -> "Graphics", "PDF" -> iSWVectorGraphicsPDF[g, target[[1]]],
+        "Fallback" -> iComposeCanvas[ras, target, opts["Background"], "Center", opts["Number"], True]|>]];
     Return[iComposeCanvas[ras, target, opts["Background"], "Center", opts["Number"], True]]];
   (* \:7e26\:3042\:3075\:308c\:6642\:306e\:81ea\:52d5\:30ea\:30d5\:30ed\:30fc (2026-07-13):
      \:5185\:5bb9\:304c\:9ad8\:3055\:306b\:53ce\:307e\:3089\:306a\:3044\:3068 iComposeCanvas \:304c\:7e26\:6a2a\:4e00\:5f8b\:306b\:7e2e\:5c0f\:3059\:308b\:305f\:3081\:3001
@@ -2232,40 +2246,59 @@ iRasterizeSlide[cells_List, opts_Association] := Module[
     If[TrueQ[opts["Verbose"]] && bestW =!= w0,
       Print["  slide ", opts["Number"], ": reflow ", w0, "pt -> ", Round[bestW],
         "pt (final width ", Round[bestFW], "/", availW, "px)"]];
-    iComposeCanvas[best, target, opts["Background"], "TopLeft", opts["Number"], False, margins]]];
+    (* v1.74: \:30d9\:30af\:30bf\:306e PDF \:306f\:540c\:3058\:5e45 bestW \:3067 ExportPacket \:306e PDF \:3092\:4f5c\:308b (\:7f6e\:304d\:65b9\:306f iSWPDFVectorPage) *)
+    If[TrueQ[opts["Vector"]],
+      iSWVectorSlideLayout[filtered, opts, bestW, best, margins],
+      iComposeCanvas[best, target, opts["Background"], "TopLeft", opts["Number"], False, margins]]]];
 
-SlideDeckImages[source_ /; StringQ[source] || Head[source] === Notebook || Head[source] === NotebookObject, OptionsPattern[]] := Module[
-  {nb, data, slides, sel, target, sd, imgs, langs},
+SlideDeckImages[source_ /; StringQ[source] || Head[source] === Notebook || Head[source] === NotebookObject, opts : OptionsPattern[]] :=
+  iSWRenderSlides[source, Automatic, None, opts];
+
+(* v1.74: \:63cf\:753b\:306e\:672c\:4f53 (SlideDeckImages \:3068 SlideDeckExportPDF \:304c\:4f7f\:3046)\:3002
+   nbExpr = \:8aad\:307f\:8fbc\:307f\:6e08\:307f\:306e\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:5f0f (Automatic = source \:304b\:3089\:8aad\:3080)\:3002
+   each = None \:306a\:3089\:753b\:50cf\:306e\:30ea\:30b9\:30c8\:3002\:95a2\:6570\:306a\:3089\:679a\:3054\:3068\:306b each[n, img, k, \:5168\:679a\:6570] \:3092\:547c\:3093\:3067\:305d\:306e\:5024\:306e\:30ea\:30b9\:30c8\:3092\:8fd4\:3057\:3001
+   \:753b\:50cf\:3092\:5168\:90e8\:306f\:6301\:305f\:306a\:3044 (3840x2160 \:306f 1 \:679a 25 MB)\:3002
+   "Scale" -> s \:306f ImageSize \:3068\:4f59\:767d\:3092 s \:500d\:306b\:3057\:3001\:914d\:7f6e\:30fb\:6587\:5b57\:306e\:5927\:304d\:3055\:306f\:540c\:3058\:307e\:307e\:753b\:7d20\:3060\:3051\:5897\:3084\:3059 (PDF \:306f\:65e2\:5b9a 2) *)
+iSWRenderSlides[source_, nbExpr_, each_, opts : OptionsPattern[SlideDeckImages]] := Module[
+  {ov, nb, data, slides, sel, target, sd, out, langs, scale, margins, total},
+  ov[name_] := OptionValue[SlideDeckImages, {opts}, name];
   (* \:66f8\:304d\:51fa\:3057\:306f\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:306e\:8868\:793a\:72b6\:614b\:3092\:5c0a\:91cd\:3059\:308b:
      \:6298\:308a\:305f\:305f\:307f\:3067\:96a0\:308c\:305f\:30bb\:30eb\:306f\:51fa\:3055\:306a\:3044 *)
-  nb = iAsNotebook[source];
+  nb = If[Head[nbExpr] === Notebook, nbExpr, iAsNotebook[source]];
   data = If[Head[nb] === Notebook, iSlideSplit[nb, iFlattenVisibleCells], $Failed];
   If[data === $Failed, Return[$Failed]];
   slides = data["Slides"];
   (* v1.72: \:30b9\:30e9\:30a4\:30c9\:306e\:4e3b\:8a00\:8a9e\:3068\:4f75\:8a18 (\:6307\:793a\:30bb\:30eb)\:3002\:8868\:793a\:306e\:307e\:307e\:306e\:3068\:304d\:306f\:4f55\:3082\:3057\:306a\:3044 *)
-  langs = Replace[OptionValue["Languages"], Automatic :> Quiet[iSWDeckLangSpecOf[nb]]];
+  langs = Replace[ov["Languages"], Automatic :> Quiet[iSWDeckLangSpecOf[nb]]];
   If[AssociationQ[langs], slides = iSWLangViewApply[slides, langs]];
-  sel = Flatten[{Range[Length[slides]][[OptionValue["Slides"]]]}];
-  target = Replace[OptionValue[ImageSize], Automatic -> $SlideImageSize];
-  sd = Replace[OptionValue[StyleDefinitions], Automatic :>
+  sel = Flatten[{Range[Length[slides]][[ov["Slides"]]]}];
+  scale = Replace[ov["Scale"], Except[_?(NumericQ[#] && # > 0 &)] -> 1];
+  target = Replace[ov[ImageSize], Automatic -> $SlideImageSize];
+  margins = iNormalizeMargins[ov["Margins"]];
+  If[scale != 1, target = Round[scale*target]; margins = Round[scale*margins]];
+  sd = Replace[ov[StyleDefinitions], Automatic :>
     FirstCase[data["Options"], HoldPattern[StyleDefinitions -> s_] :> s, $SlideStyleDefinitions]];
+  total = Length[sel];
   Block[{$iSWVideoBaseDir = Replace[iSWVideoBaseDirOf[source], None -> $iSWVideoBaseDir]}, UsingFrontEnd[
-    imgs = Table[
-      If[TrueQ[OptionValue["Verbose"]], Print["slide ", n, " / ", Length[slides]]];
-      iRasterizeSlide[slides[[n]],
-        <|"Target" -> target, "WindowWidth" -> OptionValue["WindowWidth"],
-          "Margins" -> iNormalizeMargins[OptionValue["Margins"]],
-          "Reflow" -> OptionValue["Reflow"],
-          "MaxWindowWidth" -> OptionValue["MaxWindowWidth"],
-          "Verbose" -> OptionValue["Verbose"],
-          "Environment" -> OptionValue["Environment"],
-          "IncludeInput" -> OptionValue["IncludeInput"],
-          "StyleDefinitions" -> sd,
-          "Background" -> OptionValue[Background],
-          "VideoMarker" -> OptionValue["VideoMarker"],
-          "Number" -> n|>],
-      {n, sel}]]];
-  imgs];
+    out = MapIndexed[Function[{n, k},
+      If[TrueQ[ov["Verbose"]], Print["slide ", n, " / ", Length[slides]]];
+      With[{img = iRasterizeSlide[slides[[n]],
+          <|"Target" -> target, "WindowWidth" -> ov["WindowWidth"],
+            "Margins" -> margins,
+            "Reflow" -> ov["Reflow"],
+            "MaxWindowWidth" -> ov["MaxWindowWidth"],
+            "Verbose" -> ov["Verbose"],
+            "Environment" -> ov["Environment"],
+            "IncludeInput" -> ov["IncludeInput"],
+            "StyleDefinitions" -> sd,
+            "Background" -> ov[Background],
+            "VideoMarker" -> ov["VideoMarker"],
+            "LayoutScale" -> scale,
+            "Vector" -> TrueQ[$iSWRenderVector],
+            "Number" -> n|>]},
+        If[each === None, img, each[n, img, First[k], total]]]],
+      sel]]];
+  out];
 
 (* ===================== \:66f8\:304d\:51fa\:3057 ===================== *)
 
@@ -2341,6 +2374,441 @@ SlideDeckExportVideo[imgs : {__Image}, mp4file_String, OptionsPattern[]] := Modu
   br = Replace[OptionValue[BitRate], Automatic :> $SlideVideoBitRate];
   v = SlideShowVideo[framespec, FrameRate -> fr, GeneratedAssetLocation -> out, BitRate -> br];
   If[Head[v] === Video, out, $Failed]];
+
+(* ===================== v1.74: PDF (16:9 \:6a2a\:9577\:306e\:30da\:30fc\:30b8) =====================
+   \:5404\:30b9\:30e9\:30a4\:30c9\:3092 1 \:30da\:30fc\:30b8\:306b\:3057\:305f PDF\:3002\:4f5c\:308a\:65b9\:306f 2 \:901a\:308a ("Method"\:3001\:65e2\:5b9a $SlidePDFMethod = "Vector"):
+   - "Vector": \:6587\:5b57\:3092\:9078\:629e\:30fb\:691c\:7d22\:3067\:304d\:308b PDF\:3002\:679a\:3054\:3068\:306b\:753b\:50cf\:3068\:540c\:3058\:6298\:308a\:8fd4\:3057\:5e45\:3068\:7e2e\:5c0f\:7387\:3092\:6c7a\:3081 (iRasterizeSlide \:306e
+     Vector \:679d)\:3001FE \:306e ExportPacket[Notebook, "PDF"] \:3067\:5185\:5bb9\:3092\:5207\:308a\:629c\:3044\:305f\:30d9\:30af\:30bf PDF \:3092\:4f5c\:308a\:3001\:753b\:50cf\:3068\:540c\:3058\:4f4d\:7f6e\:30fb\:500d\:7387\:3067
+     \:30da\:30fc\:30b8\:306b\:8cbc\:308b (Form XObject)\:3002ExportPacket \:306f PrintingStyleEnvironment \:3067\:63cf\:304f\:306e\:3067 "SlideShow" \:3092\:6307\:5b9a\:3057\:3001
+     ShowCellBracket -> False \:306b\:3059\:308b\:3068 Rasterize \:3068\:540c\:3058\:5207\:308a\:629c\:304d\:306b\:306a\:308b (11-28 \:5b9f\:6e2c: 168x182 pt \:3068 168x181.5 pt)\:3002
+     \:5168\:9762\:306e\:8cbc\:308a\:4ed8\:3051\:753b\:50cf\:306f\:5143\:306e\:753b\:7d20\:306e\:307e\:307e\:3001\:5168\:9762\:306e\:56f3 (Graphics) \:306f\:30d9\:30af\:30bf\:306e\:307e\:307e\:3002\:30d9\:30af\:30bf\:306b\:3067\:304d\:306a\:3044\:679a\:306f\:753b\:50cf\:306e\:30da\:30fc\:30b8\:3002
+   - "Raster": \:753b\:50cf\:30fbmp4 \:3068\:540c\:3058\:63cf\:753b\:3092 $SlidePDFResolution \:500d (\:65e2\:5b9a 2 = 3840x2160 px) \:3067\:63cf\:3044\:305f\:753b\:50cf\:306e\:30da\:30fc\:30b8\:3002
+   WL \:306e Export[f.pdf, {g1, g2, ..}] \:306f\:5168\:90e8\:3092 1 \:30da\:30fc\:30b8\:306b\:6a2a\:4e26\:3073\:306b\:3057\:3001"Pages" \:8981\:7d20\:3082\:52b9\:304b\:306a\:3044 (15.0 \:5b9f\:6e2c)\:3002
+   FE \:306e\:5370\:5237 (PageBreakAbove + PaperSize) \:306f\:8907\:6570\:30da\:30fc\:30b8\:306b\:3067\:304d\:308b\:304c\:3001\:30bb\:30eb\:306e\:4f59\:767d\:3092\:542b\:3081\:3066\:7f6e\:304f\:306e\:3067\:753b\:50cf\:3068\:4f4d\:7f6e\:304c\:305a\:308c
+   (\:5de6 60 pt\:30fb\:4e0a 39 pt)\:3001\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:306e Magnification \:3082\:52b9\:304b\:306a\:3044\:3002\:305d\:3053\:3067 PDF \:306f\:30ab\:30fc\:30cd\:30eb\:3067\:7d44\:307f\:7acb\:3066\:308b:
+   \:753b\:50cf\:306f PNG \:306e IDAT \:3092\:305d\:306e\:307e\:307e FlateDecode + /Predictor 15 (\:5199\:771f\:306e\:591a\:3044\:679a\:306f JPEG \:3092 DCTDecode)\:3001
+   \:30d9\:30af\:30bf\:306f FE \:306e 1 \:30da\:30fc\:30b8\:306e PDF (cairo \:306e\:51fa\:529b\:3001\:53e4\:5178\:7684\:306a xref) \:306e\:30aa\:30d6\:30b8\:30a7\:30af\:30c8\:3092\:756a\:53f7\:3092\:4ed8\:3051\:66ff\:3048\:3066\:5199\:3057\:3001
+   \:30da\:30fc\:30b8\:306e\:5185\:5bb9\:306e\:30b9\:30c8\:30ea\:30fc\:30e0\:3092 Form XObject \:306b\:3059\:308b\:3002 *)
+If[! ValueQ[$SlidePDFResolution], $SlidePDFResolution = 2];
+If[! ValueQ[$SlidePDFPageSize], $SlidePDFPageSize = {960, 540}];
+If[! ValueQ[$SlidePDFMethod], $SlidePDFMethod = "Vector"];
+(* \:65e2\:5b58\:306e PDF \:304c SlideWorkflow \:306e\:66f8\:3044\:305f\:3082\:306e\:304b\:306e\:76ee\:5370 (Info \:306e /Creator\:3002Info \:306f\:30d5\:30a1\:30a4\:30eb\:306e\:5148\:982d\:306b\:7f6e\:304f) *)
+$iSWPDFCreatorMark = "/Creator (SlideWorkflow";
+(* \:753b\:7d20\:3042\:305f\:308a\:306e\:30d0\:30a4\:30c8\:6570\:304c\:3053\:308c\:3092\:8d85\:3048\:308b\:679a (\:5199\:771f\:304c\:591a\:3044) \:306f JPEG \:3082\:4f5c\:3063\:3066\:5c0f\:3055\:3044\:65b9\:306b\:3059\:308b *)
+$iSWPDFPhotoBytesPerPixel = 0.35;
+(* iRasterizeSlide \:3092 Vector \:679d\:3067\:52d5\:304b\:3059 (SlideDeckExportPDF \:304c Block \:3067\:7acb\:3066\:308b) *)
+$iSWRenderVector = False;
+(* ExportPacket \:306f\:7a93\:306e\:5e45\:3067\:306a\:304f\:7528\:7d19\:306e\:5e45 (\:65e2\:5b9a 612 pt - \:4f59\:767d = 468 pt) \:3067\:6298\:308a\:8fd4\:3059\:3002Rasterize \:306e\:7a93 W \:3068\:540c\:3058\:6298\:308a\:8fd4\:3057\:306b\:306a\:308b
+   \:7528\:7d19\:306e\:5e45\:306f W - 10 pt (11-28 \:5b9f\:6e2c: \:8868\:7d19\:306e\:53f3\:5bc4\:305b\:306e\:8457\:8005\:3068\:8868\:306e\:5e45\:3067 W = 960 / 1200 \:3068\:3082 9.5\:301c10.5 pt) *)
+$iSWVectorPaperInset = 10;
+(* \:30d9\:30af\:30bf\:306e\:5207\:308a\:629c\:304d\:306e\:5927\:304d\:3055\:304c\:753b\:50cf\:306e\:5207\:308a\:629c\:304d\:3068\:3053\:308c\:4ee5\:4e0a\:9055\:3046\:679a\:306f\:3001\:6298\:308a\:8fd4\:3057\:304c\:9055\:3046\:3068\:307f\:306a\:3057\:3066\:753b\:50cf\:306e\:30da\:30fc\:30b8\:306b\:3059\:308b *)
+$iSWVectorSizeTolerance = 0.03;
+
+SlideDeckExportPDF::ext = "PDF \:306e\:66f8\:304d\:51fa\:3057\:5148\:306f .pdf \:306b\:3057\:3066\:304f\:3060\:3055\:3044: `1`";
+SlideDeckExportPDF::exists = "`1` \:306f SlideWorkflow \:304c\:66f8\:304d\:51fa\:3057\:305f PDF \:3067\:306f\:306a\:3044\:306e\:3067\:4e0a\:66f8\:304d\:3057\:307e\:305b\:3093 (\"Overwrite\" -> True \:3067\:4e0a\:66f8\:304d)\:3002";
+SlideDeckExportPDF::page = "`1` \:679a\:76ee\:3092 PDF \:306e\:30da\:30fc\:30b8\:306b\:3067\:304d\:307e\:305b\:3093\:3067\:3057\:305f\:3002";
+SlideDeckExportPDF::write = "PDF \:3092\:66f8\:3051\:307e\:305b\:3093\:3067\:3057\:305f: `1`";
+SlideDeckExportPDF::method = "\"Method\" \:306f \"Vector\" \:304b \"Raster\" \:3067\:3059: `1`";
+SlideDeckExportPDF::raster = "\:30d9\:30af\:30bf\:306b\:3067\:304d\:306a\:304b\:3063\:305f\:679a\:306f\:753b\:50cf\:306e\:30da\:30fc\:30b8\:306b\:3057\:307e\:3057\:305f: `1`";
+
+Options[SlideDeckExportPDF] = Join[{
+  "Method" -> Automatic,         (* Automatic = $SlidePDFMethod | "Vector" | "Raster" *)
+  "Resolution" -> Automatic,     (* Automatic = $SlidePDFResolution (\:753b\:50cf\:306e\:30da\:30fc\:30b8\:306e\:500d\:7387) *)
+  "PageSize" -> Automatic,       (* Automatic = $SlidePDFPageSize (pt) *)
+  "ImageEncoding" -> Automatic,  (* Automatic | "PNG" | "JPEG" *)
+  "JPEGQuality" -> 0.92,
+  "Title" -> Automatic, "Author" -> Automatic,
+  "Overwrite" -> Automatic,      (* Automatic = SlideWorkflow \:304c\:66f8\:3044\:305f PDF \:3060\:3051\:4e0a\:66f8\:304d / True / False *)
+  "ProgressFunction" -> None},
+  FilterRules[Options[SlideDeckImages], Except[ImageSize | "Scale"]]];
+
+SlideDeckExportPDF[nbfile_String, opts : OptionsPattern[]] :=
+  SlideDeckExportPDF[nbfile,
+    FileNameJoin[{DirectoryName[iResolvePath[nbfile]], FileBaseName[nbfile] <> ".pdf"}], opts];
+
+SlideDeckExportPDF[nb_NotebookObject, opts : OptionsPattern[]] := With[{db = iSWDeckBaseName[nb]},
+  SlideDeckExportPDF[nb, FileNameJoin[{db[[1]], db[[2]] <> ".pdf"}], opts]];
+
+SlideDeckExportPDF[source_ /; StringQ[source] || Head[source] === Notebook || Head[source] === NotebookObject,
+    pdffile_String, opts : OptionsPattern[]] := Module[
+  {out = iResolvePath[pdffile], method, res, page, base, target, nbE, meta, title, author, enc, q, prog, pages, r,
+   fellBack = {}, each},
+  If[ToLowerCase[FileExtension[out]] =!= "pdf", Message[SlideDeckExportPDF::ext, out]; Return[$Failed]];
+  method = Replace[OptionValue["Method"], Automatic :> $SlidePDFMethod];
+  If[! MemberQ[{"Vector", "Raster"}, method], Message[SlideDeckExportPDF::method, method]; Return[$Failed]];
+  If[FileExistsQ[out] && ! iSWPDFMayOverwriteQ[out, OptionValue["Overwrite"]],
+    Message[SlideDeckExportPDF::exists, out];
+    Return[Failure["SlidePDFExists", <|"MessageTemplate" :> SlideDeckExportPDF::exists,
+      "MessageParameters" -> {out}, "File" -> out|>]]];
+  res = Replace[OptionValue["Resolution"], Except[_?(NumericQ[#] && # > 0 &)] :> $SlidePDFResolution];
+  If[! (NumericQ[res] && res > 0), res = 2];
+  page = Replace[OptionValue["PageSize"], Except[{_?Positive, _?Positive}] :> $SlidePDFPageSize];
+  If[! MatchQ[page, {_?Positive, _?Positive}], page = {960, 540}];
+  (* \:63cf\:753b\:306e\:57fa\:6e96\:306e\:5927\:304d\:3055 (Scale 1) \:306f\:753b\:50cf\:30fbmp4 \:3068\:540c\:3058\:5e45 $SlideImageSize[[1]]\:3001\:9ad8\:3055\:306f\:30da\:30fc\:30b8\:306e\:7e26\:6a2a\:6bd4\:304b\:3089 *)
+  base = First[Replace[$SlideImageSize, Except[{_?Positive, _?Positive}] -> {1920, 1080}]];
+  target = {base, Round[base*page[[2]]/page[[1]]]};
+  nbE = iAsNotebook[If[Head[source] === NotebookObject, iSWDeckSource[source], source]];
+  If[Head[nbE] =!= Notebook, Return[$Failed]];
+  (* \:984c\:3068\:8457\:8005: \:6307\:793a\:30bb\:30eb\:306e Title: / Author: > \:8868\:7d19 (SlideDeckBuild \:304c\:66f8\:304f\:5927\:304d\:306a\:5b57\:306e\:984c\:3068\:53f3\:5bc4\:305b\:306e\:8457\:8005) > \:30d5\:30a1\:30a4\:30eb\:540d *)
+  meta = Join[iSWPDFTitleSlideMeta[nbE],
+    Select[KeyTake[Replace[Quiet[iSWDeckMetaOf[nbE]], Except[_Association] -> <||>], {"Title", "Author"}],
+      StringQ[#] && StringTrim[#] =!= "" &]];
+  title = Replace[OptionValue["Title"], Automatic :> iSWPDFMetaText[meta, "Title", FileBaseName[out]]];
+  author = Replace[OptionValue["Author"], Automatic :> iSWPDFMetaText[meta, "Author", ""]];
+  enc = OptionValue["ImageEncoding"]; q = OptionValue["JPEGQuality"];
+  prog = OptionValue["ProgressFunction"];
+  each = If[method === "Vector",
+    Function[{n, lay, k, total},
+      If[prog =!= None, Quiet[prog[k, total]]];
+      With[{p = iSWPDFVectorPage[lay, page, enc, q]},
+        If[AssociationQ[p] && TrueQ[p["FellBack"]], AppendTo[fellBack, n]];
+        If[! AssociationQ[p], Message[SlideDeckExportPDF::page, n]]; p]],
+    Function[{n, img, k, total},
+      If[prog =!= None, Quiet[prog[k, total]]];
+      With[{p = iSWPDFPageImage[img, enc, q]},
+        If[! AssociationQ[p], Message[SlideDeckExportPDF::page, n]];
+        If[AssociationQ[p], Append[p, "Type" -> "Image"], p]]]];
+  pages = Block[{$iSWRenderVector = (method === "Vector")},
+    iSWRenderSlides[source, nbE, each,
+      ImageSize -> target, "Scale" -> If[method === "Vector", 1, res],
+      Sequence @@ FilterRules[FilterRules[{opts}, Options[SlideDeckImages]], Except[ImageSize | "Scale"]]]];
+  If[! MatchQ[pages, {__Association}], Return[$Failed]];
+  If[fellBack =!= {}, Message[SlideDeckExportPDF::raster, fellBack]];
+  r = iSWPDFWrite[out, pages, page,
+    <|"Title" -> If[StringQ[title], title, ""], "Author" -> If[StringQ[author], author, ""]|>];
+  If[StringQ[r], r, Message[SlideDeckExportPDF::write, out]; $Failed]];
+
+iSWPDFMetaText[meta_Association, key_String, default_String] := With[{v = Lookup[meta, key, None]},
+  If[StringQ[v] && StringTrim[v] =!= "", StringTrim[v], default]];
+
+(* \:8868\:7d19 (\:6700\:521d\:306e\:679a) \:306e\:984c\:3068\:8457\:8005\:3002iBuildTitleSlideCells \:306f\:984c\:3092 FontSize 48\:3001\:8457\:8005\:3092 FontSize 24 \:306e\:53f3\:5bc4\:305b\:3067\:66f8\:304f *)
+iSWPDFTitleSlideMeta[nbE_Notebook] := Module[{data, first, t, a},
+  data = Quiet @ Check[iSlideSplit[nbE, iFlattenVisibleCells], $Failed];
+  If[! AssociationQ[data] || ! MatchQ[data["Slides"], {_List, ___}], Return[<||>]];
+  first = First[data["Slides"]];
+  t = Quiet[iSWPosterDeckTitleText[first]];
+  If[! StringQ[t] || t === "",
+    t = With[{c = SelectFirst[first, MatchQ[#, Cell[_, "Title", ___]] &, None]},
+      If[c === None, "", Quiet[StringTrim[iSWSlideCellText[c]]]]]];
+  a = FirstCase[first, Cell[TextData[StyleBox[s_String, ___, FontSize -> 24, ___]], "Text", ___, TextAlignment -> Right, ___] :>
+    StringTrim[s, ("\:3000" | " ") ..], "", {1}];
+  Select[<|"Title" -> t, "Author" -> a|>, StringQ[#] && StringTrim[#] =!= "" &]];
+iSWPDFTitleSlideMeta[_] := <||>;
+
+(* \:65e2\:5b58\:306e PDF \:3092\:4e0a\:66f8\:304d\:3057\:3066\:3088\:3044\:304b\:3002Automatic = SlideWorkflow \:304c\:66f8\:3044\:305f\:3082\:306e\:3060\:3051 *)
+iSWPDFMayOverwriteQ[f_String, ov_] := TrueQ[ov] || (ov =!= False && iSWPDFOursQ[f]);
+
+iSWPDFOursQ[f_String] := TrueQ[Quiet @ Check[
+  Module[{s, ba},
+    s = OpenRead[f, BinaryFormat -> True];
+    If[Head[s] =!= InputStream, Return[False, Module]];
+    ba = WithCleanup[ReadByteArray[s, 4096], Close[s]];
+    ByteArrayQ[ba] && StringContainsQ[ByteArrayToString[ba, "ISOLatin1"], $iSWPDFCreatorMark]],
+  False]];
+iSWPDFOursQ[_] := False;
+
+(* ---- 1 \:679a\:306e\:753b\:50cf -> PDF \:306e\:753b\:50cf\:306e\:4e2d\:8eab <|Width, Height, Dict (/Length \:306e\:524d\:307e\:3067), Data|> ---- *)
+iSWPDFPageImage[img0_Image, enc_, q_] := Module[{img, w, h, png = $Failed, jpg = $Failed, usePNG},
+  img = Image[ColorConvert[RemoveAlphaChannel[img0, White], "RGB"], "Byte"];
+  {w, h} = ImageDimensions[img];
+  If[enc =!= "JPEG", png = iSWPDFPNGImage[img]];
+  usePNG = Which[
+    enc === "PNG", AssociationQ[png],
+    enc === "JPEG", False,
+    ! AssociationQ[png], False,
+    Length[png["Data"]] <= $iSWPDFPhotoBytesPerPixel*w*h, True,
+    True, (jpg = iSWPDFJPEGImage[img, q];
+      ! AssociationQ[jpg] || Length[png["Data"]] <= 2*Length[jpg["Data"]])];
+  If[usePNG, png,
+    If[! AssociationQ[jpg], jpg = iSWPDFJPEGImage[img, q]];
+    If[AssociationQ[jpg], jpg, png]]];
+iSWPDFPageImage[_, _, _] := $Failed;
+
+(* PNG \:306e IDAT (zlib + PNG \:306e\:884c\:30d5\:30a3\:30eb\:30bf) \:306f PDF \:306e FlateDecode + /Predictor 15 \:3067\:305d\:306e\:307e\:307e\:8aad\:3081\:308b (\:52a3\:5316\:306a\:3057) *)
+iSWPDFPNGImage[img_Image] := Module[{ba, parts, colors},
+  ba = Quiet[ExportByteArray[img, "PNG"]];
+  If[! ByteArrayQ[ba], Return[$Failed]];
+  parts = iSWPNGParts[ba];
+  If[! AssociationQ[parts] || parts["BitDepth"] =!= 8 || parts["Interlace"] =!= 0, Return[$Failed]];
+  colors = Switch[parts["ColorType"], 2, 3, 0, 1, _, Return[$Failed]];
+  <|"Width" -> parts["Width"], "Height" -> parts["Height"], "Encoding" -> "PNG",
+    "Dict" -> "/Type /XObject /Subtype /Image /Width " <> ToString[parts["Width"]] <>
+      " /Height " <> ToString[parts["Height"]] <>
+      " /ColorSpace " <> If[colors === 3, "/DeviceRGB", "/DeviceGray"] <>
+      " /BitsPerComponent 8 /Filter /FlateDecode /DecodeParms << /Predictor 15 /Colors " <> ToString[colors] <>
+      " /BitsPerComponent 8 /Columns " <> ToString[parts["Width"]] <> " >>",
+    "Data" -> parts["Data"]|>];
+
+iSWPDFJPEGImage[img_Image, q_] := Module[{ba, level, w, h},
+  level = Clip[1. - If[NumericQ[q], q, 0.92], {0., 1.}];
+  ba = Quiet[ExportByteArray[img, "JPEG", "CompressionLevel" -> level]];
+  If[! ByteArrayQ[ba], Return[$Failed]];
+  {w, h} = ImageDimensions[img];
+  <|"Width" -> w, "Height" -> h, "Encoding" -> "JPEG",
+    "Dict" -> "/Type /XObject /Subtype /Image /Width " <> ToString[w] <> " /Height " <> ToString[h] <>
+      " /ColorSpace " <> If[ImageChannels[img] === 1, "/DeviceGray", "/DeviceRGB"] <>
+      " /BitsPerComponent 8 /Filter /DCTDecode",
+    "Data" -> ba|>];
+
+(* PNG \:306e\:30c1\:30e3\:30f3\:30af\:3092\:8aad\:3080: IHDR \:306e\:5024\:3068 IDAT \:3092\:3064\:306a\:3044\:3060\:4e2d\:8eab *)
+iSWPNGParts[ba_ByteArray] := Module[{n = Length[ba], p = 9, len, type, ihdr = None, idat = {}, u32},
+  u32[i_] := FromDigits[Normal[ba[[i ;; i + 3]]], 256];
+  If[n < 45 || Normal[ba[[1 ;; 8]]] =!= {137, 80, 78, 71, 13, 10, 26, 10}, Return[$Failed, Module]];
+  While[p + 11 <= n,
+    len = u32[p];
+    type = FromCharacterCode[Normal[ba[[p + 4 ;; p + 7]]]];
+    If[p + 11 + len > n, Return[$Failed, Module]];
+    Which[
+      type === "IEND", Break[],
+      len === 0, Null,
+      type === "IHDR", ihdr = Normal[ba[[p + 8 ;; p + 7 + len]]],
+      type === "IDAT", AppendTo[idat, ba[[p + 8 ;; p + 7 + len]]]];
+    p += 12 + len];
+  If[! ListQ[ihdr] || Length[ihdr] < 13 || idat === {}, Return[$Failed]];
+  <|"Width" -> FromDigits[ihdr[[1 ;; 4]], 256], "Height" -> FromDigits[ihdr[[5 ;; 8]], 256],
+    "BitDepth" -> ihdr[[9]], "ColorType" -> ihdr[[10]], "Interlace" -> ihdr[[13]],
+    "Data" -> If[Length[idat] === 1, First[idat], Join @@ idat]|>];
+iSWPNGParts[_] := $Failed;
+
+(* ---- \:30d9\:30af\:30bf: 1 \:679a\:306e PDF \:3092 FE \:3067\:4f5c\:308b ---- *)
+(* ExportPacket \:306f PrintingStyleEnvironment \:3067\:63cf\:304d\:3001\:5185\:5bb9\:306b\:5408\:308f\:305b\:3066\:5207\:308a\:629c\:3044\:305f 1 \:30da\:30fc\:30b8\:306e PDF \:3092\:8fd4\:3059
+   (\:623b\:308a\:306f {PDF \:306e\:6587\:5b57\:5217 (1 \:6587\:5b57 = 1 \:30d0\:30a4\:30c8), \:67a0, \:30d9\:30fc\:30b9\:30e9\:30a4\:30f3}) *)
+iSWVectorNotebookPDF[nb_Notebook] := Module[{r},
+  r = Quiet @ Check[FrontEndExecute[FrontEnd`ExportPacket[nb, "PDF"]], $Failed];
+  If[ListQ[r], SelectFirst[r, StringQ[#] && StringStartsQ[#, "%PDF"] &, $Failed], $Failed]];
+iSWVectorGraphicsPDF[g_, width_] := Module[{r},
+  r = Quiet @ Check[ExportString[Show[g, ImageSize -> {width, Automatic}], "PDF"], $Failed];
+  If[StringQ[r] && StringStartsQ[r, "%PDF"], r, $Failed]];
+
+(* iRasterizeSlide \:306e Vector \:679d (\:3075\:3064\:3046\:306e\:679a): \:753b\:50cf\:3068\:540c\:3058\:6298\:308a\:8fd4\:3057\:5e45 W \:3068\:7e2e\:5c0f\:7387 c \:3092\:6c7a\:3081\:305f\:3042\:3068\:3067\:547c\:3070\:308c\:308b\:3002
+   best = \:5e45 W \:3067\:63cf\:3044\:305f\:753b\:50cf (\:5207\:308a\:629c\:304d)\:3002\:30da\:30fc\:30b8\:306b\:7f6e\:304f\:4f4d\:7f6e\:3068\:500d\:7387\:306f iSWPDFVectorPage \:304c\:6c7a\:3081\:308b *)
+iSWVectorSlideLayout[filtered_List, opts_Association, W_, best_Image, margins_] := Module[
+  {target = opts["Target"], d = ImageDimensions[best], availW, availH, c, pdf, mL, mR, mB, mT},
+  {{mL, mR}, {mB, mT}} = margins;
+  availW = target[[1]] - mL - mR; availH = target[[2]] - mB - mT;
+  c = Min[1, availW/d[[1]], availH/d[[2]]];
+  pdf = iSWVectorNotebookPDF[Notebook[filtered,
+    StyleDefinitions -> opts["StyleDefinitions"],
+    ScreenStyleEnvironment -> opts["Environment"], PrintingStyleEnvironment -> opts["Environment"],
+    ShowCellBracket -> False,
+    WindowSize -> {Round[W], Round[W*target[[2]]/target[[1]]]},
+    PrintingOptions -> {"PaperSize" -> {Round[W] - $iSWVectorPaperInset, 50000}, "PrintingMargins" -> {{0, 0}, {0, 0}}},
+    Background -> opts["Background"]]];
+  <|"Kind" -> "Notebook", "PDF" -> pdf, "W" -> W, "C" -> c, "RasterSize" -> d, "Target" -> target, "Margins" -> margins,
+    "Fallback" -> iComposeCanvas[best, target, opts["Background"], "TopLeft", opts["Number"], False, margins]|>];
+
+(* 1 \:679a\:306e\:914d\:7f6e -> PDF \:306e\:30da\:30fc\:30b8 (<|"Type" -> "Form" | "Image" | "Empty", .., "CM" -> {a, b, c, d, e, f}|>)\:3002
+   \:30d9\:30af\:30bf\:306b\:3067\:304d\:306a\:3051\:308c\:3070 Fallback \:306e\:753b\:50cf ("FellBack" -> True) *)
+iSWPDFVectorPage[lay_Association, {pw_, ph_}, enc_, q_] := Module[{form, w, h, s, k, rp, T, mL, mT, x0, y0, im, fb},
+  fb[] := With[{p = If[ImageQ[lay["Fallback"]], iSWPDFPageImage[lay["Fallback"], enc, q], $Failed]},
+    If[AssociationQ[p], Join[p, <|"Type" -> "Image", "FellBack" -> True|>], $Failed]];
+  Switch[lay["Kind"],
+    "Empty", <|"Type" -> "Empty"|>,
+    "Image",
+      im = iSWPDFPageImage[lay["Image"], enc, q];
+      If[! AssociationQ[im], Return[$Failed, Module]];
+      s = Min[pw/im["Width"], ph/im["Height"]];
+      Join[im, <|"Type" -> "Image",
+        "CM" -> {s*im["Width"], 0, 0, s*im["Height"], (pw - s*im["Width"])/2, (ph - s*im["Height"])/2}|>],
+    "Graphics",
+      form = If[StringQ[lay["PDF"]], iSWPDFParseForm[lay["PDF"]], $Failed];
+      If[! AssociationQ[form], Return[fb[], Module]];
+      {w, h} = form["Box"]; {x0, y0} = form["Origin"];
+      s = Min[pw/w, ph/h];
+      Append[form, "CM" -> {s, 0, 0, s, (pw - s*w)/2 - s*x0, (ph - s*h)/2 - s*y0}],
+    "Notebook",
+      form = If[StringQ[lay["PDF"]], iSWPDFParseForm[lay["PDF"]], $Failed];
+      If[! AssociationQ[form], Return[fb[], Module]];
+      {w, h} = form["Box"]; {x0, y0} = form["Origin"];
+      T = lay["Target"][[1]]; k = pw/T;
+      (* \:753b\:50cf\:3067\:306f 1 pt = Round[72 T/W]/72 px \:3067\:63cf\:304d c \:500d\:3057\:3066 (mL, mT) px \:306b\:7f6e\:304f\:3002\:30da\:30fc\:30b8\:3067\:306f 1 px = pw/T pt *)
+      rp = Round[72*T/lay["W"]]/72;
+      (* \:753b\:50cf\:306e\:5207\:308a\:629c\:304d (pt) \:3068\:5927\:304d\:3055\:304c\:9055\:3048\:3070\:6298\:308a\:8fd4\:3057\:304c\:9055\:3046 -> \:753b\:50cf\:306e\:30da\:30fc\:30b8 *)
+      If[! And @@ MapThread[Abs[#1 - #2] <= Max[4, $iSWVectorSizeTolerance*#2] &, {{w, h}, N[lay["RasterSize"]/rp]}],
+        Return[fb[], Module]];
+      s = lay["C"]*rp*k;
+      mL = lay["Margins"][[1, 1]]; mT = lay["Margins"][[2, 2]];
+      Append[form, "CM" -> {s, 0, 0, s, mL*k - s*x0, ph - mT*k - s*h - s*y0}],
+    _, $Failed]];
+iSWPDFVectorPage[_, _, _, _] := $Failed;
+
+(* ---- FE \:306e 1 \:30da\:30fc\:30b8\:306e PDF (cairo \:306e\:51fa\:529b) \:3092 Form XObject \:3068\:3057\:3066\:5199\:305b\:308b\:5f62\:306b\:3059\:308b ----
+   <|"Type" -> "Form", "Objects" -> {{\:756a\:53f7, \:672c\:4f53\:306e\:6587\:5b57\:5217 (\:756a\:53f7\:3092\:4ed8\:3051\:66ff\:3048\:308b\:90e8\:5206), \:6b8b\:308a\:306e ByteArray}..},
+     "FormNum" -> \:5185\:5bb9\:306e\:30b9\:30c8\:30ea\:30fc\:30e0\:306e\:756a\:53f7, "Box" -> {w, h}, "Origin" -> {x0, y0}|>\:3002
+   \:53e4\:5178\:7684\:306a xref \:3060\:3051\:3092\:8aad\:3080 (xref \:30b9\:30c8\:30ea\:30fc\:30e0\:30fb\:30aa\:30d6\:30b8\:30a7\:30af\:30c8\:30b9\:30c8\:30ea\:30fc\:30e0\:306e PDF \:306f $Failed)\:3002
+   \:30aa\:30d6\:30b8\:30a7\:30af\:30c8\:306e\:7bc4\:56f2\:306f xref \:306e\:4f4d\:7f6e\:304b\:3089\:6b21\:306e\:30aa\:30d6\:30b8\:30a7\:30af\:30c8\:306e\:4f4d\:7f6e\:307e\:3067 (\:30b9\:30c8\:30ea\:30fc\:30e0\:306e\:4e2d\:8eab\:3092\:8d70\:67fb\:3057\:306a\:3044) *)
+iSWPDFParseForm[pdf_String] := Module[
+  {s = pdf, sxs, sx, xr, tpos, tokens, i = 1, a, cnt, offs = <||>, nums, sorted, ends, chunk, body, dict,
+   trailer, rootN, infoN, pagesN, pageN, cat, pagesD, pageD, mb, contents, res, grp, formN, objs = {}, p, txt},
+  If[! StringStartsQ[s, "%PDF"] || Max[ToCharacterCode[s]] > 255, Return[$Failed, Module]];
+  sxs = StringCases[s, "startxref" ~~ Whitespace ~~ d : DigitCharacter .. :> FromDigits[d]];
+  If[sxs === {}, Return[$Failed, Module]];
+  sx = Last[sxs];
+  If[sx + 4 > StringLength[s] || StringTake[s, {sx + 1, sx + 4}] =!= "xref", Return[$Failed, Module]];
+  xr = StringDrop[s, sx];
+  tpos = StringPosition[xr, "trailer", 1];
+  If[tpos === {}, Return[$Failed, Module]];
+  tokens = StringSplit[StringTake[xr, {5, tpos[[1, 1]] - 1}]];
+  While[i + 1 <= Length[tokens],
+    a = Quiet[FromDigits[tokens[[i]]]]; cnt = Quiet[FromDigits[tokens[[i + 1]]]];
+    If[! IntegerQ[a] || ! IntegerQ[cnt] || i + 1 + 3 cnt > Length[tokens], Return[$Failed, Module]];
+    Do[If[tokens[[i + 2 + 3 j + 2]] === "n", offs[a + j] = FromDigits[tokens[[i + 2 + 3 j]]]], {j, 0, cnt - 1}];
+    i += 2 + 3 cnt];
+  If[Length[offs] === 0, Return[$Failed, Module]];
+  sorted = SortBy[Normal[offs], Last];
+  ends = AssociationThread[sorted[[All, 1]], Append[Rest[sorted[[All, 2]]], sx]];
+  chunk[n_] := StringTake[s, {offs[n] + 1, ends[n]}];
+  body[n_] := StringReplace[chunk[n], RegularExpression["^\\s*\\d+\\s+\\d+\\s+obj"] -> "", 1];
+  dict[n_] := With[{b = body[n]}, With[{q = StringPosition[b, RegularExpression[">>\\s*stream\\r?\\n"], 1]},
+    If[q === {}, b, StringTake[b, q[[1, 1]] + 1]]]];
+  trailer = StringDrop[xr, tpos[[1, 2]]];
+  rootN = iSWPDFRefOf[trailer, "Root"]; infoN = iSWPDFRefOf[trailer, "Info"];
+  If[! KeyExistsQ[offs, rootN], Return[$Failed, Module]];
+  cat = dict[rootN];
+  pagesN = iSWPDFRefOf[cat, "Pages"];
+  If[! KeyExistsQ[offs, pagesN], Return[$Failed, Module]];
+  pagesD = dict[pagesN];
+  pageN = With[{kids = iSWPDFValueOf[pagesD, "Kids"]},
+    If[StringQ[kids], First[StringCases[kids, n : DigitCharacter .. ~~ Whitespace ~~ "0" ~~ Whitespace ~~ "R" :> FromDigits[n], 1], None], None]];
+  If[! KeyExistsQ[offs, pageN], Return[$Failed, Module]];
+  pageD = dict[pageN];
+  mb = With[{v = Replace[iSWPDFValueOf[pageD, "MediaBox"], None :> iSWPDFValueOf[pagesD, "MediaBox"]]},
+    If[StringQ[v], Quiet[ToExpression /@ StringCases[v, NumberString]], None]];
+  If[! MatchQ[mb, {_?NumericQ, _?NumericQ, _?NumericQ, _?NumericQ}] || mb[[3]] <= mb[[1]] || mb[[4]] <= mb[[2]],
+    Return[$Failed, Module]];
+  contents = iSWPDFValueOf[pageD, "Contents"];
+  formN = If[StringQ[contents],
+    With[{refs = StringCases[contents, n : DigitCharacter .. ~~ Whitespace ~~ "0" ~~ Whitespace ~~ "R" :> FromDigits[n]]},
+      If[Length[refs] === 1, First[refs], None]], None];
+  If[! KeyExistsQ[offs, formN], Return[$Failed, Module]];
+  res = iSWPDFValueOf[pageD, "Resources"];
+  grp = iSWPDFValueOf[pageD, "Group"];
+  If[! StringQ[res], Return[$Failed, Module]];
+  nums = Complement[Keys[offs], {rootN, pagesN, pageN, infoN}];
+  Do[
+    txt = body[n];
+    If[n === formN,
+      If[! StringContainsQ[txt, "<<"], Return[$Failed, Module]];
+      txt = StringReplace[txt, "<<" -> "<< /Type /XObject /Subtype /Form /BBox [" <> StringRiffle[iSWPDFNum /@ mb, " "] <>
+        "] /Resources " <> res <> If[StringQ[grp], " /Group " <> grp, ""] <> "\n", 1]];
+    p = StringPosition[txt, RegularExpression[">>\\s*stream\\r?\\n"], 1];
+    AppendTo[objs, If[p === {},
+      {n, txt, ByteArray[{}]},
+      {n, StringTake[txt, p[[1, 2]]], StringToByteArray[StringDrop[txt, p[[1, 2]]], "ISOLatin1"]}]],
+    {n, nums}];
+  <|"Type" -> "Form", "Objects" -> objs, "FormNum" -> formN,
+    "Box" -> {mb[[3]] - mb[[1]], mb[[4]] - mb[[2]]}, "Origin" -> {mb[[1]], mb[[2]]}|>];
+iSWPDFParseForm[_] := $Failed;
+
+(* \:8f9e\:66f8\:306e\:6587\:5b57\:5217\:304b\:3089 /Key \:306e\:5024 (\:9593\:63a5\:53c2\:7167 "n 0 R"\:30fb<<..>>\:30fb[..]\:30fb\:540d\:524d\:30fb\:6570) \:3092\:6587\:5b57\:5217\:3067 *)
+iSWPDFValueOf[d_String, key_String] := Module[{p, rest, t, depth = 0, i, ch, open, close},
+  p = StringPosition[d, RegularExpression["/" <> key <> "(?![A-Za-z0-9])"], 1];
+  If[p === {}, Return[None, Module]];
+  rest = StringTrim[StringDrop[d, p[[1, 2]]], StartOfString ~~ Whitespace];
+  Which[
+    StringStartsQ[rest, RegularExpression["\\d+\\s+\\d+\\s+R"]],
+      First[StringCases[rest, RegularExpression["^\\d+\\s+\\d+\\s+R"], 1]],
+    StringStartsQ[rest, "<<"] || StringStartsQ[rest, "["],
+      {open, close} = If[StringStartsQ[rest, "<<"], {"<<", ">>"}, {"[", "]"}];
+      i = 1;
+      While[i <= StringLength[rest],
+        Which[
+          StringTake[rest, {i, Min[i + StringLength[open] - 1, StringLength[rest]]}] === open,
+            depth++; i += StringLength[open],
+          StringTake[rest, {i, Min[i + StringLength[close] - 1, StringLength[rest]]}] === close,
+            depth--; i += StringLength[close];
+            If[depth === 0, Return[StringTake[rest, i - 1], Module]],
+          True, i++]];
+      None,
+    True, First[StringCases[rest, RegularExpression["^[^\\s/<>\\[\\]]+|^/[^\\s/<>\\[\\]]+"], 1], None]]];
+iSWPDFRefOf[d_String, key_String] := With[{v = iSWPDFValueOf[d, key]},
+  If[StringQ[v], First[StringCases[v, n : DigitCharacter .. ~~ Whitespace ~~ DigitCharacter .. ~~ Whitespace ~~ "R" :> FromDigits[n], 1], None], None]];
+
+(* \:5199\:3057\:305f\:30aa\:30d6\:30b8\:30a7\:30af\:30c8\:306e\:53c2\:7167 "n 0 R" \:3092\:65b0\:3057\:3044\:756a\:53f7\:306b\:3002\:5199\:3055\:306a\:3044\:756a\:53f7 (\:30ab\:30bf\:30ed\:30b0\:30fb\:30da\:30fc\:30b8\:30fbInfo) \:3078\:306e\:53c2\:7167\:306f null *)
+iSWPDFRenumber[txt_String, map_Association] := StringReplace[txt,
+  RegularExpression["(\\d+)\\s+(\\d+)\\s+R(?![A-Za-z0-9])"] :> With[{m = Lookup[map, FromDigits["$1"], None]},
+    If[IntegerQ[m], ToString[m] <> " 0 R", "null"]]];
+
+(* ---- PDF \:306e\:6587\:5b57\:5217: ASCII \:306f (..)\:3001\:305d\:308c\:4ee5\:5916\:306f UTF-16BE \:306e 16 \:9032 <FEFF..> ---- *)
+iSWPDFTextString[s_String] := Module[{cps = ToCharacterCode[s], units},
+  If[AllTrue[cps, 32 <= # <= 126 &],
+    Return["(" <> StringReplace[s, {"\\" -> "\\\\", "(" -> "\\(", ")" -> "\\)"}] <> ")"]];
+  units = Flatten[If[# > 65535,
+    With[{v = # - 65536}, {55296 + BitShiftRight[v, 10], 56320 + BitAnd[v, 1023]}], #] & /@ cps];
+  "<FEFF" <> StringJoin[ToUpperCase[IntegerString[#, 16, 4]] & /@ units] <> ">"];
+
+iSWPDFNum[x_?NumericQ] := If[Abs[x - Round[x]] < 10.^-6, ToString[Round[x]],
+  ToString[NumberForm[N[x], {12, 4}, ExponentFunction -> (Null &), NumberPoint -> "."]]];
+
+iSWPDFDate[] := Module[{tz = $TimeZone, sgn, hh, mm},
+  sgn = If[tz < 0, "-", "+"];
+  hh = Floor[Abs[tz]]; mm = Round[60*(Abs[tz] - hh)];
+  "D:" <> DateString[{"Year", "Month", "Day", "Hour", "Minute", "Second"}] <> sgn <>
+    IntegerString[hh, 10, 2] <> "'" <> IntegerString[mm, 10, 2] <> "'"];
+
+(* ---- PDF \:3092\:66f8\:304f: 1 Info / 2 Catalog / 3 Pages / \:679a\:3054\:3068\:306b \:30da\:30fc\:30b8\:30fb\:5185\:5bb9\:30fb(\:753b\:50cf | \:5199\:3057\:305f Form \:306e\:30aa\:30d6\:30b8\:30a7\:30af\:30c8) ----
+   \:30da\:30fc\:30b8: <|"Type" -> "Image", "Dict", "Data", "CM"|> | <|"Type" -> "Form", "Objects", "FormNum", "CM"|> | <|"Type" -> "Empty"|>\:3002
+   "CM" (\:65e2\:5b9a = \:30da\:30fc\:30b8\:5168\:9762) \:3067\:753b\:50cf\:30fbForm \:3092\:30da\:30fc\:30b8\:306b\:7f6e\:304f\:3002\:4e00\:6642\:30d5\:30a1\:30a4\:30eb\:306b\:66f8\:3044\:3066\:304b\:3089\:7f6e\:304d\:63db\:3048\:308b (\:66f8\:304d\:304b\:3051\:306e PDF \:3092\:6b8b\:3055\:306a\:3044) *)
+iSWPDFWrite[out_String, pages : {__Association}, {pw_, ph_}, info_Association] := Module[
+  {b, next = 4, objs = <||>, kids = {}, infoDict, header, order, offsets, pos, xrefPos, xref, trailer, tmp, strm, ok},
+  b[s_String] := StringToByteArray[s, "ISOLatin1"];
+  infoDict = "<< /Creator (SlideWorkflow SlideDeckExportPDF) /Producer " <>
+    iSWPDFTextString["Wolfram Language " <> First[StringSplit[$Version], ""]] <>
+    " /CreationDate (" <> iSWPDFDate[] <> ")" <>
+    If[info["Title"] =!= "", " /Title " <> iSWPDFTextString[info["Title"]], ""] <>
+    If[info["Author"] =!= "", " /Author " <> iSWPDFTextString[info["Author"]], ""] <> " >>";
+  objs[1] = b["1 0 obj\n" <> infoDict <> "\nendobj\n"];
+  objs[2] = b["2 0 obj\n<< /Type /Catalog /Pages 3 0 R >>\nendobj\n"];
+  Scan[Function[p, Module[{pageN = next++, contN = next++, xo = None, cm, content},
+      cm = Lookup[p, "CM", If[p["Type"] === "Image", {pw, 0, 0, ph, 0, 0}, {1, 0, 0, 1, 0, 0}]];
+      Switch[p["Type"],
+        "Image", With[{imN = next++},
+          objs[imN] = Join[b[ToString[imN] <> " 0 obj\n<< " <> p["Dict"] <> " /Length " <> ToString[Length[p["Data"]]] <>
+            " >>\nstream\n"], p["Data"], b["\nendstream\nendobj\n"]];
+          xo = {"Im1", imN}],
+        "Form", Module[{map},
+          map = AssociationThread[p["Objects"][[All, 1]], Range[next, next + Length[p["Objects"]] - 1]];
+          next += Length[p["Objects"]];
+          Scan[Function[o, objs[map[o[[1]]]] = Join[b[ToString[map[o[[1]]]] <> " 0 obj" <> iSWPDFRenumber[o[[2]], map]], o[[3]]]],
+            p["Objects"]];
+          xo = {"Fm1", map[p["FormNum"]]}],
+        _, Null];
+      content = If[xo === None, "", "q " <> StringRiffle[iSWPDFNum /@ cm, " "] <> " cm /" <> xo[[1]] <> " Do Q\n"];
+      objs[contN] = b[ToString[contN] <> " 0 obj\n<< /Length " <> ToString[StringLength[content]] <> " >>\nstream\n" <>
+        content <> "endstream\nendobj\n"];
+      objs[pageN] = b[ToString[pageN] <> " 0 obj\n<< /Type /Page /Parent 3 0 R /MediaBox [0 0 " <> iSWPDFNum[pw] <> " " <>
+        iSWPDFNum[ph] <> "] /Resources << " <>
+        If[xo === None, "", "/XObject << /" <> xo[[1]] <> " " <> ToString[xo[[2]]] <> " 0 R >> "] <>
+        "/ProcSet [/PDF /Text /ImageB /ImageC] >> /Contents " <> ToString[contN] <> " 0 R >>\nendobj\n"];
+      AppendTo[kids, pageN]]],
+    pages];
+  objs[3] = b["3 0 obj\n<< /Type /Pages /Kids [" <> StringRiffle[(ToString[#] <> " 0 R") & /@ kids, " "] <>
+    "] /Count " <> ToString[Length[kids]] <> " >>\nendobj\n"];
+  order = Range[next - 1];
+  If[Sort[Keys[objs]] =!= order, Return[$Failed]];
+  header = Join[b["%PDF-1.5\n%"], ByteArray[{226, 227, 207, 211}], b["\n"]];
+  pos = Length[header];
+  offsets = Table[With[{o = pos}, pos += Length[objs[i]]; o], {i, order}];
+  xrefPos = pos;
+  xref = b["xref\n0 " <> ToString[Length[order] + 1] <> "\n0000000000 65535 f \n" <>
+    StringJoin[IntegerString[#, 10, 10] <> " 00000 n \n" & /@ offsets]];
+  trailer = b["trailer\n<< /Size " <> ToString[Length[order] + 1] <> " /Root 2 0 R /Info 1 0 R >>\nstartxref\n" <>
+    ToString[xrefPos] <> "\n%%EOF\n"];
+  If[! DirectoryQ[DirectoryName[out]], Quiet[CreateDirectory[DirectoryName[out], CreateIntermediateDirectories -> True]]];
+  tmp = out <> ".part";
+  ok = Quiet @ Check[
+    strm = OpenWrite[tmp, BinaryFormat -> True];
+    If[Head[strm] =!= OutputStream, False,
+      WithCleanup[
+        BinaryWrite[strm, header]; Scan[BinaryWrite[strm, objs[#]] &, order];
+        BinaryWrite[strm, xref]; BinaryWrite[strm, trailer]; True,
+        Close[strm]]],
+    False];
+  If[! TrueQ[ok] || ! FileExistsQ[tmp], Quiet[DeleteFile[tmp]]; Return[$Failed]];
+  If[FileExistsQ[out], Quiet[DeleteFile[out]]];
+  If[FileExistsQ[out], Quiet[DeleteFile[tmp]]; Return[$Failed]];
+  If[! StringQ[Quiet[RenameFile[tmp, out]]], Quiet[DeleteFile[tmp]]; Return[$Failed]];
+  out];
 
 (* ===================== \:30a4\:30f3\:30bf\:30e9\:30af\:30c6\:30a3\:30d6\:7de8\:96c6\:5c64 (\:65e7 _interactive.wl) ===================== *)
 
@@ -2442,6 +2910,18 @@ iSWStatusSet[nb_, s_String] := Module[{b, a},
     $iSWStatusOnlyMT = KeyDrop[$iSWStatusOnlyMT, {nb}]];
   s];
 iSWStatus[nb_, s_String] := Quiet[iSWStatusSet[nb, s]];
+(* 11-28: \:5185\:5bb9\:3067\:306a\:3044\:66f8\:304d\:63db\:3048 (\:30b9\:30af\:30ea\:30fc\:30f3\:74b0\:5883\:306e\:5207\:308a\:66ff\:3048\:30fb\:9053\:5177\:30d0\:30fc\:306e\:9000\:907f) \:3082\:3001\:72b6\:614b\:884c\:3068\:540c\:3058\:304f\:300c\:672a\:4fdd\:5b58\:300d\:306b\:6570\:3048\:306a\:3044\:3002
+   \:66f8\:304d\:63db\:3048\:306e\:524d\:306b\:4fdd\:5b58\:6e08\:307f (\:304b\:5185\:5bb9\:3067\:306a\:3044\:5909\:66f4\:3060\:3051) \:306a\:3089\:3001\:66f8\:304d\:63db\:3048\:305f\:5f8c\:306e\:6642\:523b\:3092\:899a\:3048\:308b *)
+SetAttributes[iSWNonContentDo, HoldRest];
+iSWNonContentDo[nb_, expr_] := Module[{b, a, r},
+  b = iSWNBModInfo[nb];
+  r = expr;
+  a = iSWNBModInfo[nb];
+  If[NumericQ[a[[2]]] && (b[[1]] === False ||
+      (NumericQ[b[[2]]] && Lookup[$iSWStatusOnlyMT, nb, None] === b[[2]])),
+    $iSWStatusOnlyMT[nb] = a[[2]],
+    $iSWStatusOnlyMT = KeyDrop[$iSWStatusOnlyMT, {nb}]];
+  r];
 iSWStatusClearLater[nb_] := Quiet[SessionSubmit[ScheduledTask[
   If[! iSWFEHeldQ[], iSWTraced["StatusClear", Quiet[iSWStatusSet[nb, ""]]]], {4}]]];
 
@@ -3631,8 +4111,11 @@ SlideToggleScreenEnvironment[nb_NotebookObject] := Module[{cur, new},
   Quiet[SlideEnsureDeckStyles[nb]];
   cur = Quiet[CurrentValue[nb, ScreenStyleEnvironment]];
   new = If[cur === "SlideShow", "Working", "SlideShow"];
-  SetOptions[nb, ScreenStyleEnvironment -> new];
-  iSWApplyToolbarPolicy[nb, new];
+  (* 11-28: \:5207\:308a\:66ff\:3048 (\:3068\:9053\:5177\:30d0\:30fc\:306e\:9000\:907f) \:306f\:5185\:5bb9\:306e\:5909\:66f4\:3067\:306f\:306a\:3044\:3002\:4fdd\:5b58\:6e08\:307f\:306e\:30c7\:30c3\:30ad\:304c\:300c\:672a\:4fdd\:5b58\:300d\:306b\:306a\:308b\:3068\:3001\:66f8\:304d\:51fa\:3057\:304c\:5225\:30d7\:30ed\:30bb\:30b9\:3092
+     \:4f7f\:3048\:305a FE \:306e\:4e2d\:3067 NotebookGet \:3057\:3066\:30c7\:30c3\:30ad\:5168\:4f53\:3092\:63cf\:304d\:3001\:8868\:793a\:3057\:3066\:3044\:306a\:3044\:679a\:306e\:52d5\:753b\:30bb\:30eb\:307e\:3067\:7d44\:307f\:7acb\:3066\:3066\:3044\:305f *)
+  iSWNonContentDo[nb,
+    SetOptions[nb, ScreenStyleEnvironment -> new];
+    iSWApplyToolbarPolicy[nb, new]];
   iSWSetEnvLabel[new];
   iSWStatus[nb, iSL["\:30b9\:30af\:30ea\:30fc\:30f3\:74b0\:5883: ", "Screen environment: "] <> new];
   iSWStatusClearLater[nb];
@@ -4039,6 +4522,64 @@ iSWExportVideoAction[nb_] := Module[{dir, base, imgs, out, ext, mp4},
     iSL["mp4 \:5931\:6557", "mp4 failed"]]];
   iSWStatusClearLater[nb];
   out];
+
+
+(* v1.74: \:30d1\:30ec\:30c3\:30c8\:300cPDF\:300d= \:5404\:30b9\:30e9\:30a4\:30c9\:3092 16:9 \:6a2a\:9577\:306e 1 \:30da\:30fc\:30b8\:306b\:3057\:305f <deck>.pdf\:3002
+   \:62bc\:3059\:3068\:4f5c\:308a\:65b9 (\:30d9\:30af\:30bf = \:6587\:5b57\:3092\:9078\:629e\:30fb\:691c\:7d22\:3067\:304d\:308b / \:753b\:50cf = \:753b\:50cf\:30fbmp4 \:3068\:540c\:3058\:898b\:305f\:76ee) \:3092\:805e\:304f\:3002\:6700\:521d\:306e\:30dc\:30bf\:30f3\:306f $SlidePDFMethod\:3002
+   \:4fdd\:5b58\:6e08\:307f\:306a\:3089\:5225\:30d7\:30ed\:30bb\:30b9 (FE \:3092\:5360\:6709\:3057\:306a\:3044)\:3001\:672a\:4fdd\:5b58\:30fb\:5225\:30d7\:30ed\:30bb\:30b9\:304c\:4f7f\:3048\:306a\:3044\:3068\:304d\:306f FE \:5185\:3067\:4f5c\:308b\:3002
+   SlideWorkflow \:304c\:66f8\:3044\:305f\:306e\:3067\:306a\:3044\:540c\:540d\:306e PDF \:304c\:3042\:308c\:3070\:3001\:4e0a\:66f8\:304d / \:5225\:540d / \:3084\:3081\:308b \:3092\:805e\:304f *)
+iSWExportPDFAction[nb_] := Module[{dir, base, pdf, ow = Automatic, ans, method, choices, ext, out, optsCode},
+  {dir, base} = iSWDeckBaseName[nb];
+  pdf = FileNameJoin[{dir, base <> ".pdf"}];
+  choices = {
+    iSL["\:30d9\:30af\:30bf (\:6587\:5b57\:3092\:9078\:629e\:30fb\:691c\:7d22\:3067\:304d\:308b\:3001\:5c0f\:3055\:3044)", "Vector (selectable, searchable text; small)"] -> "Vector",
+    iSL["\:753b\:50cf (\:753b\:50cf\:30fbmp4 \:3068\:540c\:3058\:898b\:305f\:76ee)", "Images (looks the same as the images and mp4)"] -> "Raster"};
+  If[$SlidePDFMethod === "Raster", choices = Reverse[choices]];
+  method = ChoiceDialog[iSL["PDF \:306e\:4f5c\:308a\:65b9\:3092\:9078\:3093\:3067\:304f\:3060\:3055\:3044 (16:9 \:6a2a\:9577\:30011 \:679a 1 \:30da\:30fc\:30b8)\:3002",
+      "How should the PDF be made? (16:9 landscape, one slide per page)"],
+    Append[choices, iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"]];
+  If[! MemberQ[{"Vector", "Raster"}, method], Return[$Failed]];
+  If[FileExistsQ[pdf] && ! iSWPDFOursQ[pdf],
+    ans = ChoiceDialog[
+      iSL[FileNameTake[pdf] <> " \:306f SlideWorkflow \:304c\:66f8\:304d\:51fa\:3057\:305f PDF \:3067\:306f\:3042\:308a\:307e\:305b\:3093\:3002\:3069\:3046\:3057\:307e\:3059\:304b?",
+        FileNameTake[pdf] <> " was not written by SlideWorkflow. What should be done?"],
+      {iSL["\:4e0a\:66f8\:304d\:3059\:308b", "Overwrite"] -> "Overwrite",
+       iSL["\:5225\:540d\:3067\:4fdd\:5b58 (" <> base <> "_slides.pdf)", "Save as " <> base <> "_slides.pdf"] -> "Alt",
+       iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"}];
+    Switch[ans,
+      "Overwrite", ow = True,
+      "Alt", pdf = FileNameJoin[{dir, base <> "_slides.pdf"}];
+        If[FileExistsQ[pdf] && ! iSWPDFOursQ[pdf],
+          MessageDialog[iSL[FileNameTake[pdf] <> " \:3082 SlideWorkflow \:306e PDF \:3067\:306f\:306a\:3044\:306e\:3067\:66f8\:304d\:51fa\:3057\:3092\:3084\:3081\:307e\:3057\:305f\:3002",
+            FileNameTake[pdf] <> " is not a SlideWorkflow PDF either; export cancelled."]];
+          Return[$Failed]],
+      _, Return[$Failed]]];
+  optsCode = "\"Method\" -> \"" <> method <> "\"" <> If[ow === True, ", \"Overwrite\" -> True", ""];
+  ext = iSWTryExternal[nb, "SlideDeckExportPDF", pdf, optsCode];
+  If[StringQ[ext],
+    iSWStatus[nb, iSL["PDF \:5b8c\:4e86 (\:5225\:30d7\:30ed\:30bb\:30b9): ", "PDF done (external): "] <> FileNameTake[ext] <> iSWPDFSizeNote[ext]];
+    iSWStatusClearLater[nb];
+    Quiet[SystemOpen[ext]];
+    Return[ext]];
+  If[iSWUnsavedQ[nb],
+    iSWStatus[nb, iSL["\:672a\:4fdd\:5b58\:306e\:305f\:3081 FE \:5185\:3067\:51e6\:7406\:3057\:307e\:3059 (\:4fdd\:5b58\:5f8c\:306a\:3089\:5225\:30d7\:30ed\:30bb\:30b9\:3067\:9ad8\:901f)",
+      "Unsaved: processing inside FE (save first to use the external process)"]]];
+  iSWStatus[nb, iSL["PDF \:66f8\:304d\:51fa\:3057\:4e2d...", "Exporting PDF..."] <> iSWExternalSeatNote[]];
+  out = SlideDeckExportPDF[nb, pdf, "Method" -> method, "Overwrite" -> ow,
+    "ProgressFunction" -> Function[{k, n},
+      iSWStatus[nb, iSL["PDF \:66f8\:304d\:51fa\:3057\:4e2d... ", "Exporting PDF... "] <> ToString[k] <> " / " <> ToString[n]]]];
+  If[StringQ[out],
+    iSWStatus[nb, iSL["PDF \:5b8c\:4e86: ", "PDF done: "] <> FileNameTake[out] <> iSWPDFSizeNote[out]];
+    iSWStatusClearLater[nb];
+    Quiet[SystemOpen[out]];
+    out,
+    iSWStatus[nb, iSL["PDF \:306e\:66f8\:304d\:51fa\:3057\:306b\:5931\:6557", "PDF export failed"] <>
+      If[FailureQ[out], ": " <> ToString[Quiet[out["Message"]]], ""]];
+    iSWStatusClearLater[nb];
+    out]];
+
+iSWPDFSizeNote[f_String] := With[{bytes = Quiet[FileByteCount[f]]},
+  If[IntegerQ[bytes], " (" <> ToString[NumberForm[N[bytes/10^6], {Infinity, 1}]] <> " MB)", ""]];
 
 iSWOverviewAction[nb_] := Module[{ov = SlideDeckOverview[iSWDeckSource[nb]]},
   If[Head[ov] === Dataset,
@@ -10003,7 +10544,7 @@ iSWVideoImageName[i_Integer] := StringPadLeft[ToString[i], 2, "0"] <> ".png";
 iSWVideoImages[nb_NotebookObject] := iSWVideoImages[nb, None];
 (* v1.73: lang = \:5225\:306e\:8a00\:8a9e\:306e\:7248 ("en")\:3002\:30b9\:30e9\:30a4\:30c9\:306e\:6587\:3092\:305d\:306e\:8a00\:8a9e\:3067\:63cf\:304d (\:4e3b\:8a00\:8a9e = lang\:30fb\:4f75\:8a18\:306a\:3057)\:3001<\:30c7\:30c3\:30ad>_slides_en/ \:306b\:7f6e\:304f\:3002
    \:4f7f\:3044\:56de\:3057\:306e\:8a18\:9332\:306f <\:30c7\:30c3\:30ad>_state.json \:306e ImagesSlidesDigest_en \:306a\:3069 (\:8a33\:3092\:8db3\:3059\:3068\:30bb\:30eb\:306e TaggingRules \:304c\:5909\:308f\:308a\:63cf\:304d\:76f4\:3059) *)
-iSWVideoImages[nb_NotebookObject, lang_] := Module[{dir, base, outdir, deck, saved, st, digest, files = $Failed, ext, imgs, src,
+iSWVideoImages[nb_NotebookObject, lang_, interactive_ : False] := Module[{dir, base, outdir, deck, saved, st, digest, files = $Failed, ext, imgs, src,
     sfx, langOpts, optsCode},
   {dir, base} = iSWDeckBaseName[nb];
   sfx = If[StringQ[lang], "_" <> lang, ""];
@@ -10012,6 +10553,16 @@ iSWVideoImages[nb_NotebookObject, lang_] := Module[{dir, base, outdir, deck, sav
   outdir = FileNameJoin[{dir, base <> "_slides" <> sfx}];
   deck = Quiet[NotebookFileName[nb]];
   saved = StringQ[deck] && FileExistsQ[deck] && ! iSWUnsavedQ[nb];
+  (* 11-28: \:4fdd\:5b58\:3057\:3066\:3044\:306a\:3044\:30c7\:30c3\:30ad\:306f\:5225\:30d7\:30ed\:30bb\:30b9\:3067\:63cf\:3051\:305a\:3001FE \:306e\:4e2d\:3067 NotebookGet \:3057\:3066\:30c7\:30c3\:30ad\:5168\:4f53\:3092\:63cf\:304f (\:305d\:306e\:9593 FE \:306f\:4f7f\:3048\:305a\:3001
+     \:8868\:793a\:3057\:3066\:3044\:306a\:3044\:679a\:306e\:52d5\:753b\:30bb\:30eb\:307e\:3067\:7d44\:307f\:7acb\:3066\:308b)\:3002\:5bfe\:8a71\:306e\:3068\:304d\:306f\:5148\:306b\:4fdd\:5b58\:3059\:308b\:304b\:3092\:805e\:304f *)
+  If[! saved && TrueQ[interactive] && StringQ[deck] && FileExistsQ[deck],
+    Switch[ChoiceDialog[iSL["\:30c7\:30c3\:30ad\:306b\:4fdd\:5b58\:3057\:3066\:3044\:306a\:3044\:5909\:66f4\:304c\:3042\:308a\:307e\:3059\:3002\:4fdd\:5b58\:3059\:308b\:3068\:3001\:30b9\:30e9\:30a4\:30c9\:306e\:753b\:50cf\:3092\:5225\:30d7\:30ed\:30bb\:30b9\:3067\:63cf\:3051\:307e\:3059 (\:305d\:306e\:9593\:3082 FE \:306f\:4f7f\:3048\:307e\:3059)\:3002\:3053\:306e\:307e\:307e FE \:306e\:4e2d\:3067\:63cf\:304f\:3068\:3001\:7d42\:308f\:308b\:307e\:3067 FE \:304c\:4f7f\:3048\:307e\:305b\:3093\:3002",
+          "The deck has unsaved changes. Once saved, the slide images are rendered in a separate process (the FE stays usable). Rendered inside the FE, the FE is busy until it finishes."],
+        {iSL["\:4fdd\:5b58\:3057\:3066\:7d9a\:3051\:308b", "Save and continue"] -> "Save", iSL["FE \:306e\:4e2d\:3067\:63cf\:304f", "Render inside the FE"] -> "FE",
+         iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"}],
+      "Save", Quiet[NotebookSave[nb]]; saved = StringQ[deck] && FileExistsQ[deck] && ! iSWUnsavedQ[nb],
+      "FE", Null,
+      _, Return[Failure["Cancelled", <||>]]]];
   If[saved,
     digest = Quiet[iSWDeckDigest[deck]];
     st = iSWDeckStateRead[deck];
@@ -10630,7 +11181,7 @@ SlideTalkVideo[nb_NotebookObject, opts : OptionsPattern[]] := Module[
       "ffmpeg \:304c\:898b\:3064\:304b\:308a\:307e\:305b\:3093\:3002winget install Gyan.FFmpeg \:3067\:5165\:308c\:308b\:304b\:3001$SlideFFmpegPath \:306b\:30d1\:30b9\:3092\:8a2d\:5b9a\:3057\:3066\:304f\:3060\:3055\:3044\:3002",
       "ffmpeg was not found. Install it (winget install Gyan.FFmpeg) or set $SlideFFmpegPath."]]];
   (* \:30b9\:30e9\:30a4\:30c9\:306e\:753b\:50cf (v1.73: \:5225\:306e\:8a00\:8a9e\:306e\:7248\:306f\:305d\:306e\:8a00\:8a9e\:3067\:63cf\:304f) *)
-  img = iSWVideoImages[nb, If[deckView, None, vlang]];
+  img = iSWVideoImages[nb, If[deckView, None, vlang], interactive];
   If[FailureQ[img], Return[img]];
   images = img["Files"];
   count = Length[images];
@@ -11814,11 +12365,17 @@ ShowSlidePalette[OptionsPattern[]] := Module[{safe = TrueQ[OptionValue["Safe"]]}
         iSWTip[iSWButton2[iSL["\[LeftRightArrow]\:30d7\:30ed\:30f3\:30d7\:30c8", "\[LeftRightArrow]Prompts"],
             RGBColor[0.35, 0.45, 0.65], SlideTogglePrompts[]],
           iSL["\:30d7\:30ed\:30f3\:30d7\:30c8\:306a\:3069\:306e\:30e1\:30bf\:30bb\:30eb\:306e\:8868\:793a\:30fb\:975e\:8868\:793a", "Show or hide the prompt and other meta cells"]]],
-      iSWButtonRow[
-        iSWButton2[iSL["\:753b\:50cf", "Images"], RGBColor[0.3, 0.5, 0.55],
-          With[{nb = iSWNotebook[]}, If[nb =!= $Failed, iSWExportImagesAction[nb]]]],
-        iSWButton2[iSL["mp4", "mp4"], RGBColor[0.4, 0.4, 0.55],
-          With[{nb = iSWNotebook[]}, If[nb =!= $Failed, iSWExportVideoAction[nb]]]]],
+      (* v1.74: \:753b\:50cf / mp4 / PDF \:306e 3 \:3064\:4e26\:3073 *)
+      iSWButtonRow3[
+        iSWTip[iSWButton3[iSL["\:753b\:50cf", "Images"], RGBColor[0.3, 0.5, 0.55],
+            With[{nb = iSWNotebook[]}, If[nb =!= $Failed, iSWExportImagesAction[nb]]]],
+          iSL["\:5404\:30b9\:30e9\:30a4\:30c9\:3092 1920x1080 \:306e PNG \:306b (<deck>_slides/01.png ..)", "Each slide as a 1920x1080 PNG (<deck>_slides/01.png ..)"]],
+        iSWTip[iSWButton3[iSL["mp4", "mp4"], RGBColor[0.4, 0.4, 0.55],
+            With[{nb = iSWNotebook[]}, If[nb =!= $Failed, iSWExportVideoAction[nb]]]],
+          iSL["Sliden (VRChat) \:7528\:306e mp4 (1 \:679a 1 \:79d2) \:3092 <deck>.mp4 \:306b", "Sliden (VRChat) mp4 (one second per slide) as <deck>.mp4"]],
+        iSWTip[iSWButton3[iSL["PDF", "PDF"], RGBColor[0.5, 0.38, 0.45],
+            With[{nb = iSWNotebook[]}, If[nb =!= $Failed, iSWExportPDFAction[nb]]]],
+          iSL["\:5404\:30b9\:30e9\:30a4\:30c9\:3092 16:9 \:6a2a\:9577\:306e 1 \:30da\:30fc\:30b8 (960x540 pt) \:306b\:3057\:305f <deck>.pdf (v1.74)\:3002\:62bc\:3059\:3068\:4f5c\:308a\:65b9\:3092\:805e\:304f: \:30d9\:30af\:30bf (\:6587\:5b57\:3092\:9078\:629e\:30fb\:691c\:7d22\:3067\:304d\:308b) / \:753b\:50cf (\:753b\:50cf\:30fbmp4 \:3068\:540c\:3058\:898b\:305f\:76ee)", "<deck>.pdf with each slide as one 16:9 landscape page (960x540 pt) (v1.74). Asks how: vector (selectable, searchable text) or images (looks the same as the images and mp4)"]]],
       iSWButtonRow[
         iSWTip[iSWButton2[iSL["\:30dd\:30b9\:30bf\:30fc\:8a2d\:5b9a", "Poster cell"], RGBColor[0.35, 0.4, 0.65], SlideInsertPoster[]],
           iSL["\:30dd\:30b9\:30bf\:30fc\:306e\:8a2d\:5b9a\:30bb\:30eb\:3092\:633f\:5165 (\:7528\:7d19\:30fb\:5217\:30fb\:30d6\:30ed\:30c3\:30af\:6570\:30fb\:914d\:7f6e\:30fb\:5217\:306e\:898b\:51fa\:3057)", "Insert the poster settings cell (size, columns, blocks, layout, axis)"]],
@@ -17733,7 +18290,9 @@ iSWRenditionEnsure[nb_NotebookObject, generated_ : False] := Module[
 iSWRenditionNote[nb_NotebookObject, reason_String] := Module[{id, m, src, rev, gid, kg, grev, nodes, last, entry},
   (* \:4fdd\:5b58\:6e08\:307f\:3067\:76f4\:3057\:304c\:7121\:3051\:308c\:3070\:30d5\:30a1\:30a4\:30eb\:304b\:3089\:63cf\:753b\:30cf\:30c3\:30b7\:30e5\:3092\:53d6\:308b\:3002\:672a\:4fdd\:5b58\:30fb\:76f4\:3057\:9014\:4e2d\:306e\:5927\:304d\:306a\:30c7\:30c3\:30ad\:3092
      FE \:304b\:3089\:4e38\:3054\:3068\:53d6\:308a\:5bc4\:305b\:306a\:3044 (99MB \:7d1a\:3067\:56fa\:307e\:308b) *)
-  src = Quiet[iSWDeckSource[nb]];
+  (* 11-28: \:672a\:4fdd\:5b58\:306e\:3068\:304d\:306f NotebookGet \:3057\:306a\:3044 (\:7d50\:679c\:306f "unsaved" \:306b\:3057\:304b\:4f7f\:308f\:306a\:3044\:3002NotebookGet \:306f\:8868\:793a\:3057\:3066\:3044\:306a\:3044\:679a\:306e\:52d5\:753b\:30bb\:30eb
+     \:307e\:3067\:7d44\:307f\:7acb\:3066\:3001\:81ea\:52d5\:518d\:751f\:3055\:305b\:3066\:3044\:305f) *)
+  src = With[{fn = Quiet[NotebookFileName[nb]]}, If[StringQ[fn] && FileExistsQ[fn] && ! iSWModifiedQ[nb], fn, None]];
   rev = If[StringQ[src], Replace[Quiet[iSWDeckDigest[src]], Except[_String] -> "unknown"], "unsaved"];
   (* \:7248\:306e Id \:3092 TaggingRules \:306b\:66f8\:304f\:3068\:5909\:66f4\:3042\:308a\:306b\:306a\:308b\:306e\:3067\:3001\:63cf\:753b\:30cf\:30c3\:30b7\:30e5\:306f\:305d\:306e\:524d\:306b\:53d6\:308b *)
   id = iSWRenditionEnsure[nb, reason === "Generated"];
@@ -19944,6 +20503,14 @@ iSWVideoPlayerRebind[uuid_String] := Module[{e = Lookup[$iSWVideoPlayers, uuid, 
   iSWTrace["Video:bind " <> uuid <> " id=" <> ToString[e["Id"]] <> " box=" <> ToString[b] <> If[r === $Failed || FailureQ[r], " FAILED", ""]];
   b];
 
+(* 11-28: \:3044\:307e\:8a55\:4fa1\:3057\:3066\:3044\:308b\:52d5\:753b\:30bb\:30eb\:304c\:3001\:3044\:307e\:8868\:793a\:3057\:3066\:3044\:308b\:679a\:306b\:3042\:308b\:304b: True / False / Indeterminate (\:5206\:304b\:3089\:306a\:3044)\:3002
+   \:30bb\:30eb\:306e\:679a = \:30bb\:30eb\:3067\:306e CounterValue["SlideShowNavigationBar"]\:3001\:8868\:793a\:3057\:3066\:3044\:308b\:679a = \:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:3067\:306e\:5024 (iSWSlideNumberFE) *)
+iSWVideoOnShownSlide[nb_] := Module[{cell = Quiet[EvaluationCell[]], cs, ns},
+  If[Head[cell] =!= CellObject || Head[nb] =!= NotebookObject, Return[Indeterminate]];
+  cs = iSWFEInt[Quiet[CurrentValue[cell, {"CounterValue", "SlideShowNavigationBar"}]]];
+  ns = iSWSlideNumberFE[nb];
+  If[IntegerQ[cs] && IntegerQ[ns], cs === ns, Indeterminate]];
+
 (* \:30bb\:30eb\:304c\:521d\:3081\:3066\:8868\:793a\:3055\:308c\:305f\:3068\:304d (DynamicWrapper \:306e Initialization) \:306b\:547c\:3070\:308c\:308b: id \:3092\:78ba\:304b\:3081\:3001\:7bb1\:3092\:7d50\:3073\:3001\:6761\:4ef6\:304c\:5408\:3048\:3070\:30aa\:30fc\:30c8\:30b9\:30bf\:30fc\:30c8 *)
 iSWVideoCellShown[uuid_String, path_String, rel_, w_Integer, h_Integer, boxID_, nbIn_ : Automatic] := Module[{id, nb},
   nb = Replace[nbIn, Automatic :> Quiet[EvaluationNotebook[]]];
@@ -19953,11 +20520,18 @@ iSWVideoCellShown[uuid_String, path_String, rel_, w_Integer, h_Integer, boxID_, 
   If[Head[nb] === NotebookObject, $iSWVideoPlayers[uuid, "Notebook"] = nb];
   iSWVideoPlayerRebind[uuid];
   (* \:30b9\:30e9\:30a4\:30c9\:30b7\:30e7\:30fc\:3067\:521d\:3081\:3066\:8868\:793a\:3055\:308c\:305f\:3068\:304d: SlidePlay \:304c\:52d5\:3044\:3066\:3044\:306a\:3051\:308c\:3070\:52d5\:753b\:3092\:59cb\:3081\:308b *)
-  If[TrueQ[$SlideVideoAutoPlay] && ! iSWPlayActiveQ[] && Head[nb] === NotebookObject && iSWSlideShowQ[nb],
-    iSWTrace["Video:autostart " <> uuid];
-    iSWVideoPlayerPlay[uuid, True],
-    iSWTrace["Video:shown " <> uuid <> " (no autostart: play=" <> ToString[iSWPlayActiveQ[]] <> " slideshow=" <>
-      ToString[Head[nb] === NotebookObject && iSWSlideShowQ[nb]] <> ")"]];
+  (* 11-28: \:8868\:793a\:3057\:3066\:3044\:306a\:3044\:679a\:306e\:52d5\:753b\:30bb\:30eb\:304c\:7d44\:307f\:7acb\:3066\:3089\:308c\:305f\:3068\:304d\:306f\:81ea\:52d5\:518d\:751f\:3057\:306a\:3044\:3002NotebookGet \:306a\:3069\:3067\:30c7\:30c3\:30ad\:3092\:8aad\:3080\:3068\:3001FE \:306f\:5168\:90e8\:306e
+     \:52d5\:753b\:30bb\:30eb\:3092\:7d44\:307f\:7acb\:3066\:3066 Initialization \:3092\:8d70\:3089\:305b\:308b\:3002\:30b9\:30e9\:30a4\:30c9\:30b7\:30e7\:30fc\:306e\:30c7\:30c3\:30ad\:3067 8 \:672c\:304c\:4e00\:6589\:306b\:518d\:751f\:3055\:308c\:3001YouTube \:52d5\:753b\:306e\:66f8\:304d\:51fa\:3057\:306e
+     \:9577\:3044\:51e6\:7406\:306e\:9593 FE \:304c\:56fa\:307e\:3063\:305f\:3002\:30bb\:30eb\:306e\:679a (CounterValue) \:304c\:3044\:307e\:8868\:793a\:3057\:3066\:3044\:308b\:679a\:3068\:540c\:3058\:3068\:304d\:3060\:3051\:518d\:751f\:3059\:308b\:3002\:5206\:304b\:3089\:306a\:3044\:3068\:304d\:306f\:3001
+     SlideWorkflow \:306e\:30dc\:30bf\:30f3\:306e\:51e6\:7406\:4e2d (iSWFEHeldQ) \:3067\:306a\:3051\:308c\:3070\:5f93\:6765\:3069\:304a\:308a *)
+  With[{onSlide = iSWVideoOnShownSlide[nb]},
+    If[TrueQ[$SlideVideoAutoPlay] && ! iSWPlayActiveQ[] && Head[nb] === NotebookObject && iSWSlideShowQ[nb] &&
+        (onSlide === True || (onSlide === Indeterminate && ! iSWFEHeldQ[])),
+      iSWTrace["Video:autostart " <> uuid];
+      iSWVideoPlayerPlay[uuid, True],
+      iSWTrace["Video:shown " <> uuid <> " (no autostart: play=" <> ToString[iSWPlayActiveQ[]] <> " slideshow=" <>
+        ToString[Head[nb] === NotebookObject && iSWSlideShowQ[nb]] <> " onslide=" <> ToString[onSlide] <>
+        " held=" <> ToString[iSWFEHeldQ[]] <> ")"]]];
   id];
 
 iSWVideoPlayerState[uuid_String] := Module[{e = iSWVideoPlayerEntry[uuid], st, pos, dur},
@@ -20519,6 +21093,7 @@ Print["
   SlideDeckImages[\"deck.nb\"]               \[RightArrow] 16:9 \:753b\:50cf\:30ea\:30b9\:30c8 (\:5b89\:5b9a\:30e9\:30b9\:30bf\:30e9\:30a4\:30ba)
   SlideDeckExportImages[\"deck.nb\"]         \[RightArrow] \:9023\:756a PNG \:66f8\:304d\:51fa\:3057
   SlideDeckExportVideo[\"deck.nb\", \"deck.mp4\"] \[RightArrow] Sliden \:7528 mp4
+  SlideDeckExportPDF[\"deck.nb\"]            \[RightArrow] 16:9 \:6a2a\:9577\:306e PDF (1 \:679a 1 \:30da\:30fc\:30b8\:3001960x540 pt)
   $SlideTheme / SlideThemeColor[name]      \[RightArrow] \:30c7\:30c3\:30ad\:914d\:8272 (\:56f3\:306e\:751f\:6210\:306b\:4f7f\:7528)
   SlideGraphBuild[] / SlideGraphApply[]     \[RightArrow] \:77e5\:8b58\:30b0\:30e9\:30d5 (KG) \:304b\:3089\:8074\:304d\:624b\:30fb\:6642\:9593\:306b\:5fdc\:3058\:305f\:30b9\:30e9\:30a4\:30c9\:3092\:751f\:6210 (v1.20)
       \:6587\:732e\:306b\:548c\:8a33\:30ce\:30fc\:30c8\:304c\:7121\:3051\:308c\:3070\:30d7\:30ed\:30f3\:30d7\:30c8\:306e\:30b7\:30ca\:30ea\:30aa\:304b\:3089 KG (\:95a2\:9023\:7814\:7a76\:306e\:5019\:88dc\:3064\:304d\:3002SlideGraphSeedScenario / SlideGraphRelated\:3001v1.30)
