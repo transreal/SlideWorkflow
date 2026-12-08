@@ -805,7 +805,8 @@ n枚目の原稿を今の声で読み上げる(索引のPlayボタンと同じ)�
 デッキと発表の情報(枚数・原稿・見積時間・声・音声会話の状態)をまとめたウインドウを開く(パレットの「情報」と同じ)。
 
 ### SlideTalkDuration[] / SlideTalkDuration[nb | "deck.nb" | "deck_talk.md", opts] → 秒数
-発表シナリオ`<deck>_talk.md`から発表にかかる時間を見積もる(質問は無いものとする)。
+発表の原稿から発表にかかる時間を見積もる(質問は無いものとする)。原稿はスライドのトークセル(SlideTalk)が正で、無ければ`<deck>_talk.md`。
+`"deck.nb"`(保存済みのファイル)を渡したときも同じ順(トークセル > `<deck>_talk.md`)で、デッキの読みセルと`<deck>_voice`の合成済みの声を使う(2026-11-30。以前はパスで渡すと`_talk.md`だけを見ていて、トークセルしか無いデッキでは`SlideTalkMissing`になった)。
 Options: `"Voice" -> Automatic` (選択中の声), `"Questions" -> False` (Trueで質問受付の待ち時間も足す), `"View" -> False` (Trueで Dataset表示)
 ローカル音声で合成済みのスライドはキャッシュの実長を使い、それ以外は文字数と話速から見積もる。
 

@@ -144,8 +144,8 @@ SlideIndex::usage = "SlideIndex[] \:306f\:767a\:8868\:306e\:7d22\:5f15\:3092 Dat
 SlideSpeakSlide::usage = "SlideSpeakSlide[n] \:306f n \:679a\:76ee\:306e\:539f\:7a3f\:3092\:4eca\:306e\:58f0\:3067\:8aad\:307f\:4e0a\:3052\:308b (\:7d22\:5f15\:306e Play \:30dc\:30bf\:30f3\:3068\:540c\:3058)\:3002\n" <>
   "\:30ed\:30fc\:30ab\:30eb\:306e\:58f0\:306a\:3089\:5408\:6210\:3057\:3066\:305d\:306e\:5834\:3067\:518d\:751f\:3057\:3001realtime: \:306e\:58f0\:306a\:3089\:52d5\:3044\:3066\:3044\:308b\:97f3\:58f0\:4f1a\:8a71\:306b\:8aad\:307e\:305b\:308b\:3002";
 SlideInfo::usage = "SlideInfo[] \:306f\:30c7\:30c3\:30ad\:3068\:767a\:8868\:306e\:60c5\:5831 (\:679a\:6570\:30fb\:539f\:7a3f\:30fb\:898b\:7a4d\:6642\:9593\:30fb\:58f0\:30fb\:97f3\:58f0\:4f1a\:8a71\:306e\:72b6\:614b) \:3092\:307e\:3068\:3081\:305f\:30a6\:30a4\:30f3\:30c9\:30a6\:3092\:958b\:304f\:3002\:30d1\:30ec\:30c3\:30c8\:306e\:300c\:60c5\:5831\:300d\:3068\:540c\:3058\:3002";
-SlideTalkDuration::usage = "SlideTalkDuration[] \:306f\:767a\:8868\:30b7\:30ca\:30ea\:30aa <deck>_talk.md \:304b\:3089\:767a\:8868\:306b\:304b\:304b\:308b\:6642\:9593\:3092\:898b\:7a4d\:3082\:308b (\:8cea\:554f\:306f\:7121\:3044\:3082\:306e\:3068\:3059\:308b)\:3002\n" <>
-  "SlideTalkDuration[nb] / SlideTalkDuration[\"deck.nb\"] / SlideTalkDuration[\"deck_talk.md\"] \:3082\:53ef\:3002\n" <>
+SlideTalkDuration::usage = "SlideTalkDuration[] \:306f\:767a\:8868\:306e\:539f\:7a3f\:304b\:3089\:767a\:8868\:306b\:304b\:304b\:308b\:6642\:9593\:3092\:898b\:7a4d\:3082\:308b (\:8cea\:554f\:306f\:7121\:3044\:3082\:306e\:3068\:3059\:308b)\:3002\:539f\:7a3f\:306f\:30b9\:30e9\:30a4\:30c9\:306e\:30c8\:30fc\:30af\:30bb\:30eb (SlideTalk) \:304c\:6b63\:3067\:3001\:7121\:3051\:308c\:3070 <deck>_talk.md\:3002\n" <>
+  "SlideTalkDuration[nb] / SlideTalkDuration[\"deck.nb\"] (\:4fdd\:5b58\:6e08\:307f\:306e\:30d5\:30a1\:30a4\:30eb\:3002\:30c8\:30fc\:30af\:30bb\:30eb > _talk.md \:306e\:9806) / SlideTalkDuration[\"deck_talk.md\"] \:3082\:53ef\:3002\n" <>
   "\:30aa\:30d7\:30b7\:30e7\:30f3: \"Voice\" (\:65e2\:5b9a Automatic = \:9078\:629e\:4e2d\:306e\:58f0), \"Questions\" -> True \:3067\:8cea\:554f\:53d7\:4ed8\:306e\:5f85\:3061\:6642\:9593\:3082\:8db3\:3059, \"View\" -> True \:3067 Dataset\:3002\n" <>
   "\:30ed\:30fc\:30ab\:30eb\:97f3\:58f0\:3067\:5408\:6210\:6e08\:307f\:306e\:30b9\:30e9\:30a4\:30c9\:306f\:30ad\:30e3\:30c3\:30b7\:30e5\:306e\:5b9f\:9577\:3092\:4f7f\:3044\:3001\:305d\:308c\:4ee5\:5916\:306f\:6587\:5b57\:6570\:3068\:8a71\:901f\:304b\:3089\:898b\:7a4d\:3082\:308b\:3002";
 SlidePlayStatus::usage = "SlidePlayStatus[] \:306f\:8aad\:307f\:4e0a\:3052\:518d\:751f\:306e\:72b6\:614b <|Status, Slide, SlideCount, Voice, Notebook, CacheDirectory, LastFailure|> \:3092\:8fd4\:3059\:3002";
@@ -8193,11 +8193,31 @@ SlideTalkDuration[nb_NotebookObject, opts : OptionsPattern[]] :=
       iSWTalkDuration[If[AssociationQ[t], t, SlideTalkFile[nb]],
         iSWVoiceCacheDir[nb], iSWSlideCountOf[nb], iSWSlideTitles[nb], opts]]];
 
-SlideTalkDuration[path_String, opts : OptionsPattern[]] := Module[{talk, dir, base},
-  talk = If[ToLowerCase[FileExtension[path]] === "md", path, SlideTalkFile[path]];
-  {dir, base} = {DirectoryName[talk],
-    StringReplace[FileBaseName[talk], "_talk" ~~ EndOfString -> ""]};
-  iSWTalkDuration[talk, FileNameJoin[{dir, base <> "_voice"}], 0, {}, opts]];
+(* 2026-11-30: \:30d1\:30b9\:3067\:6e21\:3057\:305f\:30c7\:30c3\:30ad (.nb) \:3082\:3001\:539f\:7a3f\:306e\:6b63\:306f\:30c8\:30fc\:30af\:30bb\:30eb (FE \:306e\:7248 SlideTalkDuration[nb] \:3068\:540c\:3058\:9806: \:30c8\:30fc\:30af\:30bb\:30eb > <deck>_talk.md)\:3002
+   \:4ee5\:524d\:306f _talk.md \:3060\:3051\:3092\:898b\:3066\:3044\:305f\:306e\:3067\:3001\:30c8\:30fc\:30af\:30bb\:30eb\:3057\:304b\:7121\:3044\:30c7\:30c3\:30ad (v1.12 \:4ee5\:964d\:306e\:666e\:901a\:306e\:5f62) \:306f SlideTalkMissing \:306b\:306a\:3063\:305f\:3002
+   \:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:306f 1 \:56de\:3060\:3051\:8aad\:307f\:3001\:8aad\:307f\:306e\:8f9e\:66f8 (\:5171\:901a\:30d5\:30a1\:30a4\:30eb + \:30c7\:30c3\:30ad\:306e\:8aad\:307f\:30bb\:30eb) \:3068\:58f0\:306e\:30ad\:30e3\:30c3\:30b7\:30e5 <deck>_voice \:3082 FE \:306e\:7248\:3068\:540c\:3058\:3082\:306e\:3092\:4f7f\:3046 *)
+SlideTalkDuration[path_String, opts : OptionsPattern[]] := Module[{f, dir, base, md, nbExpr, talk, titles, outline},
+  If[ToLowerCase[FileExtension[path]] === "md",
+    {dir, base} = {DirectoryName[path], StringReplace[FileBaseName[path], "_talk" ~~ EndOfString -> ""]};
+    Return[iSWTalkDuration[path, FileNameJoin[{dir, base <> "_voice"}], 0, {}, opts]]];
+  f = Replace[Quiet[iResolvePath[path]], Except[_String] -> path];
+  {dir, base} = {DirectoryName[f], FileBaseName[f]};
+  md = SlideTalkFile[f];
+  nbExpr = If[FileExistsQ[f], Quiet[iGetNotebook[f]], $Failed];
+  If[Head[nbExpr] =!= Notebook,
+    Return[iSWTalkDuration[md, FileNameJoin[{dir, base <> "_voice"}], 0, {}, opts]]];
+  talk = Quiet[iSWTalkFromCellsCore[nbExpr,
+    Join[iSWTalkFileMeta[md], iSWTalkMetaFromNotebookExpr[nbExpr], iSWDirectiveMeta[nbExpr]], f, base]];
+  Block[{$iSWDurationReadings = Replace[Quiet[iSWReadingRules[nbExpr]], Except[_List] -> {}]},
+    If[AssociationQ[talk],
+      titles = With[{a = Association[(#["Slide"] -> Lookup[#, "Title", ""]) & /@
+          Select[Lookup[talk, "Slides", {}], AssociationQ[#] && IntegerQ[Lookup[#, "Slide", None]] &]]},
+        If[a === <||>, {}, Table[Lookup[a, k, ""], {k, Max[Keys[a]]}]]];
+      iSWTalkDuration[talk, FileNameJoin[{dir, base <> "_voice"}], 0, titles, opts],
+      outline = Quiet[iTalkDeckOutline[nbExpr]];
+      iSWTalkDuration[md, FileNameJoin[{dir, base <> "_voice"}],
+        If[AssociationQ[outline], Lookup[outline, "Count", 0], 0],
+        If[AssociationQ[outline], Lookup[outline, "Titles", {}], {}], opts]]]];
 
 (* talkSpec \:306f\:30c8\:30fc\:30af\:9023\:60f3 (\:30bb\:30eb\:7531\:6765) \:304b _talk.md \:306e path *)
 iSWTalkDuration[talkSpec_, cacheDir_, deckCount_, titles_, OptionsPattern[SlideTalkDuration]] :=

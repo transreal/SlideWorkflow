@@ -1224,7 +1224,7 @@ SlideIndex["lecture1.nb", "Questions" -> True]
 
 - `SlideSpeakSlide[n]` — n枚目の原稿を今の声で読み上げます(索引のPlayボタンと同じ)。ローカルの声なら合成してその場で再生し、`realtime:`の声なら動いている音声会話に読ませます。
 - `SlideInfo[]` — デッキと発表の情報(枚数・原稿・見積時間・声・音声会話の状態)をまとめたウインドウを開きます(パレットの「情報」と同じ)。
-- `SlideTalkDuration[]` — 発表原稿`<deck>_talk.md`から発表にかかる時間を見積もります(質問は無いものとする)。`SlideTalkDuration[nb]` / `SlideTalkDuration["deck.nb"]` / `SlideTalkDuration["deck_talk.md"]`も可。オプション: `"Voice"`(既定Automatic=選択中の声)、`"Questions"->True`で質問受付の待ち時間も足す、`"View"->True`でDataset。ローカル音声で合成済みのスライドはキャッシュの実長を使い、それ以外は文字数と話速から見積もります。
+- `SlideTalkDuration[]` — 発表の原稿から発表にかかる時間を見積もります(質問は無いものとする)。原稿はスライドのトークセルが正で、無ければ`<deck>_talk.md`を使います。`SlideTalkDuration[nb]` / `SlideTalkDuration["deck.nb"]` / `SlideTalkDuration["deck_talk.md"]`も可(保存済みの`"deck.nb"`も、トークセル > `_talk.md`の順で読みます)。オプション: `"Voice"`(既定Automatic=選択中の声)、`"Questions"->True`で質問受付の待ち時間も足す、`"View"->True`でDataset。ローカル音声で合成済みのスライドはキャッシュの実長を使い、それ以外は文字数と話速から見積もります。
 - `SlidePlayStatus[]` — 読み上げ再生の状態`<|Status, Slide, SlideCount, Voice, Notebook, CacheDirectory, LastFailure|>`を返します。
 
 ```wolfram
