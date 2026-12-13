@@ -328,7 +328,7 @@ SlideGraphRefine::usage = "SlideGraphRefine[] / SlideGraphRefine[nb, opts] / Sli
 (* ---- v1.54: \:30dd\:30b9\:30bf\:30fc (\:751f\:6210\:3057\:305f\:30b9\:30e9\:30a4\:30c9\:3092 KG \:306e\:90e8\:3067\:675f\:306d\:3066 A0 \:306b\:7d44\:3080) ---- *)
 SlideInsertPoster::usage = "SlideInsertPoster[] \:306f\:30dd\:30b9\:30bf\:30fc\:8a2d\:5b9a\:30bb\:30eb (SlidePoster) \:3092\:633f\:5165\:3059\:308b (v1.54)\:3002Key: value \:884c: Size (A0|A1|A2|A3|841x1189 mm) / Orientation (Portrait|Landscape) / Columns (\:5217\:6570\:3001\:65e2\:5b9a 2) / Blocks (\:30d6\:30ed\:30c3\:30af\:6570\:3001Automatic = \:90e8\:306e\:6570\:3092 3\:301c10 \:306b\:4e38\:3081\:308b) / Panels (1 \:30d6\:30ed\:30c3\:30af\:306b\:51fa\:3059\:679a\:306e\:4e0a\:9650\:3001\:65e2\:5b9a 4) / Layout (Flow = \:5217\:3054\:3068\:306b\:4e0a\:304b\:3089 | Rows = \:6bb5\:3054\:3068\:306b\:5de6\:304b\:3089 | Pairs = KG \:306e\:8fba\:3067\:5bfe\:5fdc\:3059\:308b\:90e8\:3092\:540c\:3058\:6bb5\:306b) / Axis (\:5217\:306e\:898b\:51fa\:3057\:3001| \:533a\:5207\:308a\:3002\:5de6 = 2019 \:306e\:8ab2\:984c | \:53f3 = 2026 \:306e\:73fe\:72b6 \:306a\:3069) / Column 1: (\:305d\:306e\:5217\:306b\:7f6e\:304f\:90e8\:306e Id\:30fb\:984c\:76ee\:30fb\:756a\:53f7) / Grid: <Id>=\:6bb5,\:5217 (\:4f4d\:7f6e\:306e\:56fa\:5b9a) / PanelMode (Reflow = \:679a\:3092\:30dd\:30b9\:30bf\:30fc\:5e45\:3067\:518d\:7d44\:7248 | Slides = 16:9 \:306e\:307e\:307e) / Scale (\:679a\:306e\:6587\:5b57\:306e\:500d\:7387\:3002\:65e2\:5b9a 0.7 = SlideShow \:306e\:6587\:5b57\:306e 7 \:5272 \:2248 A0 \:3067 5\:301c6 mm\:3002\:5347\:306b\:4f59\:308a\:304c\:3042\:308c\:3070 1.35 \:500d\:307e\:3067\:81ea\:52d5\:3067\:5927\:304d\:304f\:3059\:308b) / Title / Subtitle / Author / Affiliation / Event / Date / Abstract / QR / Footer / Resolution (PNG \:306e dpi)\:3002\:7121\:3044\:884c\:306f\:6307\:793a\:30bb\:30eb (Title:/Author:/Event:/Date:/SlideURL:) \:304b\:3089\:88dc\:3046\:3002Working \:3067\:898b\:3048\:3001SlideShow \:3068\:66f8\:304d\:51fa\:3057\:3067\:306f\:96a0\:308c\:308b\:3002";
 SlidePosterSpec::usage = "SlidePosterSpec[nb | path | Notebook] \:306f\:30dd\:30b9\:30bf\:30fc\:306e\:8a2d\:5b9a (\:30dd\:30b9\:30bf\:30fc\:8a2d\:5b9a\:30bb\:30eb + \:6307\:793a\:30bb\:30eb + \:65e2\:5b9a) \:3092\:9023\:60f3\:3067\:8fd4\:3059 (v1.54)\:3002\"SizePt\" \:306f\:7528\:7d19\:306e {\:5e45, \:9ad8\:3055} (pt)\:3002";
-SlidePosterPlan::usage = "SlidePosterPlan[nb | path | Notebook, opts] \:306f\:30c7\:30c3\:30ad\:306e\:679a\:3092 KG \:306e\:90e8 (\:76ee\:6b21\:306e\:6839\:306e\:5b50) \:3067\:675f\:306d\:3066\:30d6\:30ed\:30c3\:30af\:306b\:3057\:3001\:5217\:3068\:6bb5\:306b\:914d\:7f6e\:3059\:308b\:30dd\:30b9\:30bf\:30fc\:8a08\:753b\:3092\:6c7a\:5b9a\:7684\:306b\:4f5c\:308b (v1.54\:3001LLM \:3092\:547c\:3070\:306a\:3044)\:3002\:679a\:306f\:984c\:76ee\:30bb\:30eb\:306e CellTags KGNode:<id> \:3067 KG \:306b\:7d50\:3070\:308c\:308b (KG \:304c\:7121\:3051\:308c\:3070\:30d1\:30f3\:304f\:305a\:300c\:7b2ck\:90e8\:300d\:304b\:7b49\:5206\:3067\:675f\:306d\:308b)\:3002\:5404\:30d6\:30ed\:30c3\:30af\:306f Panels \:679a\:307e\:3067 (\:5fc5\:305a\:51fa\:3059 Pinned > \:56f3\:306e\:3042\:308b\:679a > \:91cd\:8981\:5ea6 > \:30c7\:30c3\:30ad\:9806)\:3001\:5916\:3057\:305f\:679a\:306f \"Folded\" \:306b\:6b8b\:308a\:984c\:76ee\:3060\:3051\:4e26\:3076\:3002Layout Pairs \:3067\:306f\:90e8\:3069\:3046\:3057\:306e\:8fba (Contrasts / LeadsTo / Derives / Motivates / RelatedTo / Supports / Explains / Precedes) \:3067\:5de6\:306e\:90e8\:306b\:6700\:3082\:5f37\:304f\:7d50\:3070\:308c\:305f\:53f3\:306e\:90e8\:3092\:540c\:3058\:6bb5\:306b\:7f6e\:304d\:3001\"Links\" \:306b\:6b8b\:3059\:3002opts \:306f\:8a2d\:5b9a\:30bb\:30eb\:306e\:9375\:3068\:540c\:3058 (\"Blocks\" / \"Columns\" / \"Layout\" / \"Panels\" / \"Facets\" / \"Grid\" / \"PanelMode\" / \"Size\" / \"Orientation\" / \"Scale\"\:3001\"Graph\" -> graphId \:3067 KG \:3092\:660e\:793a\:3001\"Spec\" \:3067\:9023\:60f3\:3054\:3068)\:3002\:623b\:308a\:5024 <|\"Size\", \"Columns\", \"Rows\", \"Header\", \"Facets\", \"Blocks\" -> {<|\"Id\", \"Title\", \"Gist\", \"Facet\", \"Position\" -> {\:6bb5, \:5217}, \"Panels\", \"Folded\"|>..}, \"Links\", \"Footer\", \"Spec\", \"Warnings\"|>\:3002\:4e00\:89a7\:306f SlidePosterPlanView\:3002";
+SlidePosterPlan::usage = "SlidePosterPlan[nb | path | Notebook, opts] \:306f\:30c7\:30c3\:30ad\:306e\:679a\:3092 KG \:306e\:90e8 (\:76ee\:6b21\:306e\:6839\:306e\:5b50) \:3067\:675f\:306d\:3066\:30d6\:30ed\:30c3\:30af\:306b\:3057\:3001\:5217\:3068\:6bb5\:306b\:914d\:7f6e\:3059\:308b\:30dd\:30b9\:30bf\:30fc\:8a08\:753b\:3092\:6c7a\:5b9a\:7684\:306b\:4f5c\:308b (v1.54\:3001LLM \:3092\:547c\:3070\:306a\:3044)\:3002\:679a\:306f\:984c\:76ee\:30bb\:30eb\:306e CellTags KGNode:<id> \:3067 KG \:306b\:7d50\:3070\:308c\:308b (KG \:304c\:7121\:3051\:308c\:3070\:30d1\:30f3\:304f\:305a\:300c\:7b2ck\:90e8\:300d\:304b\:7b49\:5206\:3067\:675f\:306d\:308b)\:3002KG \:306e\:679a\:306e\:7bc4\:56f2 (\:6700\:521d\:304b\:3089\:6700\:5f8c\:306e KG \:306e\:679a\:307e\:3067) \:306e\:5916\:306b\:3042\:308b\:30ce\:30fc\:30c9\:306e\:7121\:3044\:679a (\:96db\:5f62\:306e\:8868\:7d19\:30fb\:904e\:53bb\:52d5\:753b\:306e\:6848\:5185\:30fb\:4ed8\:9332\:306a\:3069) \:306f\:30d6\:30ed\:30c3\:30af\:306b\:5165\:308c\:305a \"Skipped\" \:306b\:56de\:3059 (v1.75\:3002\:6839\:30fb\:76ee\:6b21\:30fb\:7528\:8a9e\:306e\:679a\:3082 Skipped)\:3002\:7bc4\:56f2\:306e\:4e2d\:306e\:30ce\:30fc\:30c9\:306e\:7121\:3044\:679a\:306f\:30c7\:30c3\:30ad\:9806\:3067\:76f4\:524d\:306e\:30d6\:30ed\:30c3\:30af\:306b\:4ed8\:304f\:3002\:5404\:30d6\:30ed\:30c3\:30af\:306f Panels \:679a\:307e\:3067 (\:5fc5\:305a\:51fa\:3059 Pinned > \:56f3\:306e\:3042\:308b\:679a > \:91cd\:8981\:5ea6 > \:30c7\:30c3\:30ad\:9806)\:3001\:5916\:3057\:305f\:679a\:306f \"Folded\" \:306b\:6b8b\:308a\:984c\:76ee\:3060\:3051\:4e26\:3076\:3002Layout Pairs \:3067\:306f\:90e8\:3069\:3046\:3057\:306e\:8fba (Contrasts / LeadsTo / Derives / Motivates / RelatedTo / Supports / Explains / Precedes) \:3067\:5de6\:306e\:90e8\:306b\:6700\:3082\:5f37\:304f\:7d50\:3070\:308c\:305f\:53f3\:306e\:90e8\:3092\:540c\:3058\:6bb5\:306b\:7f6e\:304d\:3001\"Links\" \:306b\:6b8b\:3059\:3002opts \:306f\:8a2d\:5b9a\:30bb\:30eb\:306e\:9375\:3068\:540c\:3058 (\"Blocks\" / \"Columns\" / \"Layout\" / \"Panels\" / \"Facets\" / \"Grid\" / \"PanelMode\" / \"Size\" / \"Orientation\" / \"Scale\"\:3001\"Graph\" -> graphId \:3067 KG \:3092\:660e\:793a\:3001\"Spec\" \:3067\:9023\:60f3\:3054\:3068)\:3002\:623b\:308a\:5024 <|\"Size\", \"Columns\", \"Rows\", \"Header\", \"Facets\", \"Blocks\" -> {<|\"Id\", \"Title\", \"Gist\", \"Facet\", \"Position\" -> {\:6bb5, \:5217}, \"Panels\", \"Folded\"|>..}, \"Links\", \"Footer\", \"Spec\", \"Warnings\", \"Skipped\" (\:30d6\:30ed\:30c3\:30af\:306b\:5165\:308c\:306a\:304b\:3063\:305f\:679a\:306e\:756a\:53f7)|>\:3002\:4e00\:89a7\:306f SlidePosterPlanView\:3002";
 SlidePosterPlanView::usage = "SlidePosterPlanView[nb | path | plan, opts] \:306f\:30dd\:30b9\:30bf\:30fc\:8a08\:753b\:306e\:4e00\:89a7 (Dataset: \:756a\:53f7 / \:6bb5,\:5217 / \:5217 / \:30d6\:30ed\:30c3\:30af / \:679a / \:307b\:304b\:306b) \:3092\:8fd4\:3059 (v1.54)\:3002";
 SlidePosterRender::usage = "SlidePosterRender[nb | path | plan, opts] \:306f\:30dd\:30b9\:30bf\:30fc\:3092 1 \:3064\:306e Graphics (\:5ea7\:6a19\:306f pt\:3001A0 \:7e26 = 2384\:00d73370) \:306b\:7d44\:3080 (v1.54)\:3002\:984c\:540d\:5e2f (\:984c\:76ee\:30fb\:8457\:8005\:30fb\:96c6\:4f1a\:30fb\:6982\:8981\:30fbQR)\:3001\:5217\:306e\:898b\:51fa\:3057\:3001\:30d6\:30ed\:30c3\:30af (\:89d2\:4e38\:306e\:67a0\:3001\:756a\:53f7\:3064\:304d\:984c\:76ee\:3001\:4e00\:884c\:8981\:7d04\:3001\:679a\:306e\:518d\:7d44\:7248\:753b\:50cf\:306e 2 \:5217 masonry\:3001\:300c\:307b\:304b\:306b: \:2026\:300d)\:3001\:5bfe\:5fdc\:306e\:77e2\:5370\:3001\:811a\:6ce8 (\:6587\:732e\:3068 Footer)\:3002\:679a\:306f\:66f8\:304d\:51fa\:3057\:3068\:540c\:3058\:30bb\:30eb\:5217\:3092\:30d1\:30cd\:30eb\:5e45\:3067\:518d\:7d44\:7248\:3057\:3066 Rasterize \:3059\:308b (\:9ad8\:3055\:306f\:5185\:5bb9\:306a\:308a\:3002\:5347\:306b\:5165\:3089\:306a\:3051\:308c\:3070\:30d6\:30ed\:30c3\:30af\:306e\:4e2d\:8eab\:3060\:3051\:7e2e\:5c0f)\:3002\"PanelResolution\" (\:65e2\:5b9a $SlidePosterPanelResolution = 144 dpi) / \"Notebook\" -> nb \:3067\:72b6\:614b\:884c\:306b\:9032\:307f\:5177\:5408\:3002 v1.57: \:30d6\:30ed\:30c3\:30af\:5185\:306e\:5217\:6570\:30fb\:5e45\:30fb\:500d\:7387\:306f\:56fa\:5b9a\:305b\:305a\:3001\:5019\:88dc (1\:301c3 \:5217) \:3092\:5b9f\:969b\:306b\:7d44\:7248\:3057\:3066\:6700\:3082\:5927\:304d\:304f\:8aad\:3081\:308b\:914d\:7f6e\:3092\:9078\:3073\:3001\:5347\:306e\:9ad8\:3055\:306b\:5408\:308f\:305b\:3066\:500d\:7387\:3092\:4e0a\:3052\:4e0b\:3052\:3057\:3066\:7d44\:307f\:76f4\:3059 (\:8a2d\:5b9a\:30bb\:30eb PanelColumns: \:3067\:5217\:6570\:3092\:56fa\:5b9a\:3001$SlidePosterScaleRange \:304c\:500d\:7387\:306e\:7bc4\:56f2)\:3002";
 SlidePosterImage::usage = "SlidePosterImage[nb | path | plan | graphics, \"Resolution\" -> dpi] \:306f\:30dd\:30b9\:30bf\:30fc\:3092\:753b\:50cf\:306b\:3059\:308b (\:65e2\:5b9a 100 dpi) (v1.54)\:3002";
@@ -2814,6 +2814,44 @@ iSWPDFWrite[out_String, pages : {__Association}, {pw_, ph_}, info_Association] :
 
 iSL[ja_String, en_String] := If[$Language === "Japanese", ja, en];
 
+(* ChoiceDialog \:306e\:4ee3\:308f\:308a\:306e\:7a93 (2026-12-11\:3002\:6587\:66f8 16 \:306e 11.32.15 \:7bc0\:3067 SlideWorkflow \:306b\:6b8b\:3057\:305f 22 \:500b\:306e\:7a93)\:3002\:5f15\:6570\:306f ChoiceDialog \:3068\:540c\:3058 (\:4e2d\:8eab, {\:30e9\:30d9\:30eb -> \:5024, ...}, \:8a2d\:5b9a) \:3067\:3001
+   \:8a2d\:5b9a "Cancel" -> \:5024 \:3092\:8db3\:305b\:308b (Esc \:3092\:62bc\:3057\:305f\:3068\:304d\:306e\:9078\:629e\:80a2\:306e\:5024\:3002\:7701\:304f\:3068\:3001\:5024\:304c "Cancel"\:30fbFalse\:30fbNone\:30fb$Canceled \:306e\:9078\:629e\:80a2\:3002
+   \:7121\:3051\:308c\:3070\:53d6\:6d88\:306e\:30dc\:30bf\:30f3\:306f\:7121\:3044)\:3002Enter \:306f 1 \:756a\:76ee\:306e\:9078\:629e\:80a2\:3002\:7a93\:3092\:9589\:3058\:305f\:3068\:304d\:306f $Canceled \:304c\:8fd4\:308b (\:547c\:3076\:5074\:306f\:6c7a\:307e\:3063\:305f\:5024\:3060\:3051\:3092\:53d7\:3051\:308b\:306e\:3067\:3001\:62d2\:5426\:306b\:306a\:308b)\:3002
+   - ChoiceDialog \:306f 2 \:756a\:76ee\:306e\:9078\:629e\:80a2\:3092\:53d6\:6d88\:306e\:30dc\:30bf\:30f3 (Esc) \:306b\:3059\:308b\:3002\:300c\:4e0a\:66f8\:304d / \:5225\:540d\:3067\:4fdd\:5b58 / \:3084\:3081\:308b\:300d\:3067\:306f Esc \:304c\:300c\:5225\:540d\:3067\:4fdd\:5b58\:300d\:306b\:3001
+     \:300c\:8a33\:3057\:3066\:304b\:3089\:518d\:751f / \:3053\:306e\:307e\:307e\:518d\:751f / \:3084\:3081\:308b\:300d\:3067\:306f Esc \:304c\:300c\:3053\:306e\:307e\:307e\:518d\:751f\:300d\:306b\:3001\:52d5\:753b\:306e\:8a00\:8a9e\:306e\:7a93\:3067\:306f Esc \:304c 2 \:756a\:76ee\:306e\:8a00\:8a9e\:306b\:5f53\:305f\:3063\:3066\:3044\:305f\:3002
+   - ChoiceDialog \:306e\:7a93\:306f\:5e45 350\:30fb\:9ad8\:3055 FitAll \:306b\:6c7a\:3081\:6253\:3061\:3067\:3001\:30b9\:30af\:30ed\:30fc\:30eb\:30d0\:30fc\:3082\:7121\:3044\:3002\:4e2d\:306e\:5e45 460 \:306e Pane (\:8aac\:660e\:306e\:6587) \:304c\:53f3\:3067\:5207\:308c\:3066\:3044\:305f\:3002
+   - \:7a93\:306e\:5f62\:306f SourceVault \:306e\:5171\:901a\:306e\:7a93 (SourceVault`Private`iSVChoiceWindow) \:3068\:540c\:3058\:306b\:3059\:308b: \:884c\:3054\:3068\:306e\:30c6\:30ad\:30b9\:30c8\:306e\:30bb\:30eb\:3001\:5e45 560\:3001\:7e26\:306e\:30b9\:30af\:30ed\:30fc\:30eb\:30d0\:30fc\:3002
+     Column \:306f\:884c\:306b\:5206\:3051\:3001Pane \:306f\:5916\:3057 (\:5e45 560 \:306e\:7a93\:3067\:6298\:308a\:8fd4\:3059)\:3001Spacer \:3068 Null \:306f\:843d\:3068\:3059\:3002
+     SlideWorkflow \:306f SourceVault \:306a\:3057\:3067\:3082\:8aad\:307e\:308c\:308b\:306e\:3067\:3001SourceVault \:306e\:7a93\:306f\:4f7f\:308f\:305a\:3001\:3053\:3053\:306b\:6301\:3064\:3002
+   - DialogInput \:306f HoldAll\:3002\:30bb\:30eb\:306e\:4e26\:3073\:3068\:8a2d\:5b9a\:306f Evaluate \:3067\:6e21\:3059 (DialogNotebook \:3092\:6e21\:3059\:3068 WindowSize -> All \:304c\:5148\:306b\:5165\:308a\:3001\:7a93\:304c\:753b\:9762\:306e\:5e45\:306b\:306a\:308b)\:3002
+   - \:8a66\:9a13\:306f\:3053\:308c\:3092\:5dee\:3057\:66ff\:3048\:308b (test codes/slideworkflow_choose_window_fe_test.wls \:307b\:304b)\:3002 *)
+iSWChoose[content_, choices : {(_Rule | _RuleDelayed) ..}, opts___?OptionQ] := Module[
+  {o = Flatten[{opts}], cancel},
+  cancel = Lookup[o, "Cancel", Automatic];
+  If[cancel === Automatic,
+    cancel = SelectFirst[Last /@ choices, MatchQ[#, "Cancel" | False | None | $Canceled] &, Missing["NoCancel"]]];
+  With[{cells = Append[iSWChooseCells[content], iSWChooseButtons[choices, cancel]],
+      wopts = Join[FilterRules[o, Except["Cancel"]], $iSWChooseWindow, {WindowTitle -> None}]},
+    DialogInput[Evaluate[cells], Evaluate[Sequence @@ wopts]]]];
+$iSWChooseWindow = {WindowSize -> {560, All}, WindowElements -> {"VerticalScrollBar"},
+  WindowFrameElements -> {"CloseBox", "ResizeArea"}};
+iSWChooseCells[Column[xs_List, ___]] := iSWChooseCells[xs];
+iSWChooseCells[xs_List] := Flatten[iSWChooseCell /@ DeleteCases[xs, _Spacer | Null]];
+iSWChooseCells[x_] := iSWChooseCells[{x}];
+iSWChooseCell[Pane[x_, ___]] := iSWChooseCell[x];
+iSWChooseCell[Column[xs_List, ___]] := iSWChooseCell /@ DeleteCases[xs, _Spacer | Null];
+iSWChooseCell[r_Row] := TextCell[r, "Text"];
+(* \:8868 (\:52d5\:753b\:306e\:8a00\:8a9e\:306e\:4e00\:89a7\:3001YouTube \:306e\:984c\:30fb\:30d5\:30a1\:30a4\:30eb) \:306f\:8868\:306e\:307e\:307e\:30c6\:30ad\:30b9\:30c8\:306e\:30bb\:30eb\:306b (Row \:306b\:5165\:308c\:308b\:3068\:7b49\:5e45\:306e\:66f8\:4f53\:306b\:306a\:308b)\:3002\:5e45 560 \:3067\:6298\:308a\:8fd4\:3059 *)
+iSWChooseCell[g_Grid] := TextCell[g, "Text"];
+iSWChooseCell[x_] := TextCell[Row[{x}], "Text"];
+(* Enter \:306f 1 \:756a\:76ee\:3001Esc \:306f\:5024\:304c cancel \:306e\:9078\:629e\:80a2 (ChoiceDialog \:3068\:540c\:3058\:30dc\:30bf\:30f3\:306e\:898b\:305f\:76ee\:3068\:4e26\:3079\:65b9) *)
+iSWChooseButtons[choices_List, cancel_] := ExpressionCell[Row[Flatten[{Spacer[{2.5, 42, 16}], #} & /@ MapIndexed[
+    Function[{c, pos}, With[{lab = First[c], val = Last[c]}, Which[
+      pos === {1}, DefaultButton[lab, DialogReturn[val]],
+      val === cancel, CancelButton[lab, DialogReturn[val]],
+      True, Button[lab, DialogReturn[val], ImageSize -> Dynamic[CurrentValue["DefaultButtonSize"]]]]]], choices]]],
+  TextAlignment -> Right];
+
 If[!ValueQ[$SlideTranslationLanguage],
   $SlideTranslationLanguage = If[$Language === "English", "Japanese", "English"]];
 
@@ -3100,7 +3138,7 @@ iSWExpandPrompt[promptText_, title_, currentMd_, nKeep_, metaBlocks_] :=
   If[nKeep > 0,
     "<<FIG1>> \:301c <<FIG" <> ToString[nKeep] <> ">> : \:65e2\:5b58\:306e\:56f3\:30fb\:30b3\:30fc\:30c9\:30bb\:30eb\:3092\:305d\:306e\:4f4d\:7f6e\:306b\:4fdd\:6301\:3059\:308b\:30c8\:30fc\:30af\:30f3(\:884c\:5358\:72ec\:3067\:7f6e\:304f)\n", ""] <>
   "\n\:898f\:5247:\n" <>
-  "- \:30b9\:30bf\:30a4\:30eb(\:8a08\:7b97\:3068\:81ea\:7136\:30b7\:30ea\:30fc\:30ba\:6e96\:62e0): 1 \:679a 1 \:30e1\:30c3\:30bb\:30fc\:30b8\:3002\:30bf\:30a4\:30c8\:30eb\:306f\:77ed\:3044\:540d\:8a5e\:53e5(\:9023\:7d9a\:30b9\:30e9\:30a4\:30c9\:306f\:540c\:540d\:53ef)\:3002\:7b87\:6761\:66f8\:304d\:306f\:4f53\:8a00\:6b62\:3081\:4e2d\:5fc3 3\:301c6 \:884c\:30fb\:968e\:5c64 2 \:6bb5\:307e\:3067\:3002\:56f3\:30fb\:8868\:304c\:4e3b\:5f79\:3001\:6587\:5b57\:306f\:88dc\:8db3\:3002\n" <>
+  "- \:30b9\:30bf\:30a4\:30eb(\:8a08\:7b97\:3068\:81ea\:7136\:30b7\:30ea\:30fc\:30ba\:6e96\:62e0): 1 \:679a 1 \:30e1\:30c3\:30bb\:30fc\:30b8\:3002\:30bf\:30a4\:30c8\:30eb\:306f\:77ed\:3044\:540d\:8a5e\:53e5(\:9023\:7d9a\:30b9\:30e9\:30a4\:30c9\:306f\:540c\:540d\:53ef)\:3002\:7b87\:6761\:66f8\:304d\:306f\:4f53\:8a00\:6b62\:3081\:4e2d\:5fc3 3\:301c6 \:884c\:30fb\:968e\:5c64 2 \:6bb5\:307e\:3067\:3002\:56f3\:30fb\:8868\:304c\:4e3b\:5f79\:3001\:6587\:5b57\:306f\:88dc\:8db3\:3002\:5c0e\:5165\:6587\:30fb\:5730\:306e\:6587\:30fb\:8868\:3082\:30b9\:30e9\:30a4\:30c9\:306b\:51fa\:308b\:6587\:306a\:306e\:3067\:5e38\:4f53\:304b\:4f53\:8a00\:6b62\:3081 (\:300c\:301c\:3059\:308b\:300d\:300c\:301c\:306e\:5230\:6765\:300d)\:3002\:3067\:3059\:30fb\:307e\:3059\:8abf\:306f talk: (\:539f\:7a3f) \:3060\:3051\:3002\n" <>
   "- \:901a\:5e38\:306f 1 \:679a(## \:306f 1 \:500b)\:3002\:6307\:793a\:3067\:8907\:6570\:679a\:306b\:5206\:3051\:308b\:3088\:3046\:6c42\:3081\:3089\:308c\:305f\:5834\:5408\:306e\:307f\:8907\:6570\:306e ## \:3092\:51fa\:529b\:3059\:308b\:3002\n" <>
   "- \:8ad6\:6587\:30fbweb\:30fbPDF \:7531\:6765\:306e\:56f3\:30fb\:5f15\:7528\:30fb\:30c7\:30fc\:30bf\:3092\:4f7f\:3046\:5834\:5408\:306f\:3001\:76f4\:5f8c\:306b cite: \:884c\:3067\:51fa\:5178(URL \:307e\:305f\:306f (\:8457\:8005, \:5e74))\:3092\:5fc5\:305a\:660e\:8a18\:3059\:308b\:3002\n" <>
   If[nKeep > 0,
@@ -3294,7 +3332,7 @@ iSWExpandAgentTask[slideNo_, promptText_, title_, md_, k_, metaBlocks_String : "
   "\:624b\:9806(\:53b3\:5b88):\n" <>
   "1. \:6307\:793a\:306b\:5f93\:3063\:3066\:65b0\:3057\:3044\:30b7\:30ca\:30ea\:30aa md \:3092\:69cb\:6210\:3059\:308b(\:66f8\:5f0f\:306f SlideWorkflow api.md \:306e\:901a\:308a: \"## \:30bf\:30a4\:30c8\:30eb {expected=\:79d2}\" / \"- \" \:7b87\:6761\:66f8\:304d(\:30a4\:30f3\:30c7\:30f3\:30c82/4\:3067\:4e0b\:4f4d) / \"> \" \:8aac\:660e\:6bb5\:843d / \:5730\:306e\:6587 / \"cite: \:51fa\:5178\" / \"<<FIGn>>\" / \:8868 = \"| a | b |\" \:884c\:306e\:9023\:7d9a\:3067 2 \:884c\:76ee\:306b \"| --- | --- |\" \:3092\:7f6e\:304f\:3068 1 \:884c\:76ee\:304c\:30d8\:30c3\:30c0 / \"talk: \:767a\:8868\:539f\:7a3f\" \:884c = \:5404 ## \:306e\:6700\:5f8c\:306b 1 \:56de)\:3002\:901a\:5e38\:306f 1 \:679a\:3002\:6307\:793a\:3067\:6c42\:3081\:3089\:308c\:305f\:5834\:5408\:306e\:307f\:8907\:6570\:306e ## \:306b\:5206\:5272\:3059\:308b\:3002\n" <>
   "1c. \:30b3\:30fc\:30c9\:3092\:8aac\:660e\:3059\:308b\:3068\:304d\:306f\:8868\:306b\:305b\:305a\:3001\:6ce8\:91c8\:4ed8\:304d\:30d7\:30ed\:30b0\:30e9\:30e0\:30ea\:30b9\:30c8\:306b\:3059\:308b: ```listing [\:8a00\:8a9e] \:306e\:56f2\:307f\:306b\:5143\:306e\:30b3\:30fc\:30c9\:306e\:5404\:884c\:3092\:5b57\:4e0b\:3052\:3054\:3068\:305d\:306e\:307e\:307e\:66f8\:304d\:3001\:884c\:672b\:306b 2 \:3064\:4ee5\:4e0a\:306e\:7a7a\:767d + \"\:2190 \" + \:4e00\:6587\:306e\:8aac\:660e (25\:301c30 \:5b57)\:3002\:8aac\:660e\:306e\:7121\:3044\:884c\:306f\:8aac\:660e\:306e\:6b04\:307e\:3067\:4f38\:3073\:308b\:3002\:51fa\:529b\:306e\:884c\:306f \"@out \" \:3067\:59cb\:3081\:3066\:5b9f\:969b\:306e\:51fa\:529b\:3092\:5199\:3059\:3002\"@check Lean: | Proved | thm: Proved\" \:3067\:30ea\:30b9\:30c8\:306e\:4e0b\:306b\:691c\:67fb\:7d50\:679c\:306e\:884c\:3002\:8f09\:305b\:308b\:30b3\:30fc\:30c9\:306f\:8a55\:4fa1\:30fb\:691c\:67fb\:3057\:3066\:78ba\:304b\:3081\:308b (SlideCodeListing \:306e usage)\:3002\n" <>
-  "1b. \:30b9\:30bf\:30a4\:30eb(\:8a08\:7b97\:3068\:81ea\:7136\:30b7\:30ea\:30fc\:30ba\:6e96\:62e0): 1 \:679a 1 \:30e1\:30c3\:30bb\:30fc\:30b8\:3002\:30bf\:30a4\:30c8\:30eb\:306f\:77ed\:3044\:540d\:8a5e\:53e5(\:9023\:7d9a\:30b9\:30e9\:30a4\:30c9\:306f\:540c\:540d\:53ef)\:3002\:7b87\:6761\:66f8\:304d\:306f\:4f53\:8a00\:6b62\:3081\:4e2d\:5fc3 3\:301c6 \:884c\:30fb\:968e\:5c64 2 \:6bb5\:307e\:3067\:3002\:56f3\:30fb\:8868\:304c\:4e3b\:5f79\:3001\:6587\:5b57\:306f\:88dc\:8db3\:3002\n" <>
+  "1b. \:30b9\:30bf\:30a4\:30eb(\:8a08\:7b97\:3068\:81ea\:7136\:30b7\:30ea\:30fc\:30ba\:6e96\:62e0): 1 \:679a 1 \:30e1\:30c3\:30bb\:30fc\:30b8\:3002\:30bf\:30a4\:30c8\:30eb\:306f\:77ed\:3044\:540d\:8a5e\:53e5(\:9023\:7d9a\:30b9\:30e9\:30a4\:30c9\:306f\:540c\:540d\:53ef)\:3002\:7b87\:6761\:66f8\:304d\:306f\:4f53\:8a00\:6b62\:3081\:4e2d\:5fc3 3\:301c6 \:884c\:30fb\:968e\:5c64 2 \:6bb5\:307e\:3067\:3002\:56f3\:30fb\:8868\:304c\:4e3b\:5f79\:3001\:6587\:5b57\:306f\:88dc\:8db3\:3002\:5c0e\:5165\:6587\:30fb\:5730\:306e\:6587\:30fb\:8868\:3082\:30b9\:30e9\:30a4\:30c9\:306b\:51fa\:308b\:6587\:306a\:306e\:3067\:5e38\:4f53\:304b\:4f53\:8a00\:6b62\:3081 (\:300c\:301c\:3059\:308b\:300d\:300c\:301c\:306e\:5230\:6765\:300d)\:3002\:3067\:3059\:30fb\:307e\:3059\:8abf\:306f talk: (\:539f\:7a3f) \:3060\:3051\:3002\n" <>
   "2. \:8ad6\:6587\:30fbweb\:30fbPDF \:7531\:6765\:306e\:56f3\:30fb\:5f15\:7528\:30fb\:30c7\:30fc\:30bf\:306b\:306f\:76f4\:5f8c\:306b cite: \:884c\:3067\:51fa\:5178(URL \:307e\:305f\:306f (\:8457\:8005, \:5e74))\:3092\:5fc5\:305a\:660e\:8a18\:3059\:308b\:3002\:5185\:5bb9\:306e\:78ba\:8a8d\:304c\:5fc5\:8981\:306a\:3089\:691c\:7d22(SourceVault / pdfSearch / web)\:3092\:4f7f\:3063\:3066\:3088\:3044\:3002\n" <>
   If[StringContainsQ[metaBlocks, "=== References"],
     "2b. \:6587\:732e\:30ea\:30b9\:30c8(References)\:306e [key] \:304c\:6307\:793a\:306b\:73fe\:308c\:305f\:3089\:3001\:4e0a\:306e\:53c2\:7167\:65b9\:6cd5\:3067\:8cc7\:6599\:3092\:53d6\:5f97\:3057\:3066\:5185\:5bb9\:3092\:78ba\:8a8d\:3057\:3001\:305d\:306e\:5185\:5bb9\:306b\:57fa\:3065\:3044\:3066\:8a18\:8ff0\:3059\:308b\:3002\:7531\:6765\:3059\:308b\:56f3\:30fb\:5f15\:7528\:30fb\:30c7\:30fc\:30bf\:306b\:306f cite: \:884c\:3067\:51fa\:5178\:3092\:660e\:8a18\:3059\:308b\:3002\n", ""] <>
@@ -4535,12 +4573,12 @@ iSWExportPDFAction[nb_] := Module[{dir, base, pdf, ow = Automatic, ans, method, 
     iSL["\:30d9\:30af\:30bf (\:6587\:5b57\:3092\:9078\:629e\:30fb\:691c\:7d22\:3067\:304d\:308b\:3001\:5c0f\:3055\:3044)", "Vector (selectable, searchable text; small)"] -> "Vector",
     iSL["\:753b\:50cf (\:753b\:50cf\:30fbmp4 \:3068\:540c\:3058\:898b\:305f\:76ee)", "Images (looks the same as the images and mp4)"] -> "Raster"};
   If[$SlidePDFMethod === "Raster", choices = Reverse[choices]];
-  method = ChoiceDialog[iSL["PDF \:306e\:4f5c\:308a\:65b9\:3092\:9078\:3093\:3067\:304f\:3060\:3055\:3044 (16:9 \:6a2a\:9577\:30011 \:679a 1 \:30da\:30fc\:30b8)\:3002",
+  method = iSWChoose[iSL["PDF \:306e\:4f5c\:308a\:65b9\:3092\:9078\:3093\:3067\:304f\:3060\:3055\:3044 (16:9 \:6a2a\:9577\:30011 \:679a 1 \:30da\:30fc\:30b8)\:3002",
       "How should the PDF be made? (16:9 landscape, one slide per page)"],
     Append[choices, iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"]];
   If[! MemberQ[{"Vector", "Raster"}, method], Return[$Failed]];
   If[FileExistsQ[pdf] && ! iSWPDFOursQ[pdf],
-    ans = ChoiceDialog[
+    ans = iSWChoose[
       iSL[FileNameTake[pdf] <> " \:306f SlideWorkflow \:304c\:66f8\:304d\:51fa\:3057\:305f PDF \:3067\:306f\:3042\:308a\:307e\:305b\:3093\:3002\:3069\:3046\:3057\:307e\:3059\:304b?",
         FileNameTake[pdf] <> " was not written by SlideWorkflow. What should be done?"],
       {iSL["\:4e0a\:66f8\:304d\:3059\:308b", "Overwrite"] -> "Overwrite",
@@ -9626,7 +9664,7 @@ SlidePlay[nb_NotebookObject, OptionsPattern[]] := Module[
   lack = Union[plan["Missing"], plan["Stale"]];
   If[texts =!= $Failed && lack =!= {} && OptionValue["Translate"] =!= False && SlideTalkMode[] =!= "Poster",
     choice = If[OptionValue["Translate"] === True, "Translate",
-      ChoiceDialog[
+      iSWChoose[
         iSL["\:8a71\:3059\:8a00\:8a9e\:306f" <> iSWTalkLangName[plan["Language"]] <> "\:3067\:3059\:304c\:3001" <>
             If[plan["Missing"] =!= {}, ToString[Length[plan["Missing"]]] <> " \:679a\:306b\:8a33\:304c\:3042\:308a\:307e\:305b\:3093", ""] <>
             If[plan["Missing"] =!= {} && plan["Stale"] =!= {}, "\:3001", ""] <>
@@ -9672,7 +9710,7 @@ SlidePlay[nb_NotebookObject, OptionsPattern[]] := Module[
   (* \:30ed\:30fc\:30ab\:30eb\:306e\:58f0\:306f\:5358\:8a00\:8a9e\:304c\:591a\:3044 (Piper / AivisSpeech \:306f\:65e5\:672c\:8a9e)\:3002\:8a71\:3059\:8a00\:8a9e\:3092\:8aad\:3081\:306a\:3044\:58f0\:306a\:3089\:5148\:306b\:77e5\:3089\:305b\:308b *)
   With[{effLang = If[Complement[Keys[texts], plan["Missing"]] === {}, plan["Base"], plan["Language"]]},
     If[engine === "Local" && ! iSWVoiceSpeaksQ[voice, effLang] &&
-        ! TrueQ[ChoiceDialog[
+        ! TrueQ[iSWChoose[
           iSL["\:58f0\:300c" <> iSWVoiceShortName[voice] <> "\:300d\:306f" <> iSWVoiceLangName[voice] <> "\:306e\:58f0\:3067\:3059\:3002" <>
               iSWTalkLangName[effLang] <> "\:306e\:539f\:7a3f\:3092\:8aad\:3080\:306b\:306f\:3001\:8a2d\:5b9a\:306e\:300c\:767a\:8868\:30dc\:30a4\:30b9\:300d\:3067 realtime: \:306e\:58f0\:3092\:9078\:3093\:3067\:304f\:3060\:3055\:3044\:3002",
             "The voice \"" <> iSWVoiceShortName[voice] <> "\" speaks " <> iSWVoiceLangName[voice] <> ". To read " <>
@@ -9982,7 +10020,7 @@ iSWTalkRegisterAction[nb_] := Module[{res, up, note, head, qa, pnote, lack, choi
   lack = Quiet[iSWRegisterLangLack[nb]];
   If[AssociationQ[lack] && iSWRegisterLangLackQ[lack],
     choice = If[! iSWLLMReadyQ[], "Register",
-      ChoiceDialog[
+      iSWChoose[
         iSL["\:3053\:306e\:30c7\:30c3\:30ad\:306e\:8a00\:8a9e\:306e\:8a2d\:5b9a (", "This deck's language settings ("] <> iSWRegisterLangSummary[nb] <>
           iSL[") \:306b\:8db3\:308a\:306a\:3044\:8a33\:304c\:3042\:308a\:307e\:3059:\n", ") lack translations:\n"] <> iSWRegisterLangLackText[lack] <>
           iSL["\n\n\:8a33\:306e\:7121\:3044\:3068\:3053\:308d\:306f\:5143\:306e\:8a00\:8a9e\:306e\:307e\:307e\:767b\:9332\:3057\:307e\:3059\:3002",
@@ -10576,7 +10614,7 @@ iSWVideoImages[nb_NotebookObject, lang_, interactive_ : False] := Module[{dir, b
   (* 11-28: \:4fdd\:5b58\:3057\:3066\:3044\:306a\:3044\:30c7\:30c3\:30ad\:306f\:5225\:30d7\:30ed\:30bb\:30b9\:3067\:63cf\:3051\:305a\:3001FE \:306e\:4e2d\:3067 NotebookGet \:3057\:3066\:30c7\:30c3\:30ad\:5168\:4f53\:3092\:63cf\:304f (\:305d\:306e\:9593 FE \:306f\:4f7f\:3048\:305a\:3001
      \:8868\:793a\:3057\:3066\:3044\:306a\:3044\:679a\:306e\:52d5\:753b\:30bb\:30eb\:307e\:3067\:7d44\:307f\:7acb\:3066\:308b)\:3002\:5bfe\:8a71\:306e\:3068\:304d\:306f\:5148\:306b\:4fdd\:5b58\:3059\:308b\:304b\:3092\:805e\:304f *)
   If[! saved && TrueQ[interactive] && StringQ[deck] && FileExistsQ[deck],
-    Switch[ChoiceDialog[iSL["\:30c7\:30c3\:30ad\:306b\:4fdd\:5b58\:3057\:3066\:3044\:306a\:3044\:5909\:66f4\:304c\:3042\:308a\:307e\:3059\:3002\:4fdd\:5b58\:3059\:308b\:3068\:3001\:30b9\:30e9\:30a4\:30c9\:306e\:753b\:50cf\:3092\:5225\:30d7\:30ed\:30bb\:30b9\:3067\:63cf\:3051\:307e\:3059 (\:305d\:306e\:9593\:3082 FE \:306f\:4f7f\:3048\:307e\:3059)\:3002\:3053\:306e\:307e\:307e FE \:306e\:4e2d\:3067\:63cf\:304f\:3068\:3001\:7d42\:308f\:308b\:307e\:3067 FE \:304c\:4f7f\:3048\:307e\:305b\:3093\:3002",
+    Switch[iSWChoose[iSL["\:30c7\:30c3\:30ad\:306b\:4fdd\:5b58\:3057\:3066\:3044\:306a\:3044\:5909\:66f4\:304c\:3042\:308a\:307e\:3059\:3002\:4fdd\:5b58\:3059\:308b\:3068\:3001\:30b9\:30e9\:30a4\:30c9\:306e\:753b\:50cf\:3092\:5225\:30d7\:30ed\:30bb\:30b9\:3067\:63cf\:3051\:307e\:3059 (\:305d\:306e\:9593\:3082 FE \:306f\:4f7f\:3048\:307e\:3059)\:3002\:3053\:306e\:307e\:307e FE \:306e\:4e2d\:3067\:63cf\:304f\:3068\:3001\:7d42\:308f\:308b\:307e\:3067 FE \:304c\:4f7f\:3048\:307e\:305b\:3093\:3002",
           "The deck has unsaved changes. Once saved, the slide images are rendered in a separate process (the FE stays usable). Rendered inside the FE, the FE is busy until it finishes."],
         {iSL["\:4fdd\:5b58\:3057\:3066\:7d9a\:3051\:308b", "Save and continue"] -> "Save", iSL["FE \:306e\:4e2d\:3067\:63cf\:304f", "Render inside the FE"] -> "FE",
          iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"}],
@@ -11064,7 +11102,7 @@ iSWVideoLangPick[nb_NotebookObject, what_String] := Module[{ls, cur, base, r},
   If[Length[ls] < 2, Return[First[ls, None]]];
   cur = First[ls];
   base = iSWVideoBaseLang[nb];
-  r = ChoiceDialog[
+  r = iSWChoose[
     Column[{Style[iSL[what <> ": \:3069\:306e\:8a00\:8a9e\:306e\:52d5\:753b\:306b\:3057\:307e\:3059\:304b", what <> ": which language?"], Bold, 12],
       Grid[Map[{Style[iSWTalkLangName[#], Bold], Style[iSWVideoLangState[nb, #], 10]} &, ls],
         Alignment -> Left, Spacings -> {1.5, 0.6}],
@@ -11120,7 +11158,7 @@ SlideTalkVideo[nb_NotebookObject, opts : OptionsPattern[]] := Module[
   If[interactive && vlang =!= vbase && mode =!= "Poster",
     elack = iSWVideoEditionLack[nb, vlang, ! deckView];
     If[iSWVideoEditionLackQ[elack],
-      Switch[ChoiceDialog[
+      Switch[iSWChoose[
           Column[{Style[iSL[iSWTalkLangName[vlang] <> "\:306e\:52d5\:753b\:306b\:8981\:308b\:8a33\:304c\:8db3\:308a\:307e\:305b\:3093", "Translations are missing for the " <> iSWTalkLangName[vlang] <> " video"], Bold, 12],
             Style[iSWVideoEditionLackText[elack], 10],
             Pane[Style[iSL["\:5148\:306b LLM \:3067\:8a33\:3057\:307e\:3059 (\:30b9\:30e9\:30a4\:30c9\:306e\:6587\:306f\:8a33\:3092\:4fdd\:5b58\:3059\:308b\:3060\:3051\:3067\:3001\:8868\:793a\:306f\:5909\:3048\:307e\:305b\:3093\:3002\:539f\:7a3f\:306f\:8a33\:306e\:30bb\:30eb\:3092\:8db3\:3057\:307e\:3059)\:3002\:8a33\:3057\:7d42\:3048\:305f\:3089\:3001\:3082\:3046\:4e00\:5ea6\:62bc\:3057\:3066\:304f\:3060\:3055\:3044\:3002\:300c\:3053\:306e\:307e\:307e\:4f5c\:308b\:300d\:3068\:3001\:8a33\:306e\:7121\:3044\:539f\:7a3f\:306f\:5143\:306e\:8a00\:8a9e\:3067\:8aad\:307f\:3001\:8a33\:306e\:7121\:3044\:6587\:306f\:5143\:306e\:8a00\:8a9e\:3067\:63cf\:304d\:307e\:3059\:3002",
@@ -11146,7 +11184,7 @@ SlideTalkVideo[nb_NotebookObject, opts : OptionsPattern[]] := Module[
       "Fast" | "Realtime", "Fast",
       _, Which[! interactive, "Record",
         (* v1.68: GPT-Live \:5c02\:7528\:306e\:58f0\:306f gpt-realtime \:3067\:901f\:304f\:4f5c\:308c\:306a\:3044: \:9332\:308b\:304b\:3084\:3081\:308b\:304b *)
-        iSWVoiceLiveOnlyQ[voice], ChoiceDialog[
+        iSWVoiceLiveOnlyQ[voice], iSWChoose[
           iSL["\:58f0\:300c" <> iSWRealtimeVoiceOf[voice] <> "\:300d\:306f GPT-Live \:5c02\:7528\:306e\:58f0\:306a\:306e\:3067\:3001" <> model <> " \:3067\:9332\:308a\:307e\:3059\:3002\:539f\:7a3f\:3092\:30b9\:30d4\:30fc\:30ab\:30fc\:3067\:8aad\:307f\:4e0a\:3052\:306a\:304c\:3089 1 \:679a\:305a\:3064\:9332\:97f3\:3059\:308b\:306e\:3067\:3001\:304a\:3088\:305d " <>
               ToString[Max[1, Round[iSWVideoEstimate[texts]/60.]]] <> " \:5206\:304b\:304b\:308a\:307e\:3059 (\:305d\:306e\:9593\:3001\:8cea\:554f\:306f\:53d7\:3051\:307e\:305b\:3093)\:3002",
             "The voice \"" <> iSWRealtimeVoiceOf[voice] <> "\" exists only on GPT-Live, so it is recorded with " <> model <> ": the talk is read aloud and recorded slide by slide, about " <>
@@ -11156,7 +11194,7 @@ SlideTalkVideo[nb_NotebookObject, opts : OptionsPattern[]] := Module[
            iSL["\:58f0 " <> ToString[$SlideVideoFastVoice] <> " \:306e " <> iSWVideoFastModel[] <> " \:3067\:901f\:304f\:4f5c\:308b",
              "Render fast with the voice " <> ToString[$SlideVideoFastVoice] <> " on " <> iSWVideoFastModel[]] -> "FastAlt",
            iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"}],
-        True, ChoiceDialog[
+        True, iSWChoose[
         iSL["\:97f3\:58f0\:30e2\:30c7\:30eb " <> model <> " (GPT-Live) \:306f\:5b9f\:6642\:9593\:3067\:3057\:304b\:58f0\:3092\:4f5c\:308c\:307e\:305b\:3093\:3002\:9332\:308b\:3068\:304d\:306f\:539f\:7a3f\:3092\:30b9\:30d4\:30fc\:30ab\:30fc\:3067\:8aad\:307f\:4e0a\:3052\:306a\:304c\:3089 1 \:679a\:305a\:3064\:9332\:97f3\:3059\:308b\:306e\:3067\:3001\:304a\:3088\:305d " <>
             ToString[Max[1, Round[iSWVideoEstimate[texts]/60.]]] <> " \:5206\:304b\:304b\:308a\:307e\:3059 (\:305d\:306e\:9593\:3001\:8cea\:554f\:306f\:53d7\:3051\:307e\:305b\:3093)\:3002\n\:540c\:3058\:58f0\:306e " <> iSWVideoFastModel[] <>
             " \:306a\:3089\:518d\:751f\:305b\:305a\:306b\:901f\:304f\:4f5c\:308c\:307e\:3059\:3002",
@@ -11186,7 +11224,7 @@ SlideTalkVideo[nb_NotebookObject, opts : OptionsPattern[]] := Module[
         "\:58f0\:300c" <> iSWVoiceShortName[voice] <> "\:300d\:3092\:4f7f\:3048\:308b\:72b6\:614b\:306b\:3067\:304d\:307e\:305b\:3093\:3067\:3057\:305f (\:97f3\:58f0\:30a8\:30f3\:30b8\:30f3\:304c\:8d77\:52d5\:3057\:3066\:3044\:306a\:3044?)\:3002SourceVaultVoiceAivisStatus[] \:3092\:78ba\:8a8d\:3057\:3066\:304f\:3060\:3055\:3044\:3002",
         "Could not make the voice \"" <> iSWVoiceShortName[voice] <> "\" available (speech engine down?). Check SourceVaultVoiceAivisStatus[]."]]];
     lang = If[AssociationQ[plan], If[Complement[Keys[texts], plan["Missing"]] === {}, plan["Base"], plan["Language"]], None];
-    If[interactive && StringQ[lang] && ! iSWVoiceSpeaksQ[voice, lang] && ! TrueQ[ChoiceDialog[
+    If[interactive && StringQ[lang] && ! iSWVoiceSpeaksQ[voice, lang] && ! TrueQ[iSWChoose[
         iSL["\:58f0\:300c" <> iSWVoiceShortName[voice] <> "\:300d\:306f" <> iSWVoiceLangName[voice] <> "\:306e\:58f0\:3067\:3059\:3002" <> iSWTalkLangName[lang] <>
             "\:306e\:539f\:7a3f\:3092\:8aad\:3080\:306b\:306f\:3001\:767a\:8868\:306e\:8a2d\:5b9a\:306e\:300c\:767a\:8868\:30dc\:30a4\:30b9\:300d\:3067 realtime: \:306e\:58f0\:3092\:9078\:3093\:3067\:304f\:3060\:3055\:3044\:3002",
           "The voice \"" <> iSWVoiceShortName[voice] <> "\" speaks " <> iSWVoiceLangName[voice] <> ". For " <> iSWTalkLangName[lang] <>
@@ -11307,7 +11345,7 @@ iSWTalkVideoAction[nb_] := Module[{r, lang},
       iSWStatusClearLater[nb];
       MessageDialog[iSL["\:52d5\:753b\:3092\:4f5c\:308c\:307e\:305b\:3093\:3067\:3057\:305f:\n", "Could not make the video:\n"] <> iSWVideoFailText[r]],
     AssociationQ[r] && r["Status"] === "Done",
-      If[TrueQ[ChoiceDialog[
+      If[TrueQ[iSWChoose[
           iSL["\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b\:304c\:3067\:304d\:307e\:3057\:305f (" <> iSWClock[r["Duration"]] <> ")\:3002\n", "The narrated video is ready (" <> iSWClock[r["Duration"]] <> ").\n"] <>
             r["File"] <>
             If[ListQ[r["Missing"]] && r["Missing"] =!= {},
@@ -11705,7 +11743,7 @@ SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] :
   langOpt = If[StringQ[vlang], {"Language" -> vlang}, {}];
   (* \:52d5\:753b\:304c\:7121\:3051\:308c\:3070 (\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:304b\:3089\:306a\:3089) \:5148\:306b\:4f5c\:308b *)
   If[! FileExistsQ[file],
-    If[Head[nb] === NotebookObject && interactive && TrueQ[ChoiceDialog[
+    If[Head[nb] === NotebookObject && interactive && TrueQ[iSWChoose[
         If[StringQ[vlang],
           iSL[iSWTalkLangName[vlang] <> "\:306e\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b (" <> FileNameTake[file] <> ") \:304c\:307e\:3060\:3042\:308a\:307e\:305b\:3093\:3002\:5148\:306b\:4f5c\:3063\:3066\:304b\:3089\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3057\:307e\:3059\:304b?",
             "There is no " <> iSWTalkLangName[vlang] <> " narrated video (" <> FileNameTake[file] <> ") yet. Make it first, then upload?"],
@@ -11727,7 +11765,7 @@ SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] :
     cur = iSWVideoDeckDigest[nb];
     If[StringQ[cur] && StringQ[Lookup[tl, "SlidesDigest", None]] && cur =!= tl["SlidesDigest"] &&
         ! iSWDeckDigestMatchQ[Quiet[NotebookFileName[nb]], tl["SlidesDigest"]],
-      Switch[ChoiceDialog[iSL["\:52d5\:753b\:3092\:4f5c\:3063\:305f\:3042\:3068\:3067\:30b9\:30e9\:30a4\:30c9\:304c\:5909\:308f\:3063\:3066\:3044\:307e\:3059\:3002", "The slides changed after the video was made."],
+      Switch[iSWChoose[iSL["\:52d5\:753b\:3092\:4f5c\:3063\:305f\:3042\:3068\:3067\:30b9\:30e9\:30a4\:30c9\:304c\:5909\:308f\:3063\:3066\:3044\:307e\:3059\:3002", "The slides changed after the video was made."],
           {iSL["\:4f5c\:308a\:76f4\:3057\:3066\:304b\:3089\:4e0a\:3052\:308b", "Remake, then upload"] -> "Remake", iSL["\:3053\:306e\:307e\:307e\:4e0a\:3052\:308b", "Upload as is"] -> "AsIs",
            iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"}],
         "Remake",
@@ -11779,7 +11817,7 @@ SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] :
   prev = SelectFirst[Reverse[iSWYTHistory[file]], Lookup[#, "Bytes", -1] === size && Lookup[#, "FileDate", ""] === fdate &, None];
   If[AssociationQ[prev] && ! TrueQ[OptionValue["Force"]],
     If[! interactive, Return[<|"Status" -> "AlreadyUploaded", "URL" -> prev["URL"], "VideoId" -> prev["VideoId"]|>]];
-    Switch[ChoiceDialog[iSL["\:3053\:306e\:52d5\:753b\:306f " <> ToString[Lookup[prev, "UploadedAt", ""]] <> " \:306b\:4e0a\:3052\:3066\:3044\:307e\:3059:\n", "This video was uploaded at " <> ToString[Lookup[prev, "UploadedAt", ""]] <> ":\n"] <> ToString[prev["URL"]],
+    Switch[iSWChoose[iSL["\:3053\:306e\:52d5\:753b\:306f " <> ToString[Lookup[prev, "UploadedAt", ""]] <> " \:306b\:4e0a\:3052\:3066\:3044\:307e\:3059:\n", "This video was uploaded at " <> ToString[Lookup[prev, "UploadedAt", ""]] <> ":\n"] <> ToString[prev["URL"]],
         Join[{iSL["\:3082\:3046\:4e00\:5ea6\:4e0a\:3052\:308b", "Upload again"] -> "Again"},
           (* v1.67: \:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:305f\:52d5\:753b\:306f Studio \:3067\:984c\:30fb\:8aac\:660e\:3092\:8cbc\:308a\:76f4\:305b\:308b (\:8cbc\:308a\:5fd8\:308c: 2026-11-08) *)
           If[Lookup[prev, "Method", "API"] === "Browser", {iSL["\:984c\:30fb\:8aac\:660e\:3092\:8cbc\:308a\:76f4\:3059", "Fix the title and description"] -> "Fix"}, {}],
@@ -11799,7 +11837,7 @@ SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] :
   (* \:5916\:3078\:51fa\:3059\:524d\:306b\:5fc5\:305a\:78ba\:304b\:3081\:308b *)
   iSWTrace["YT confirm >"];
   If[interactive,
-    choice = ChoiceDialog[
+    choice = iSWChoose[
       Column[{Style[iSL["YouTube \:306b\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3057\:307e\:3059", "Upload to YouTube"], Bold, 12],
         Grid[{
           {iSL["\:984c", "Title"], title},
@@ -11865,7 +11903,7 @@ SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] :
   If[Head[nb] === NotebookObject,
     iSWStatus[nb, iSL["YouTube \:306b\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3057\:307e\:3057\:305f: ", "Uploaded to YouTube: "] <> url];
     iSWStatusClearLater[nb]];
-  If[interactive && TrueQ[ChoiceDialog[
+  If[interactive && TrueQ[iSWChoose[
       iSL["YouTube \:306b\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3057\:307e\:3057\:305f (URL \:306f\:30af\:30ea\:30c3\:30d7\:30dc\:30fc\:30c9\:306b\:30b3\:30d4\:30fc\:6e08\:307f)\:3002\n", "Uploaded to YouTube (the URL is on the clipboard).\n"] <> url <>
         If[status =!= privacy, iSL["\n\:516c\:958b\:7bc4\:56f2\:304c\:300c" <> ToString[status] <> "\:300d\:306b\:306a\:3063\:3066\:3044\:307e\:3059\:3002YouTube Studio \:3067\:78ba\:304b\:3081\:3066\:304f\:3060\:3055\:3044\:3002",
           "\nThe visibility came back as \"" <> ToString[status] <> "\"; check it in YouTube Studio."], "\n" <>
@@ -12071,7 +12109,7 @@ iSWYTBrowserUpload[nb_, file_String, title_String, desc_String, tags_List, priva
   <|"Status" -> "Browser", "File" -> file, "Title" -> title|>];
 
 (* API \:306e\:8a31\:53ef\:3092\:5f97\:3089\:308c\:306a\:304b\:3063\:305f\:3068\:304d: \:7406\:7531\:3092\:898b\:305b\:3066\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b\:304b\:3092\:8a0a\:304f *)
-iSWYTOfferBrowserQ[f_] := TrueQ[ChoiceDialog[
+iSWYTOfferBrowserQ[f_] := TrueQ[iSWChoose[
   Column[{Style[iSL["YouTube \:3078\:306e\:6295\:7a3f\:306e\:8a31\:53ef\:3092\:5f97\:3089\:308c\:307e\:305b\:3093\:3067\:3057\:305f", "Could not get permission to post to YouTube"], Bold, 12],
     Pane[Style[iSWVideoFailText[f], 10], 460],
     Pane[Style[iSL["\:30d6\:30e9\:30a6\:30b6 (YouTube Studio) \:3067\:4e0a\:3052\:307e\:3059\:304b? \:984c\:30fb\:8aac\:660e (\:30c1\:30e3\:30d7\:30bf\:30fc)\:30fb\:30bf\:30b0\:306f\:3053\:3061\:3089\:3067\:7528\:610f\:3057\:307e\:3059 (Studio \:3067\:8cbc\:308b\:306e\:306f\:624b\:3067)\:3002\:4e0a\:3052\:305f URL \:3092\:8a18\:9332\:3057\:3001\:984c\:30fb\:8aac\:660e\:304c\:5165\:3063\:305f\:304b\:3092\:78ba\:304b\:3081\:307e\:3059\:3002",
@@ -14321,7 +14359,7 @@ iSWRefineBatches[kg_Association, maxNodes_Integer, selection_] := Module[{pendin
   batches];
 
 iSWRefineSchemaText[] :=
-  "{\"Nodes\": [{\"Id\": \"<\:65e2\:5b58 Id>\", \"Kind\": \"Concept|Definition|Method|Experiment|Result|Question|Conclusion\", \"Label\": \"\:4f53\:8a00\:6b62\:3081\:306e\:77ed\:3044\:984c\:76ee (\:30b9\:30e9\:30a4\:30c9\:30bf\:30a4\:30c8\:30eb)\", \"Summary\": \"\:3067\:3059\:30fb\:307e\:3059\:8abf 1-2 \:6587\", \"Points\": [\"\:4f53\:8a00\:6b62\:3081 2-4 \:884c\"], \"Lead\": \"\:3053\:306e\:679a\:3067\:8a00\:3044\:305f\:3044\:3053\:3068 1 \:6587 (40 \:5b57\:4ee5\:5185\:3002\:30b9\:30e9\:30a4\:30c9\:3060\:3051\:898b\:3066\:3082\:4f55\:306e\:8a71\:304b\:5206\:304b\:308b\:5c0e\:5165\:6587)\", \"Details\": [\"\:5404 Point \:306b\:5bfe\:5fdc\:3059\:308b\:88dc\:8db3 1 \:884c (40 \:5b57\:4ee5\:5185\:3002\:4e0d\:8981\:306a\:3089 \"\")\"], \"Talk\": \"\:767a\:8868\:539f\:7a3f: Points \:3068\:540c\:3058\:9806\:306b 1 \:8981\:70b9\:306b\:3064\:304d 1 \:6587\:306e\:3067\:3059\:30fb\:307e\:3059\:8abf (\:8981\:70b9\:306b\:7121\:3044\:8a71\:984c\:304b\:3089\:59cb\:3081\:306a\:3044)\", \"Importance\": 0-1, \"Difficulty\": 0-1, \"Domains\": [\"\:9818\:57df\"]}],\n" <>
+  "{\"Nodes\": [{\"Id\": \"<\:65e2\:5b58 Id>\", \"Kind\": \"Concept|Definition|Method|Experiment|Result|Question|Conclusion\", \"Label\": \"\:4f53\:8a00\:6b62\:3081\:306e\:77ed\:3044\:984c\:76ee (\:30b9\:30e9\:30a4\:30c9\:30bf\:30a4\:30c8\:30eb)\", \"Summary\": \"\:3067\:3059\:30fb\:307e\:3059\:8abf 1-2 \:6587\", \"Points\": [\"\:4f53\:8a00\:6b62\:3081 2-4 \:884c\"], \"Lead\": \"\:3053\:306e\:679a\:3067\:8a00\:3044\:305f\:3044\:3053\:3068 1 \:6587 (40 \:5b57\:4ee5\:5185\:3002\:30b9\:30e9\:30a4\:30c9\:3060\:3051\:898b\:3066\:3082\:4f55\:306e\:8a71\:304b\:5206\:304b\:308b\:5c0e\:5165\:6587\:3002\:5e38\:4f53\:304b\:4f53\:8a00\:6b62\:3081\:3067\:3001\:3067\:3059\:30fb\:307e\:3059\:8abf\:306b\:3057\:306a\:3044)\", \"Details\": [\"\:5404 Point \:306b\:5bfe\:5fdc\:3059\:308b\:88dc\:8db3 1 \:884c (40 \:5b57\:4ee5\:5185\:3002\:4e0d\:8981\:306a\:3089 \"\")\"], \"Talk\": \"\:767a\:8868\:539f\:7a3f: Points \:3068\:540c\:3058\:9806\:306b 1 \:8981\:70b9\:306b\:3064\:304d 1 \:6587\:306e\:3067\:3059\:30fb\:307e\:3059\:8abf (\:8981\:70b9\:306b\:7121\:3044\:8a71\:984c\:304b\:3089\:59cb\:3081\:306a\:3044)\", \"Importance\": 0-1, \"Difficulty\": 0-1, \"Domains\": [\"\:9818\:57df\"]}],\n" <>
   " \"Edges\": [{\"From\": \"<Id>\", \"To\": \"<Id>\", \"EdgeKind\": \"Motivates|Derives|LeadsTo|Prerequisite|Supports|Explains|Contrasts\", \"Weight\": 0-1}],\n" <>
   " \"Remove\": [\"<\:4e0d\:8981\:306a\:6bb5\:843d\:306e Id>\"]}";
 iSWRefineRulesText[] :=
@@ -14333,7 +14371,7 @@ iSWRefineRulesText[] :=
   "- \:672c\:6587\:306e $...$ (LaTeX \:306e\:884c\:5185\:6570\:5f0f) \:306f Label / Points / Details \:3067\:305d\:306e\:307e\:307e $...$ \:3067\:4f7f\:3044\:3001\:66f8\:304d\:63db\:3048\:306a\:3044 (\:30b9\:30e9\:30a4\:30c9\:3067\:306f\:5143\:306e\:7d44\:7248\:306b\:623b\:308b)\:3002\n" <>
   "- Talk (\:8aad\:307f\:4e0a\:3052\:539f\:7a3f) \:306b\:306f $...$ \:3092\:66f8\:304b\:306a\:3044\:3002\:5f0f\:306f\:30b9\:30e9\:30a4\:30c9\:306b\:51fa\:3066\:3044\:308b\:306e\:3067\:300c\:3053\:306e\:5f0f\:306f\:301c\:3092\:8868\:3057\:307e\:3059\:300d\:300c\:5de6\:8fba\:306e J \:306f\:301c\:300d\:306e\:3088\:3046\:306b\:753b\:9762\:306e\:5f0f\:3092\:6307\:3057\:3066\:610f\:5473\:3092\:8a9e\:308b (TeX \:3092\:305d\:306e\:307e\:307e\:8aad\:307f\:4e0a\:3052\:308b\:3068 frac \:3068\:767a\:58f0\:3055\:308c\:3066\:4f1d\:308f\:3089\:306a\:3044)\:3002\n" <>
   "- \:5f0f\:304c\:51fa\:308b\:30ce\:30fc\:30c9\:3067\:306f\:3001\:5f0f\:306b\:73fe\:308c\:308b\:8a18\:53f7\:306e\:610f\:5473\:3092 Points \:304b Details \:306b\:5fc5\:305a\:66f8\:304f (\:300c$u$ \:306f\:81ea\:7531\:30a8\:30cd\:30eb\:30ae\:30fc\:300d\:300c$x$ \:306f\:4f4d\:7f6e\:300d\:306e\:3088\:3046\:306b\:521d\:51fa\:3067\:4e00\:8a00)\:3002\:8a18\:53f7\:306e\:8aac\:660e\:304c\:7121\:3044\:307e\:307e\:5f0f\:3060\:3051\:8f09\:308b\:30b9\:30e9\:30a4\:30c9\:3092\:4f5c\:3089\:306a\:3044\:3002\n" <>
-  "- \:30b9\:30e9\:30a4\:30c9\:306f\:305d\:308c\:3060\:3051\:898b\:3066\:3082\:5185\:5bb9\:304c\:5206\:304b\:308b\:3088\:3046\:306b: Lead (\:5c0e\:5165\:6587) + Points (\:4e3b\:5f35) + Details (\:5404 Point \:306e\:6839\:62e0\:30fb\:88dc\:8db3)\:3002\:56f3\:8868\:756a\:53f7 (\:56f32, Table 1 \:306a\:3069) \:306f Points / Details / Talk \:306b\:66f8\:304b\:306a\:3044 (\:305d\:306e\:679a\:306b\:56f3\:304c\:7121\:3044\:3068\:8aad\:3081\:306a\:3044\:3002\:56f3\:3092\:6839\:62e0\:306b\:3059\:308b\:8a71\:306f fig* \:30ce\:30fc\:30c9\:306e Points \:306b\:66f8\:304f)\:3002\:5f37\:8abf\:3057\:305f\:3044\:8a9e\:53e5\:306f **\[Ellipsis]** \:3067\:56f2\:3080 (1 \:30ce\:30fc\:30c9 1\:301c2 \:304b\:6240\:307e\:3067)\:3002";
+  "- \:30b9\:30e9\:30a4\:30c9\:306f\:305d\:308c\:3060\:3051\:898b\:3066\:3082\:5185\:5bb9\:304c\:5206\:304b\:308b\:3088\:3046\:306b: Lead (\:5c0e\:5165\:6587) + Points (\:4e3b\:5f35) + Details (\:5404 Point \:306e\:6839\:62e0\:30fb\:88dc\:8db3)\:3002\:56f3\:8868\:756a\:53f7 (\:56f32, Table 1 \:306a\:3069) \:306f Points / Details / Talk \:306b\:66f8\:304b\:306a\:3044 (\:305d\:306e\:679a\:306b\:56f3\:304c\:7121\:3044\:3068\:8aad\:3081\:306a\:3044\:3002\:56f3\:3092\:6839\:62e0\:306b\:3059\:308b\:8a71\:306f fig* \:30ce\:30fc\:30c9\:306e Points \:306b\:66f8\:304f)\:3002\:5f37\:8abf\:3057\:305f\:3044\:8a9e\:53e5\:306f **\[Ellipsis]** \:3067\:56f2\:3080 (1 \:30ce\:30fc\:30c9 1\:301c2 \:304b\:6240\:307e\:3067)\:3002Lead\:30fbPoints\:30fbDetails \:306f\:30b9\:30e9\:30a4\:30c9\:306b\:51fa\:308b\:6587\:306a\:306e\:3067\:5e38\:4f53\:304b\:4f53\:8a00\:6b62\:3081 (\:3067\:3059\:30fb\:307e\:3059\:8abf\:306f Talk \:3068 Summary \:3060\:3051)\:3002";
 
 (* \:7bc0\:672c\:6587 (\:5168\:30da\:30fc\:30b8\:3001\:30a8\:30fc\:30b8\:30a7\:30f3\:30c8\:5411\:3051\:306e\:672b\:5c3e\:6ce8\:8a18\:306f\:5916\:3059) *)
 iSWRefineSectionBody[gid_String, sid_String] := Module[{t = SlideGraphSectionText[gid, sid, "MaxCharacters" -> 200000]},
@@ -14353,7 +14391,7 @@ iSWRefineTalkPrompt[spec_Association, gid_String, sectionIds_List, metaBlocks_St
   metaBlocks <>
   "SlideWorkflow \:306e\:30b9\:30e9\:30a4\:30c9\:4ed5\:4e0a\:3052\:3002\:4ee5\:4e0b\:306e\:5404\:30ce\:30fc\:30c9 (\:30b9\:30e9\:30a4\:30c9 1 \:679a = Label \:304c\:984c\:76ee\:3001Points \:304c\:7b87\:6761\:66f8\:304d\:3001Text \:304c\:5143\:306e\:672c\:6587) \:306b Lead (\:5c0e\:5165\:6587) / Details (\:5404 Point \:306e\:88dc\:8db3) / Talk (\:539f\:7a3f) \:3092\:4ed8\:3051\:308b\:3002\:30b9\:30e9\:30a4\:30c9\:3060\:3051\:898b\:3066\:3082\:5185\:5bb9\:304c\:5206\:304b\:308b\:3088\:3046\:306b\:3059\:308b\:3002\n" <>
   "\:8074\:304d\:624b: " <> ToString[spec["Audience"]] <> If[StringQ[spec["Story"]] && spec["Story"] =!= "", "\n\:30b9\:30c8\:30fc\:30ea\:30fc\:6307\:793a: " <> spec["Story"], ""] <> "\n\n" <>
-  "\:898f\:5247 (\:53b3\:5b88): Lead \:306f 1 \:6587 40 \:5b57\:4ee5\:5185 (\:3053\:306e\:679a\:3067\:8a00\:3044\:305f\:3044\:3053\:3068)\:3002Details \:306f Points \:3068\:540c\:3058\:9577\:3055\:306e\:914d\:5217\:3067\:3001\:5404 Point \:306e\:6839\:62e0\:30fb\:88dc\:8db3\:3092 1 \:884c 40 \:5b57\:4ee5\:5185 (\:4e0d\:8981\:306a\:3089 \"\")\:3002Talk \:306f Points \:3068\:540c\:3058\:9806\:306b 1 \:8981\:70b9\:306b\:3064\:304d 1\:301c2 \:6587\:306e\:3067\:3059\:30fb\:307e\:3059\:8abf\:3067\:3001\:8981\:70b9\:306b\:7121\:3044\:8a71\:984c\:304b\:3089\:59cb\:3081\:306a\:3044 (\:5192\:982d\:306e\:6982\:8981\:8aac\:660e\:304c\:7b87\:6761\:66f8\:304d\:3068\:98df\:3044\:9055\:3046\:3068\:8074\:304d\:624b\:304c\:8ff7\:3046)\:3002Talk \:306f\:8aad\:307f\:4e0a\:3052\:539f\:7a3f\:306a\:306e\:3067 $...$ \:306e\:6570\:5f0f\:3092\:66f8\:304b\:305a\:3001\:5f0f\:306f\:300c\:3053\:306e\:5f0f\:300d\:300c\:5de6\:8fba\:300d\:306e\:3088\:3046\:306b\:753b\:9762\:3092\:6307\:3057\:3066\:8a9e\:308b\:3002\:5f0f\:306b\:51fa\:308b\:8a18\:53f7\:306e\:610f\:5473\:306f Lead \:304b Details \:3067\:8aac\:660e\:3059\:308b\:3002\:56f3\:8868\:756a\:53f7 (\:56f32, Table 1 \:306a\:3069) \:306f\:66f8\:304b\:306a\:3044\:3002\:5f37\:8abf\:306f **\[Ellipsis]** (1\:301c2 \:304b\:6240)\:3002$...$ \:306e\:6570\:5f0f\:306f\:305d\:306e\:307e\:307e\:3002Text \:306b\:7121\:3044\:4e8b\:5b9f\:3092\:4f5c\:3089\:306a\:3044\:3002\n" <>
+  "\:898f\:5247 (\:53b3\:5b88): Lead \:306f 1 \:6587 40 \:5b57\:4ee5\:5185 (\:3053\:306e\:679a\:3067\:8a00\:3044\:305f\:3044\:3053\:3068)\:3002Details \:306f Points \:3068\:540c\:3058\:9577\:3055\:306e\:914d\:5217\:3067\:3001\:5404 Point \:306e\:6839\:62e0\:30fb\:88dc\:8db3\:3092 1 \:884c 40 \:5b57\:4ee5\:5185 (\:4e0d\:8981\:306a\:3089 \"\")\:3002Lead \:3068 Details \:306f\:30b9\:30e9\:30a4\:30c9\:306b\:51fa\:308b\:6587\:306a\:306e\:3067\:5e38\:4f53\:304b\:4f53\:8a00\:6b62\:3081 (\:300c\:301c\:3059\:308b\:300d\:300c\:301c\:306e\:5230\:6765\:300d\:3002\:3067\:3059\:30fb\:307e\:3059\:8abf\:306f Talk \:3060\:3051)\:3002Talk \:306f Points \:3068\:540c\:3058\:9806\:306b 1 \:8981\:70b9\:306b\:3064\:304d 1\:301c2 \:6587\:306e\:3067\:3059\:30fb\:307e\:3059\:8abf\:3067\:3001\:8981\:70b9\:306b\:7121\:3044\:8a71\:984c\:304b\:3089\:59cb\:3081\:306a\:3044 (\:5192\:982d\:306e\:6982\:8981\:8aac\:660e\:304c\:7b87\:6761\:66f8\:304d\:3068\:98df\:3044\:9055\:3046\:3068\:8074\:304d\:624b\:304c\:8ff7\:3046)\:3002Talk \:306f\:8aad\:307f\:4e0a\:3052\:539f\:7a3f\:306a\:306e\:3067 $...$ \:306e\:6570\:5f0f\:3092\:66f8\:304b\:305a\:3001\:5f0f\:306f\:300c\:3053\:306e\:5f0f\:300d\:300c\:5de6\:8fba\:300d\:306e\:3088\:3046\:306b\:753b\:9762\:3092\:6307\:3057\:3066\:8a9e\:308b\:3002\:5f0f\:306b\:51fa\:308b\:8a18\:53f7\:306e\:610f\:5473\:306f Lead \:304b Details \:3067\:8aac\:660e\:3059\:308b\:3002\:56f3\:8868\:756a\:53f7 (\:56f32, Table 1 \:306a\:3069) \:306f\:66f8\:304b\:306a\:3044\:3002\:5f37\:8abf\:306f **\[Ellipsis]** (1\:301c2 \:304b\:6240)\:3002$...$ \:306e\:6570\:5f0f\:306f\:305d\:306e\:307e\:307e\:3002Text \:306b\:7121\:3044\:4e8b\:5b9f\:3092\:4f5c\:3089\:306a\:3044\:3002\n" <>
   "\:51fa\:529b (\:53b3\:5b88): JSON \:30aa\:30d6\:30b8\:30a7\:30af\:30c8 1 \:3064\:3060\:3051\:3002\:8aac\:660e\:6587\:30fb\:30b3\:30fc\:30c9\:30d5\:30a7\:30f3\:30b9\:7121\:3057:\n{\"Nodes\": [{\"Id\": \"<Id>\", \"Lead\": \"...\", \"Details\": [\"...\"], \"Talk\": \"...\"}]}\n\n=== \:30ce\:30fc\:30c9 ===\n" <>
   SourceVault`SourceVaultKGToJSON[<|"Nodes" -> items|>]];
 
@@ -14857,7 +14895,7 @@ iSWAdjustPrompt[spec_Association, kg_Association, slides_List, instruction_Strin
     ": true \:3092\:4ed8\:3051\:308b (\:8a08\:753b\:3067\:5fc5\:305a 1 \:679a\:306b\:306a\:308a\:3001\:70b9\:6570\:306e\:7af6\:4e89\:3067\:843d\:3061\:306a\:3044)\:3002\:5370\:3092\:5916\:3059\:3068\:304d\:306f false\:3002\n" <>
   "- \:56f3\:3092\:6a2a\:306b\:4e26\:3079\:308b\:6307\:793a (\:300c\:6a2a\:306b\:4e26\:3079\:3066\:300d\:300c\:4e26\:3079\:3066 1 \:679a\:3067\:300d) \:306f\:3001\:305d\:306e\:679a\:306e\:30ce\:30fc\:30c9\:306b " <> $iSWQ <> "FigureLayout" <> $iSWQ <> ": " <>
     $iSWQ <> "Row" <> $iSWQ <> " \:3092\:4ed8\:3051\:3001\:4e26\:3079\:308b\:56f3\:3092 Assets \:306b\:5de6\:304b\:3089\:9806\:306b\:5165\:308c\:308b (4 \:3064\:307e\:3067)\:3002\n" <>
-  "- \:6587: Lead \:306f 1 \:6587 40 \:5b57\:4ee5\:5185\:3001Points \:306f\:4f53\:8a00\:6b62\:3081 2\:301c5 \:500b\:3001Details \:306f Points \:3068\:540c\:3058\:9577\:3055 (\:4e0d\:8981\:306a\:3089 " <> $iSWQ <> $iSWQ <> ")\:3002" <>
+  "- \:6587: Lead \:306f 1 \:6587 40 \:5b57\:4ee5\:5185\:306e\:5e38\:4f53\:304b\:4f53\:8a00\:6b62\:3081 (\:3067\:3059\:30fb\:307e\:3059\:8abf\:306f Talk \:3060\:3051)\:3001Points \:306f\:4f53\:8a00\:6b62\:3081 2\:301c5 \:500b\:3001Details \:306f Points \:3068\:540c\:3058\:9577\:3055 (\:4e0d\:8981\:306a\:3089 " <> $iSWQ <> $iSWQ <> ")\:3002" <>
   "Talk \:306f\:8aad\:307f\:4e0a\:3052\:539f\:7a3f\:306a\:306e\:3067 $...$ \:3092\:66f8\:304b\:305a\:3001\:753b\:9762\:306e\:56f3\:3084\:5f0f\:3092\:6307\:3057\:3066\:8a9e\:308b\:3002\:56f3\:8868\:756a\:53f7 (\:56f32 \:306a\:3069) \:306f\:305d\:306e\:679a\:306b\:3042\:308b\:56f3\:3060\:3051\:3002KG \:306b\:7121\:3044\:4e8b\:5b9f\:3092\:4f5c\:3089\:306a\:3044\:3002\n" <>
   "- \:65e2\:5b58\:306e\:679a\:306e\:7b87\:6761\:66f8\:304d\:3092\:76f4\:3059\:3068\:304d\:306f\:3001\:305d\:306e\:30ce\:30fc\:30c9\:306e\:5143\:306e\:672c\:6587\:304b\:3089\:8981\:70b9 (Points) \:3068\:5c0e\:5165\:6587 (Lead) \:3092\:4f5c\:308a\:76f4\:3059\:3002\:300c\[Ellipsis]\:300d\:3067\:5207\:308c\:305f\:7b87\:6761\:66f8\:304d\:306f\:63a8\:6572\:3055\:308c\:3066\:3044\:306a\:3044\:6bb5\:843d\:306e\:66f8\:304d\:51fa\:3057\:3002\n" <>
   "- \:6307\:793a\:306b\:95a2\:4fc2\:3057\:306a\:3044\:30ce\:30fc\:30c9\:306f\:8fd4\:3055\:306a\:3044\:3002"];
@@ -15760,7 +15798,7 @@ iSWNarratePrompt[st_Association, kg_Association, chunk_List] := Module[
   "\"Gaps\": [{\"After\": \"<\:3053\:306e\:679a\:306e Id \:306e\:5f8c\:306b>\", \"Title\": \"\:8db3\:3059\:679a\:306e\:984c\:76ee\", \"Why\": \"\:306a\:305c\:8981\:308b\:304b\", \"Points\": [\"\:8981\:70b9\"]}]}\n\n" <>
   "\:898f\:5247:\n" <>
   "- \:4e0a\:306e\:3059\:3079\:3066\:306e\:679a\:306b\:3064\:3044\:3066 1 \:3064\:305a\:3064\:66f8\:304f\:3002\n" <>
-  "- Role: \:3053\:306e\:679a\:304c\:306a\:305c\:3053\:3053\:306b\:3042\:308b\:304b\:3002\:4f55\:306e\:554f\:3044\:306b\:7b54\:3048\:3001\:8a71\:5168\:4f53 (\:30b9\:30c8\:30fc\:30ea\:30fc\:6307\:793a) \:306e\:4e2d\:3067\:4f55\:3092\:6e96\:5099\:3057\:4f55\:3092\:793a\:3059\:304b\:3092 1 \:6587 (40 \:5b57\:524d\:5f8c\:3001\:3067\:3059\:30fb\:307e\:3059\:8abf)\:3002" <>
+  "- Role: \:3053\:306e\:679a\:304c\:306a\:305c\:3053\:3053\:306b\:3042\:308b\:304b\:3002\:4f55\:306e\:554f\:3044\:306b\:7b54\:3048\:3001\:8a71\:5168\:4f53 (\:30b9\:30c8\:30fc\:30ea\:30fc\:6307\:793a) \:306e\:4e2d\:3067\:4f55\:3092\:6e96\:5099\:3057\:4f55\:3092\:793a\:3059\:304b\:3092 1 \:6587 (40 \:5b57\:524d\:5f8c\:3001\:5e38\:4f53\:304b\:4f53\:8a00\:6b62\:3081\:3002\:30b9\:30e9\:30a4\:30c9\:306e\:5c0e\:5165\:6587\:3068\:3057\:3066\:305d\:306e\:307e\:307e\:51fa\:308b\:306e\:3067\:3001\:3067\:3059\:30fb\:307e\:3059\:8abf\:306b\:3057\:306a\:3044)\:3002" <>
   "\:7b87\:6761\:66f8\:304d\:306e\:8a00\:3044\:63db\:3048\:3084\:8981\:7d04\:306b\:3057\:306a\:3044\:3002\:5168\:4f53\:306e\:6d41\:308c\:306e\:679a\:306f\:767a\:8868\:5168\:4f53\:306e\:72d9\:3044\:3001\:9053\:6a19\:30fb\:6982\:8981\:306e\:679a\:306f\:305d\:306e\:90e8\:30fb\:7bc0\:304c\:8a71\:306e\:4e2d\:3067\:679c\:305f\:3059\:5f79\:5272\:3002\n" <>
   "- Bridge: \:539f\:7a3f\:306e\:5192\:982d\:306b\:7f6e\:304f\:4e00\:8a00 (\:3067\:3059\:30fb\:307e\:3059\:8abf)\:3002\:9077\:79fb\:304c\:300c\:7d9a\:304d\:300d\:306a\:3089\:524d\:306e\:679a\:306e\:5185\:5bb9\:3092\:53d7\:3051\:3066\:3064\:306a\:3050 (\:300c\:3053\:3053\:3067\:306f\:300d\:300c\:3055\:3066\:300d\:306a\:3069\:306e\:8a71\:984c\:8ee2\:63db\:306e\:8a9e\:306f\:4f7f\:308f\:306a\:3044\:3002" <>
   "\:81ea\:7136\:306b\:3064\:306a\:304c\:308b\:306a\:3089\:7a7a\:3067\:3088\:3044)\:3002\:300c\:8a71\:984c\:8ee2\:63db\:300d\:306a\:3089\:3001\:4f55\:306b\:79fb\:308b\:304b\:3068\:306a\:305c\:4eca\:305d\:308c\:3092\:6271\:3046\:306e\:304b\:3092 1 \:6587\:3067\:3002\:300c\:90e8\:306e\:5165\:53e3\:300d\:3068\:6700\:521d\:306e\:679a\:306f\:7a7a\:3002\n" <>
@@ -16032,7 +16070,7 @@ iSWGraphApplyAction[nb_NotebookObject] := Module[{rows, old, choice, fork},
   (* v1.38: \:8074\:304d\:624b\:30fb\:679a\:6570\:30fb\:6642\:9593\:30fb\:65b9\:91dd\:3092\:524d\:56de\:306e\:751f\:6210\:304b\:3089\:5909\:3048\:305f\:3068\:304d\:306f\:3001\:5225\:306e\:7248\:3068\:3057\:3066\:65b0\:3057\:3044\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:306b\:4f5c\:308c\:308b
      (\:8a00\:8a9e\:3092\:5909\:3048\:305f\:3060\:3051\:306a\:3089\:540c\:3058\:7248) *)
   If[old > 0 && TrueQ[Quiet[iSWRenditionForkQ[nb]]],
-    fork = ChoiceDialog[iSL[
+    fork = iSWChoose[iSL[
         "\:751f\:6210\:306e\:6761\:4ef6 (\:8074\:304d\:624b\:30fb\:679a\:6570\:30fb\:6642\:9593\:30fb\:65b9\:91dd) \:304c\:524d\:56de\:306e\:7248\:3068\:9055\:3044\:307e\:3059\:3002\n\n" <>
           "\:65b0\:3057\:3044\:7248: \:3053\:306e\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:3092\:6b8b\:3057\:305f\:307e\:307e <\:540d\:524d>_v2.nb \:306a\:3069\:306b\:5199\:3057\:3066\:3001\:305d\:3061\:3089\:306b\:751f\:6210\:3057\:307e\:3059 (\:524d\:56de\:306e\:7248\:3068\:305d\:306e\:767a\:8868\:306e\:8a18\:9332\:306f\:305d\:306e\:307e\:307e)\:3002\n" <>
           "\:3053\:306e\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:3067: \:3053\:306e\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:3092\:65b0\:3057\:3044\:7248\:306b\:3057\:3066\:4f5c\:308a\:76f4\:3057\:307e\:3059\:3002",
@@ -16051,7 +16089,7 @@ iSWGraphApplyAction[nb_NotebookObject] := Module[{rows, old, choice, fork},
       "Here", Null,
       _, Return[<|"Status" -> "Cancelled"|>]]];
   choice = If[old > 0,
-    ChoiceDialog[iSL[
+    iSWChoose[iSL[
       "\:524d\:56de\:77e5\:8b58\:30b0\:30e9\:30d5\:304b\:3089\:751f\:6210\:3057\:305f " <> ToString[old] <> " \:679a\:304c\:3042\:308a\:307e\:3059\:3002\n\n" <>
         "\:7f6e\:304d\:63db\:3048\:308b: \:524d\:56de\:306e\:679a\:3092\:6d88\:3057\:3066\:4f5c\:308a\:76f4\:3057\:307e\:3059\:3002\:8cea\:7591\:5fdc\:7b54\:306f\:77e5\:8b58\:30b0\:30e9\:30d5\:306b\:4fdd\:5b58\:3057\:3066\:65b0\:3057\:3044\:679a\:3078\:5f15\:304d\:7d99\:304e\:307e\:3059 " <>
         "(\:624b\:3067\:76f4\:3057\:305f\:672c\:6587\:3068\:539f\:7a3f\:306f\:77e5\:8b58\:30b0\:30e9\:30d5\:304b\:3089\:4f5c\:308a\:76f4\:3055\:308c\:307e\:3059\:3002\:6b8b\:3057\:305f\:3044\:76f4\:3057\:306f\:300c\:8abf\:6574\:300d\:3067\:77e5\:8b58\:30b0\:30e9\:30d5\:306b\:5165\:308c\:3066\:304f\:3060\:3055\:3044)\:3002\n" <>
@@ -17269,7 +17307,7 @@ iSWRefineScenarioPrompt[spec_Association, gid_String, sectionIds_List, metaBlock
   "\:51fa\:529b (\:53b3\:5b88): \:6b21\:306e\:5f62\:306e JSON \:30aa\:30d6\:30b8\:30a7\:30af\:30c8 1 \:3064\:3060\:3051\:3002\:8aac\:660e\:6587\:30fb\:30b3\:30fc\:30c9\:30d5\:30a7\:30f3\:30b9\:306f\:4ed8\:3051\:306a\:3044\:3002\n" <>
   "{\"Nodes\": [{\"Id\": \"<\:7bc0 Id>\", \"Label\": \"\:7bc0\:306e\:77ed\:3044\:984c\:76ee\", \"Summary\": \"\:3067\:3059\:30fb\:307e\:3059\:8abf 1-2 \:6587\"},\n" <>
   " {\"Id\": \"<\:7bc0 Id>_1\", \"Kind\": \"Concept|Definition|Method|Experiment|Result|Example|Question|Conclusion\", \"Label\": \"\:4f53\:8a00\:6b62\:3081\:306e\:77ed\:3044\:984c\:76ee\", " <>
-  "\"Lead\": \"\:3053\:306e\:679a\:3067\:8a00\:3044\:305f\:3044\:3053\:3068 1 \:6587 (40 \:5b57\:4ee5\:5185)\", \"Points\": [\"\:4f53\:8a00\:6b62\:3081 2-4 \:884c\"], \"Details\": [\"\:5404 Point \:306e\:88dc\:8db3 1 \:884c (\:4e0d\:8981\:306a\:3089 \\\"\\\")\"], " <>
+  "\"Lead\": \"\:3053\:306e\:679a\:3067\:8a00\:3044\:305f\:3044\:3053\:3068 1 \:6587 (40 \:5b57\:4ee5\:5185\:3001\:5e38\:4f53\:304b\:4f53\:8a00\:6b62\:3081\:3002\:3067\:3059\:30fb\:307e\:3059\:8abf\:306b\:3057\:306a\:3044)\", \"Points\": [\"\:4f53\:8a00\:6b62\:3081 2-4 \:884c\"], \"Details\": [\"\:5404 Point \:306e\:88dc\:8db3 1 \:884c (\:4e0d\:8981\:306a\:3089 \\\"\\\")\"], " <>
   "\"Talk\": \"\:767a\:8868\:539f\:7a3f: Points \:3068\:540c\:3058\:9806\:306b 1 \:8981\:70b9 1\:301c2 \:6587\:306e\:3067\:3059\:30fb\:307e\:3059\:8abf\", \"Importance\": 0-1, \"Difficulty\": 0-1, \"Domains\": [\"\:9818\:57df\"], \"Ref\": [\:5019\:88dc\:756a\:53f7]},\n" <>
   " {\"Id\": \"rw_<\:5019\:88dc\:756a\:53f7>\", \"Parent\": \"<\:7bc0 Id>\", \"Label\": \"\:95a2\:9023\:7814\:7a76\:306e\:984c\:76ee\", \"Lead\": \"...\", \"Points\": [\"...\"], \"Talk\": \"...\", \"Importance\": 0-1},\n" <>
   " {\"Id\": \"bg_<\:82f1\:5c0f\:6587\:5b57>\", \"Layer\": \"Background\", \"Label\": \"\:524d\:63d0\:77e5\:8b58\", \"Summary\": \"...\", \"Points\": [\"...\"], \"Difficulty\": 0-1}],\n" <>
@@ -18551,21 +18589,29 @@ iSWPosterGist[___] := "";
 iSWPosterNewBlock[id_, title_, gist_, nodes_, slides_] :=
   <|"Id" -> id, "Ids" -> {id}, "Title" -> title, "Gist" -> gist, "Nodes" -> nodes, "Slides" -> slides|>;
 
-(* \:90e8\:306b\:7d50\:3070\:308c\:306a\:3044\:679a\:306f\:3001\:30c7\:30c3\:30ad\:9806\:3067\:76f4\:524d\:306e (\:7121\:3051\:308c\:3070\:6700\:521d\:306e) \:30d6\:30ed\:30c3\:30af\:3078 *)
+(* \:90e8\:306b\:7d50\:3070\:308c\:306a\:3044\:679a (KG \:306e\:679a\:306e\:7bc4\:56f2\:306e\:4e2d\:306b\:3042\:308b\:3082\:306e\:3001v1.75) \:306f\:3001\:30c7\:30c3\:30ad\:9806\:3067\:76f4\:524d\:306e (\:7121\:3051\:308c\:3070\:6700\:521d\:306e) \:30d6\:30ed\:30c3\:30af\:3078 *)
 iSWPosterAttachLoose[blocks_List, r_Association] := Module[{b = blocks, k},
   If[b === {}, Return[{iSWPosterNewBlock["blk1", r["Title"], "", {}, {r}]}]];
   k = SelectFirst[Reverse[Range[Length[b]]], Max[Lookup[b[[#, "Slides"]], "Slide", 0]] < r["Slide"] &, 1];
   b[[k, "Slides"]] = SortBy[Append[b[[k, "Slides"]], r], #["Slide"] &];
   b];
 
+(* v1.75: KG \:306e\:679a (\:984c\:76ee\:30bb\:30eb\:306b KGNode: / KGSync: \:306e\:4ed8\:3044\:305f\:679a\:3002\:6839\:30fb\:76ee\:6b21\:30fb\:7528\:8a9e\:306e\:679a\:3082\:6570\:3048\:308b) \:306e\:7bc4\:56f2\:306e\:5916\:306b\:3042\:308b\:3001\:30ce\:30fc\:30c9\:306e\:7121\:3044\:679a\:306f
+   \:30d6\:30ed\:30c3\:30af\:306b\:5165\:308c\:305a "Skipped" \:306b\:56de\:3059\:3002\:524d = \:96db\:5f62\:304b\:3089\:5199\:3057\:305f\:8868\:7d19\:30fb\:904e\:53bb\:52d5\:753b\:306e\:6848\:5185\:306a\:3069\:3001\:5f8c\:308d = \:624b\:3067\:8db3\:3057\:305f\:4ed8\:9332\:30fb\:7d50\:3073\:306a\:3069\:3002
+   \:751f\:6210\:3057\:305f\:30c7\:30c3\:30ad\:306f\:6839 (\:3068\:76ee\:6b21) \:3067\:59cb\:307e\:308a\:7528\:8a9e\:306e\:679a\:304b\:6700\:5f8c\:306e\:90e8\:3067\:7d42\:308f\:308b\:306e\:3067\:3001\:7bc4\:56f2\:306e\:5916\:306e\:679a\:306f\:767a\:8868\:306e\:672c\:4f53\:3067\:306f\:306a\:3044\:3002
+   v1.74 \:307e\:3067\:306f\:6700\:521d\:306e KG \:306e\:679a\:3088\:308a\:524d\:306e\:679a\:304c\:6700\:521d\:306e\:30d6\:30ed\:30c3\:30af\:306b\:4ed8\:304d\:3001\:56f3\:306e\:3042\:308b\:679a\:3092\:512a\:5148\:3059\:308b\:679a\:306e\:9078\:3073\:65b9\:3067\:672c\:6587\:306e\:679a\:3092\:62bc\:3057\:306e\:3051\:3066\:3044\:305f\:3002
+   \:7bc4\:56f2\:306e\:4e2d\:306e\:30ce\:30fc\:30c9\:306e\:7121\:3044\:679a (\:90e8\:3068\:90e8\:306e\:9593\:306b\:624b\:3067\:8db3\:3057\:305f\:679a) \:306f\:4eca\:307e\:3067\:3069\:304a\:308a\:76f4\:524d\:306e\:30d6\:30ed\:30c3\:30af\:306b\:4ed8\:3051\:308b\:3002KG \:306e\:679a\:304c 1 \:679a\:3082\:7121\:3051\:308c\:3070\:7bc4\:56f2\:306f\:7121\:3044 *)
 iSWPosterBlocksFromKG[recs_List, ctx_Association] := Module[{tree = ctx["Tree"], index = ctx["Index"], lang = ctx["Lang"], root, parts,
-    groups = <||>, loose = {}, skipped = {}, blocks},
+    groups = <||>, loose = {}, skipped = {}, blocks, kgNums, lo, hi},
   root = tree["Root"];
   parts = Lookup[tree["Children"], root, {}];
+  kgNums = Cases[recs, r_Association /; StringQ[r["Node"]] :> r["Slide"]];
+  {lo, hi} = If[kgNums === {}, {-Infinity, Infinity}, {Min[kgNums], Max[kgNums]}];
   Do[Module[{n = r["Node"], p},
       Which[
         TrueQ[r["TitleSlide"]], Null,
         StringQ[n] && (n === root || n === "agenda" || StringStartsQ[n, "glossary"]), AppendTo[skipped, r["Slide"]],
+        ! StringQ[n] && (r["Slide"] < lo || r["Slide"] > hi), AppendTo[skipped, r["Slide"]],
         True, p = If[StringQ[n], iSWPosterPartOf[tree, n], None];
           If[p === None, AppendTo[loose, r], groups[p] = Append[Lookup[groups, p, {}], r]]]],
     {r, recs}];
@@ -20050,7 +20096,7 @@ iSWS2KNoGraphQ[nb_NotebookObject] := Module[{story, g},
   ! StringQ[g] || StringTrim[g] === "" || ! AssociationQ[Quiet[iSWKGResolve[g]]]];
 
 iSWS2KSyncAction[nb_NotebookObject] := Module[{n = Length[iSWSlideRanges[nb]], ok, res},
-  ok = ChoiceDialog[iSL[
+  ok = iSWChoose[iSL[
       "\:3053\:306e\:30c7\:30c3\:30ad\:306b\:306f\:77e5\:8b58\:30b0\:30e9\:30d5\:304c\:3042\:308a\:307e\:305b\:3093\:3002\n\n\:65e2\:5b58\:306e " <> ToString[n] <> " \:679a\:306e\:30b9\:30e9\:30a4\:30c9\:304b\:3089\:77e5\:8b58\:30b0\:30e9\:30d5\:3092\:4f5c\:308a\:307e\:3059 (\:679a\:306e\:9806\:3068\:898b\:51fa\:3057\:3092\:305d\:306e\:307e\:307e\:5199\:3059)\:3002" <>
         "\:30b9\:30e9\:30a4\:30c9\:306e\:4e2d\:8eab\:306f\:5909\:3048\:305a\:3001\:984c\:76ee\:30bb\:30eb\:306b\:5bfe\:5fdc\:306e\:30bf\:30b0\:3092\:3001\:524d\:7f6e\:304d\:306b\:6307\:793a\:30bb\:30eb\:3068 Story \:30bb\:30eb (Source: \:30b9\:30e9\:30a4\:30c9) \:3092\:8db3\:3057\:307e\:3059\:3002\n" <>
         "\:8868\:7d19\:306f\:6839\:306e\:8981\:7d04\:306b\:3001\:300c\:6700\:5f8c\:5c3e\:300d\:306e\:679a\:304b\:3089\:5f8c\:308d\:306f\:5165\:308c\:307e\:305b\:3093\:3002\:30d7\:30e9\:30a4\:30d0\:30b7\:30fc\:30ec\:30d9\:30eb\:306f\:6307\:793a\:30bb\:30eb\:306e PrivacyLevel: (\:7121\:3051\:308c\:3070 0.5)\:3002",
@@ -20251,7 +20297,7 @@ iSWPosterAudioAction[nb_] := Module[{r = SlidePosterAudio[nb]},
       iSWStatusClearLater[nb];
       MessageDialog[iSL["\:30dd\:30b9\:30bf\:30fc\:97f3\:58f0\:3092\:4f5c\:308c\:307e\:305b\:3093\:3067\:3057\:305f:\n", "Could not make the poster audio:\n"] <> iSWVideoFailText[r]],
     AssociationQ[r] && r["Status"] === "Done",
-      If[TrueQ[ChoiceDialog[
+      If[TrueQ[iSWChoose[
           iSL["\:30dd\:30b9\:30bf\:30fc\:539f\:7a3f\:306e\:97f3\:58f0\:304c\:3067\:304d\:307e\:3057\:305f (" <> iSWClock[r["Duration"]] <> "\:3001" <> ToString[r["Slides"]] <> " \:679a\:5206)\:3002\n",
             "The poster talk audio is ready (" <> iSWClock[r["Duration"]] <> ", " <> ToString[r["Slides"]] <> " slides).\n"] <> r["File"],
           {iSL["\:958b\:304f", "Open"] -> True, iSL["\:9589\:3058\:308b", "Close"] -> False}]],
