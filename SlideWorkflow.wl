@@ -371,12 +371,16 @@ $SlideTalkVideoLeadIn::usage = "$SlideTalkVideoLeadIn \:306f\:8aad\:307f\:4e0a\:
 $SlideTalkVideoTail::usage = "$SlideTalkVideoTail \:306f\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b\:306e\:6700\:5f8c\:306e\:679a\:306b\:8db3\:3059\:79d2\:6570 (\:65e2\:5b9a 1.5)\:3002";
 $SlideTalkVideoParallel::usage = "$SlideTalkVideoParallel \:306f gpt-realtime \:3067\:58f0\:3092\:4f5c\:308b\:3068\:304d\:306b\:4e26\:3079\:308b\:30bb\:30c3\:30b7\:30e7\:30f3\:306e\:6570 (\:65e2\:5b9a 3)\:3002";
 $SlideTalkVideoQuality::usage = "$SlideTalkVideoQuality \:306f\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b\:306e\:753b\:8cea (x264 \:306e CRF\:3001\:65e2\:5b9a 20\:3002\:5c0f\:3055\:3044\:307b\:3069\:9ad8\:753b\:8cea\:3067\:5927\:304d\:3044)\:3002";
-SlideYouTubeUpload::usage = "SlideYouTubeUpload[] / SlideYouTubeUpload[nb | deck.nb | video.mp4, opts] \:306f\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b\:3092 YouTube Data API v3 \:3067\:9650\:5b9a\:516c\:958b (unlisted) \:3067\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3059\:308b (v1.59\:3002\:767a\:8868\:30d1\:30ec\:30c3\:30c8\:306e\:300cYouTube\:300d)\:3002\:984c\:306f\:6307\:793a\:30bb\:30eb\:306e Title:\:3001\:8aac\:660e\:6b04\:306f\:96c6\:4f1a\:30fb\:65e5\:4ed8\:30fb\:8457\:8005\:3068\:3001\:6642\:523b\:8868 (<\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>.json) \:304b\:3089\:4f5c\:308b\:679a\:3054\:3068\:306e\:30c1\:30e3\:30d7\:30bf\:30fc\:3002\:52d5\:753b\:304c\:7121\:3044 / \:30b9\:30e9\:30a4\:30c9\:304c\:52d5\:753b\:3088\:308a\:65b0\:3057\:3044\:3068\:304d\:306f\:4f5c\:308a\:76f4\:3059\:304b\:3092\:805e\:304f\:3002PrivacyLevel 0.5 \:4ee5\:4e0a\:306e\:767a\:8868\:3068\:3001\:975e\:516c\:958b (Private) \:3068\:5ba3\:8a00\:3057\:305f\:30ce\:30fc\:30c8\:306f\:4e0a\:3052\:306a\:3044\:3002\:4e0a\:3052\:308b\:524d\:306b\:5fc5\:305a\:78ba\:8a8d\:3059\:308b\:3002\:521d\:56de\:306f OAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8\:306e\:767b\:9332 (SlideYouTubeClient) \:3068\:30d6\:30e9\:30a6\:30b6\:3067\:306e\:8a31\:53ef (SlideYouTubeAuthorize)\:3002opts: \"File\" / \"Title\" / \"Description\" / \"Tags\" / \"Privacy\" (\:65e2\:5b9a $SlideYouTubePrivacy = \"unlisted\") / \"Category\" / \"Language\" / \"MadeForKids\" / \"Chapters\" / \"Interactive\" / \"Force\" (\:540c\:3058\:30d5\:30a1\:30a4\:30eb\:3092\:524d\:306b\:4e0a\:3052\:3066\:3044\:3066\:3082\:4e0a\:3052\:308b) / \"Method\" (v1.67: Automatic | \"API\" | \"Browser\"\:3001\:65e2\:5b9a $SlideYouTubeMethod)\:3002\:623b\:308a\:5024 <|\"Status\" -> \"Uploaded\", \"VideoId\", \"URL\", \"Privacy\", ...|>\:3002\:4e0a\:3052\:305f\:8a18\:9332\:306f <\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>_youtube.json\:3002 v1.67: Google \:306e\:9ad8\:5ea6\:306a\:4fdd\:8b77\:6a5f\:80fd\:306e\:30a2\:30ab\:30a6\:30f3\:30c8\:306f API \:3092\:8a31\:53ef\:3067\:304d\:306a\:3044 (\:30a8\:30e9\:30fc 400: policy_enforced) \:306e\:3067\:300c\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b\:300d= YouTube Studio \:3067\:4eba\:304c\:4e0a\:3052\:3001\:984c\:30fb\:8aac\:660e\:30fb\:30bf\:30b0\:3092\:7528\:610f\:3057\:3066\:4e0a\:3052\:305f URL \:3092\:8a18\:9332\:3059\:308b (\:623b\:308a\:5024 <|\"Status\" -> \"Browser\"|>)\:3002 v1.73: \:30ce\:30fc\:30c8\:30d6\:30c3\:30af (\:307e\:305f\:306f\:30c7\:30c3\:30ad) \:3068 \"Language\" -> \"en\" \:306a\:3069\:8a71\:3059\:8a00\:8a9e\:3068\:9055\:3046\:8a00\:8a9e\:3092\:6e21\:3059\:3068\:3001\:305d\:306e\:8a00\:8a9e\:306e\:7248 (<\:30c7\:30c3\:30ad>_narrated_en.mp4\:3001\:7121\:3051\:308c\:3070 SlideTalkVideo[nb, \"Language\" -> \"en\"] \:3067\:4f5c\:308b) \:3092\:4e0a\:3052\:308b\:3002\:984c\:306f\:6307\:793a\:30bb\:30eb\:306e EnglishTitle: (\:82f1\:8a9e\:306e\:3068\:304d) \:304b\:8a33\:3057\:305f\:984c\:3001\:8aac\:660e\:6b04\:306e\:96c6\:4f1a\:30fb\:8457\:8005\:3082\:8a33\:3001\:5143\:306e\:8a00\:8a9e\:306e\:52d5\:753b\:3092\:4e0a\:3052\:3066\:3044\:308c\:3070\:305d\:306e URL \:3092\:8aac\:660e\:6b04\:306b\:66f8\:304f\:3002YouTube \:306e\:8a00\:8a9e (defaultLanguage) \:3082\:305d\:306e\:8a00\:8a9e\:3002\"File\" \:3092\:6e21\:3057\:305f\:3068\:304d\:306e \"Language\" \:306f YouTube \:306e\:8a00\:8a9e\:3060\:3051\:3002";
+SlideYouTubeUpload::usage = "SlideYouTubeUpload[] / SlideYouTubeUpload[nb | deck.nb | video.mp4, opts] \:306f\:8aad\:307f\:4e0a\:3052\:4ed8\:304d\:306e\:52d5\:753b\:3092 YouTube Data API v3 \:3067\:9650\:5b9a\:516c\:958b (unlisted) \:3067\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3059\:308b (v1.59\:3002\:767a\:8868\:30d1\:30ec\:30c3\:30c8\:306e\:300cYouTube\:300d)\:3002\:984c\:306f\:6307\:793a\:30bb\:30eb\:306e Title:\:3001\:8aac\:660e\:6b04\:306f\:96c6\:4f1a\:30fb\:65e5\:4ed8\:30fb\:8457\:8005\:3068\:3001\:6642\:523b\:8868 (<\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>.json) \:304b\:3089\:4f5c\:308b\:679a\:3054\:3068\:306e\:30c1\:30e3\:30d7\:30bf\:30fc\:3002\:52d5\:753b\:304c\:7121\:3044 / \:30b9\:30e9\:30a4\:30c9\:304c\:52d5\:753b\:3088\:308a\:65b0\:3057\:3044\:3068\:304d\:306f\:4f5c\:308a\:76f4\:3059\:304b\:3092\:805e\:304f\:3002PrivacyLevel 0.5 \:4ee5\:4e0a\:306e\:767a\:8868\:3068\:3001\:975e\:516c\:958b (Private) \:3068\:5ba3\:8a00\:3057\:305f\:30ce\:30fc\:30c8\:306f\:4e0a\:3052\:306a\:3044\:3002\:4e0a\:3052\:308b\:524d\:306b\:5fc5\:305a\:78ba\:8a8d\:3059\:308b\:3002\:521d\:56de\:306f OAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8\:306e\:767b\:9332 (SlideYouTubeClient) \:3068\:30d6\:30e9\:30a6\:30b6\:3067\:306e\:8a31\:53ef (SlideYouTubeAuthorize)\:3002opts: \"File\" / \"Title\" / \"Description\" / \"Tags\" / \"Privacy\" (\:65e2\:5b9a $SlideYouTubePrivacy = \"unlisted\") / \"Category\" / \"Language\" / \"MadeForKids\" / \"Chapters\" / \"Interactive\" / \"Force\" (\:540c\:3058\:30d5\:30a1\:30a4\:30eb\:3092\:524d\:306b\:4e0a\:3052\:3066\:3044\:3066\:3082\:4e0a\:3052\:308b) / \"Method\" (v1.67: Automatic | \"API\" | \"Browser\"\:3001\:65e2\:5b9a $SlideYouTubeMethod)\:3002\:623b\:308a\:5024 <|\"Status\" -> \"Uploaded\", \"VideoId\", \"URL\", \"Privacy\", ...|>\:3002\:4e0a\:3052\:305f\:8a18\:9332\:306f <\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>_youtube.json\:3002 v1.77: \:6307\:793a\:30bb\:30eb\:306b Host: \:3068 SlideURL: \:304c\:3042\:308c\:3070\:3001\:78ba\:8a8d\:306e\:7a93\:306b\:300c\:3055\:304f\:3089\:306b\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9 (720p)\:300d(\:7f6e\:304d\:5148\:306e\:540d\:524d) \:304c\:51fa\:3066\:3001720p \:7248\:3092 Sliden \:7528\:3068\:540c\:3058\:30d5\:30a9\:30eb\:30c0\:306b\:7f6e\:3051\:308b (SlideWebVideoUpload)\:3002 v1.67: Google \:306e\:9ad8\:5ea6\:306a\:4fdd\:8b77\:6a5f\:80fd\:306e\:30a2\:30ab\:30a6\:30f3\:30c8\:306f API \:3092\:8a31\:53ef\:3067\:304d\:306a\:3044 (\:30a8\:30e9\:30fc 400: policy_enforced) \:306e\:3067\:300c\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b\:300d= YouTube Studio \:3067\:4eba\:304c\:4e0a\:3052\:3001\:984c\:30fb\:8aac\:660e\:30fb\:30bf\:30b0\:3092\:7528\:610f\:3057\:3066\:4e0a\:3052\:305f URL \:3092\:8a18\:9332\:3059\:308b (\:623b\:308a\:5024 <|\"Status\" -> \"Browser\"|>)\:3002 v1.73: \:30ce\:30fc\:30c8\:30d6\:30c3\:30af (\:307e\:305f\:306f\:30c7\:30c3\:30ad) \:3068 \"Language\" -> \"en\" \:306a\:3069\:8a71\:3059\:8a00\:8a9e\:3068\:9055\:3046\:8a00\:8a9e\:3092\:6e21\:3059\:3068\:3001\:305d\:306e\:8a00\:8a9e\:306e\:7248 (<\:30c7\:30c3\:30ad>_narrated_en.mp4\:3001\:7121\:3051\:308c\:3070 SlideTalkVideo[nb, \"Language\" -> \"en\"] \:3067\:4f5c\:308b) \:3092\:4e0a\:3052\:308b\:3002\:984c\:306f\:6307\:793a\:30bb\:30eb\:306e EnglishTitle: (\:82f1\:8a9e\:306e\:3068\:304d) \:304b\:8a33\:3057\:305f\:984c\:3001\:8aac\:660e\:6b04\:306e\:96c6\:4f1a\:30fb\:8457\:8005\:3082\:8a33\:3001\:5143\:306e\:8a00\:8a9e\:306e\:52d5\:753b\:3092\:4e0a\:3052\:3066\:3044\:308c\:3070\:305d\:306e URL \:3092\:8aac\:660e\:6b04\:306b\:66f8\:304f\:3002YouTube \:306e\:8a00\:8a9e (defaultLanguage) \:3082\:305d\:306e\:8a00\:8a9e\:3002\"File\" \:3092\:6e21\:3057\:305f\:3068\:304d\:306e \"Language\" \:306f YouTube \:306e\:8a00\:8a9e\:3060\:3051\:3002";
 SlideYouTubeClient::usage = "SlideYouTubeClient[] \:306f YouTube \:3078\:306e\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:306b\:4f7f\:3046 OAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8 (Google Cloud \:306e\:300cOAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8 ID\:300d\:3001\:7a2e\:985e\:306f\:300c\:30c6\:30ec\:30d3\:3068\:5165\:529b\:304c\:9650\:3089\:308c\:305f\:30c7\:30d0\:30a4\:30b9\:300d) \:306e ID \:3068\:30b7\:30fc\:30af\:30ec\:30c3\:30c8\:3092\:5c0b\:306d\:3066\:3001NBAccess \:7ba1\:8f44\:306e SystemCredential \:306b\:4fdd\:5b58\:3059\:308b\:3002SlideYouTubeClient[id, secret] / SlideYouTubeClient[File[\:30c0\:30a6\:30f3\:30ed\:30fc\:30c9\:3057\:305f JSON]] \:3067\:76f4\:63a5\:3001SlideYouTubeClient[None] \:3067\:524a\:9664 (v1.59)\:3002";
 SlideYouTubeClientQ::usage = "SlideYouTubeClientQ[] \:306f YouTube \:306e OAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8\:304c\:767b\:9332\:3055\:308c\:3066\:3044\:308b\:304b (\:5024\:306f\:8fd4\:3055\:306a\:3044)\:3002";
 SlideYouTubeAuthorize::usage = "SlideYouTubeAuthorize[] \:306f YouTube \:3078\:306e\:6295\:7a3f\:3092\:8a31\:53ef\:3057\:3066\:3082\:3089\:3046 (\:30c6\:30ec\:30d3\:5411\:3051\:306e\:30c7\:30d0\:30a4\:30b9\:30b3\:30fc\:30c9\:3002\:30d6\:30e9\:30a6\:30b6\:3067\:8868\:793a\:3055\:308c\:305f\:30b3\:30fc\:30c9\:3092\:5165\:308c\:308b\:3002\:30b9\:30b3\:30fc\:30d7 https://www.googleapis.com/auth/youtube)\:3002\:30ea\:30d5\:30ec\:30c3\:30b7\:30e5\:30c8\:30fc\:30af\:30f3\:306f SystemCredential \:306b\:4fdd\:5b58\:3057\:3001\:4ee5\:5f8c\:306f\:805e\:304b\:306a\:3044 (v1.59)\:3002opts: \"MaxWait\" (\:79d2) / \"OpenBrowser\"\:3002";
 SlideYouTubeSignOut::usage = "SlideYouTubeSignOut[] \:306f\:4fdd\:5b58\:3057\:305f YouTube \:306e\:8a31\:53ef (\:30ea\:30d5\:30ec\:30c3\:30b7\:30e5\:30c8\:30fc\:30af\:30f3) \:3092\:6d88\:3059\:3002";
 $SlideYouTubeMethod::usage = "$SlideYouTubeMethod \:306f YouTube \:3078\:306e\:4e0a\:3052\:65b9 (v1.67)\:3002Automatic (\:65e2\:5b9a) = \:8a31\:53ef\:6e08\:307f\:306a\:3089 API\:3001\:307e\:3060\:306a\:3089\:78ba\:8a8d\:306e\:7a93\:3067\:300cGoogle \:3067\:8a31\:53ef\:3057\:3066\:4e0a\:3052\:308b\:300d\:304b\:300c\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b\:300d\:3092\:9078\:3076\:3002\"API\" = \:3044\:3064\:3082 API (\:30c7\:30d0\:30a4\:30b9\:30b3\:30fc\:30c9\:3067\:8a31\:53ef\:3057\:3066 Data API v3 \:3067\:4e0a\:3052\:308b)\:3002\"Browser\" = \:3044\:3064\:3082\:30d6\:30e9\:30a6\:30b6 (YouTube Studio) \:3067\:4e0a\:3052\:308b: \:984c\:30fb\:8aac\:660e (\:30c1\:30e3\:30d7\:30bf\:30fc)\:30fb\:30bf\:30b0\:3068\:52d5\:753b\:306e\:30d1\:30b9\:3092\:7a93\:306b\:4e26\:3079\:3066\:30b3\:30d4\:30fc\:3067\:304d\:3001\:4e0a\:3052\:305f\:52d5\:753b\:306e\:30ea\:30f3\:30af\:3092\:8cbc\:308b\:3068 <\:52d5\:753b>_youtube.json \:306b\:8a18\:9332\:3059\:308b\:3002Google \:306e\:9ad8\:5ea6\:306a\:4fdd\:8b77\:6a5f\:80fd (Advanced Protection) \:306b\:5165\:3063\:3066\:3044\:308b\:30a2\:30ab\:30a6\:30f3\:30c8\:306f\:81ea\:4f5c\:306e OAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8\:3092\:8a31\:53ef\:3067\:304d\:306a\:3044 (\:30a8\:30e9\:30fc 400: policy_enforced) \:306e\:3067 \"Browser\" \:306b\:3059\:308b\:3002";
+SlideWebVideo::usage = "SlideWebVideo[] / SlideWebVideo[nb | deck.nb | video.mp4, opts] \:306f YouTube \:306b\:4e0a\:3052\:308b\:8aad\:307f\:4e0a\:3052\:52d5\:753b <\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>.mp4 \:304b\:3089\:3001web \:30b5\:30fc\:30d0\:306b\:7f6e\:3044\:3066 VRChat \:306e\:52d5\:753b\:30d7\:30ec\:30a4\:30e4\:30fc (iwaSync3 \:306a\:3069) \:3067\:898b\:308b\:305f\:3081\:306e 720p \:7248 <\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>_720p.mp4 \:3092\:4f5c\:308b (v1.77)\:3002H.264 + AAC\:3001\:7d22\:5f15\:3092\:5148\:982d\:306b\:7f6e\:304f (faststart)\:30015 \:79d2\:3054\:3068\:306e\:30ad\:30fc\:30d5\:30ec\:30fc\:30e0\:3001\:4e0a\:9650 $SlideWebVideoMaxBitRate\:3002\:5143\:306e\:52d5\:753b\:304c\:540c\:3058\:306a\:3089\:4f5c\:308a\:76f4\:3055\:306a\:3044 (\:8a18\:9332\:306f\:96a3\:306e _720p.json)\:3002opts: \"File\" (\:5143\:306e\:52d5\:753b) / \"Language\" / \"Output\" / \"Force\"\:3002\:623b\:308a\:5024 <|\"Status\" -> \"Done\" | \"Current\", \"File\", \"Source\", \"Bytes\", \"Seconds\"|>\:3002";
+SlideWebVideoUpload::usage = "SlideWebVideoUpload[] / SlideWebVideoUpload[nb | deck.nb | video.mp4, opts] \:306f\:8aad\:307f\:4e0a\:3052\:52d5\:753b\:306e 720p \:7248 (SlideWebVideo\:3002\:7121\:3051\:308c\:3070\:4f5c\:308b) \:3092\:3001Sliden \:7528\:306e mp4 \:3068\:540c\:3058\:30d5\:30a9\:30eb\:30c0 (\:6307\:793a\:30bb\:30eb\:306e Host:) \:306b sftp \:3067\:7f6e\:304f (v1.77\:3002\:767a\:8868\:30d1\:30ec\:30c3\:30c8\:306e\:300cYouTube\:300d\:306e\:7a93\:306e\:300c\:3055\:304f\:3089\:306b\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:300d\:3082\:540c\:3058)\:3002\:540d\:524d\:306f SlideURL: \:306e\:540d\:524d + _narrated_<\:8a00\:8a9e>_720p (.../38.mp4 -> .../38_narrated_ja_720p.mp4) \:3067\:3001Sliden \:7528\:306e mp4 \:306b\:306f\:4e0a\:66f8\:304d\:3057\:306a\:3044\:3002URL \:306f\:30af\:30ea\:30c3\:30d7\:30dc\:30fc\:30c9\:306b\:5165\:308b\:3002PrivacyLevel 0.5 \:4ee5\:4e0a\:306e\:767a\:8868\:3068\:3001\:975e\:516c\:958b (Private) \:3068\:5ba3\:8a00\:3057\:305f\:30ce\:30fc\:30c8\:306f\:7f6e\:304b\:306a\:3044\:3002opts: \"File\" / \"Language\" / \"URL\" (\:898b\:308b URL) / \"UploadURL\" (sftp \:306e\:30d5\:30a9\:30eb\:30c0) / \"Force\" / \"Interactive\" (Automatic = \:30d5\:30ed\:30f3\:30c8\:30a8\:30f3\:30c9\:304c\:3042\:308c\:3070\:7f6e\:304f\:524d\:306b\:78ba\:304b\:3081\:308b) / \"Method\" / \"Password\" / \"User\" / \"Verify\" (SlideDeckUpload \:3068\:540c\:3058)\:3002\:623b\:308a\:5024 <|\"Status\" -> \"Uploaded\" | \"Unchanged\", \"URL\", \"File\", \"Bytes\", \"Verified\", ...|>\:3002";
+$SlideWebVideoHeight::usage = "$SlideWebVideoHeight \:306f web \:30b5\:30fc\:30d0\:306b\:7f6e\:304f\:52d5\:753b\:306e\:9ad8\:3055 (\:65e2\:5b9a 720\:3002\:5143\:306e\:52d5\:753b\:3088\:308a\:5927\:304d\:304f\:306f\:3057\:306a\:3044)\:3002";
+$SlideWebVideoMaxBitRate::usage = "$SlideWebVideoMaxBitRate \:306f web \:30b5\:30fc\:30d0\:306b\:7f6e\:304f\:52d5\:753b\:306e\:6620\:50cf\:306e\:30d3\:30c3\:30c8\:30ec\:30fc\:30c8\:306e\:4e0a\:9650 (kbit/s\:3001\:65e2\:5b9a 2500)\:3002\:898b\:308b\:4eba\:3054\:3068\:306b\:30b5\:30fc\:30d0\:304b\:3089\:53d6\:308b\:306e\:3067\:3001\:4eba\:6570\:304c\:591a\:3044\:3068\:304d\:306f\:5c0f\:3055\:304f\:3059\:308b\:3002";
 $SlideYouTubePrivacy::usage = "$SlideYouTubePrivacy \:306f YouTube \:3078\:4e0a\:3052\:308b\:3068\:304d\:306e\:516c\:958b\:7bc4\:56f2 (\:65e2\:5b9a \"unlisted\" = \:9650\:5b9a\:516c\:958b\:3002\"private\" | \"public\" \:3082\:53ef)\:3002";
 $SlideYouTubeCategory::usage = "$SlideYouTubeCategory \:306f YouTube \:306e\:30ab\:30c6\:30b4\:30ea ID (\:65e2\:5b9a \"27\" = \:6559\:80b2)\:3002";
 $SlideYouTubeHTTPHandler::usage = "$SlideYouTubeHTTPHandler \:306f YouTube / Google OAuth \:3078\:306e HTTP \:306e\:5dee\:3057\:8fbc\:307f\:53e3 (\:30c6\:30b9\:30c8\:7528\:3001\:65e2\:5b9a None)\:3002\:8981\:6c42 <|Method, URL, Headers, Body, TimeConstraint|> \:3092\:53d7\:3051\:3066 <|StatusCode, Headers, BodyBytes|> \:3092\:8fd4\:3059\:95a2\:6570\:3002";
@@ -2924,7 +2928,17 @@ iSWHoldFE[expr_] := WithCleanup[
   expr,
   $iSWFEHold = Max[0, $iSWFEHold - 1]];
 iSWFEHeldQ[] := $iSWFEHold > 0 && AbsoluteTime[] - $iSWFEHoldSince < 3600.;
-SourceVault`$SourceVaultRealtimeHoldFE := SlideWorkflow`Private`iSWFEHeldQ[];
+(* ---- FE \:3078\:66f8\:3044\:3066\:3044\:308b\:9014\:4e2d\:306b\:5272\:308a\:8fbc\:3093\:3060\:56de\:3082 FE \:306b\:89e6\:3089\:306a\:3044 (2026-12-16) ----
+   strixhalo128 \:3067 1 \:65e5\:306b 2 \:56de FE \:304c\:6b62\:307e\:3063\:305f (14:48 \:518d\:751f\:4e2d\:306b claudecode \:30d1\:30ec\:30c3\:30c8\:306e\:30dc\:30bf\:30f3 \:2192 PlayTick\:300114:54 \:518d\:751f\:306e 15 \:79d2\:5f8c\:306b
+   \:300c\:65b0\:898f\:30ce\:30fc\:30c8\:300d\:2192 RecTick \:306e Notebooks[])\:30022 \:4ef6\:76ee\:3067\:8aad\:3093\:3060\:30ab\:30fc\:30cd\:30eb\:306e\:30b9\:30bf\:30c3\:30af: FE \:3078\:5927\:304d\:306a\:5f0f (Dynamic \:306e\:7d50\:679c\:306a\:3069) \:3092\:66f8\:3044\:3066\:3044\:308b\:9014\:4e2d\:3067
+   \:30ea\:30f3\:30af\:306e\:30d0\:30c3\:30d5\:30a1\:304c\:4e00\:676f\:306b\:306a\:308b\:3068\:3001MLPut... \:306e\:5f85\:3061\:306e\:9593\:306b ScheduledTask \:304c\:8d70\:308b (MLCallYieldFunction)\:3002\:305d\:3053\:304b\:3089 FE \:3092\:547c\:3076\:3068\:3001
+   \:30ab\:30fc\:30cd\:30eb\:306f\:8fd4\:4e8b\:3092\:5f85\:3061\:3001FE \:306f\:66f8\:304d\:304b\:3051\:306e\:5f0f\:306e\:6b8b\:308a\:3092\:5f85\:3064\:306e\:3067\:3001\:3069\:3061\:3089\:3082\:9032\:307e\:306a\:3044\:3002TimeConstrained \:3067\:3082\:5207\:308c\:306a\:3044\:3002
+   \:4e0a\:306e\:65d7 (\:30dc\:30bf\:30f3\:306e\:51e6\:7406\:4e2d) \:3067\:306f\:5b88\:308c\:306a\:3044: Dynamic \:306e\:66f8\:304d\:8fbc\:307f\:306f\:30dc\:30bf\:30f3\:306e\:5916\:3067\:3082\:8d77\:3053\:308a\:3001claudecode \:306e\:30dc\:30bf\:30f3\:306f\:3053\:306e\:65d7\:3092\:7acb\:3066\:306a\:3044\:3002
+   \:5272\:308a\:8fbc\:307e\:308c\:305f\:5074\:306e\:8a55\:4fa1\:306f Stack[] \:306b\:898b\:3048\:308b\:306e\:3067\:3001\:5916\:5074\:304c CallFrontEnd \:306e\:9014\:4e2d\:306a\:3089\:3001\:88cf\:306e\:51e6\:7406\:306f\:305d\:306e\:56de\:3092\:98db\:3070\:3059\:3002
+   \:518d\:73fe: test codes/fe_write_interrupt_test.wls (FE \:304c\:81ea\:5206\:306e\:30ab\:30fc\:30cd\:30eb\:3092\:8d77\:52d5\:3059\:308b\:5f62\:3002\:5224\:5b9a\:306a\:3057\:306f\:6bce\:56de\:6b62\:307e\:308b) *)
+iSWFETalkingQ[] := IntersectingQ[Stack[], {MathLink`CallFrontEnd, MathLink`CallFrontEndHeld}];
+iSWTickBlockedQ[] := iSWFEHeldQ[] || iSWFETalkingQ[];
+SourceVault`$SourceVaultRealtimeHoldFE := SlideWorkflow`Private`iSWTickBlockedQ[];
 
 (* ---- \:72b6\:614b\:884c\:306f\:300c\:672a\:4fdd\:5b58\:300d\:306b\:6570\:3048\:306a\:3044 (v1.50) ----
    \:72b6\:614b\:884c (WindowStatusArea) \:306f\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:306e\:30aa\:30d7\:30b7\:30e7\:30f3\:306a\:306e\:3067\:3001\:66f8\:304f\:3060\:3051\:3067 ModifiedInMemory \:304c
@@ -2960,8 +2974,11 @@ iSWNonContentDo[nb_, expr_] := Module[{b, a, r},
     $iSWStatusOnlyMT[nb] = a[[2]],
     $iSWStatusOnlyMT = KeyDrop[$iSWStatusOnlyMT, {nb}]];
   r];
-iSWStatusClearLater[nb_] := Quiet[SessionSubmit[ScheduledTask[
-  If[! iSWFEHeldQ[], iSWTraced["StatusClear", Quiet[iSWStatusSet[nb, ""]]]], {4}]]];
+(* 1 \:56de\:304d\:308a\:306e\:30bf\:30b9\:30af\:306a\:306e\:3067\:3001\:98db\:3070\:3057\:305f\:56de\:306f 1 \:79d2\:5f8c\:306b\:3084\:308a\:76f4\:3059 (2026-12-16\:3002\:305d\:308c\:307e\:3067\:306f\:98db\:3070\:3059\:3068\:72b6\:614b\:884c\:304c\:6b8b\:3063\:305f) *)
+iSWStatusClearLater[nb_] := iSWStatusClearLater[nb, 4, 30];
+iSWStatusClearLater[nb_, delay_, tries_] := Quiet[SessionSubmit[ScheduledTask[
+  If[! iSWTickBlockedQ[], iSWTraced["StatusClear", Quiet[iSWStatusSet[nb, ""]]],
+    If[tries > 0, iSWStatusClearLater[nb, 1, tries - 1]]], {delay}]]];
 
 iSWNotebook[] := Module[{nb = Quiet[InputNotebook[]]},
   If[Head[nb] === NotebookObject, nb,
@@ -8500,7 +8517,7 @@ iSWPlayStopTask[] := Module[{t = $iSWPlayState["Task"]},
 
 iSWPlayStartTask[] := (iSWPlayStopTask[];
   $iSWPlayState["Task"] =
-    Quiet[SessionSubmit[ScheduledTask[If[! iSWFEHeldQ[], iSWTraced["PlayTick", iSWPlayTick[]]], $SlideVoiceTick]]]);
+    Quiet[SessionSubmit[ScheduledTask[If[! iSWTickBlockedQ[], iSWTraced["PlayTick", iSWPlayTick[]]], $SlideVoiceTick]]]);
 
 iSWPlaySetLabel[s_String] := ($iSWPlayLabel = s);
 
@@ -9360,6 +9377,9 @@ iSWDeckAskHandler[req_Association] := Module[{r},
   If[r =!= "Deferred", Quiet[iSWRecAnswer[ToString[Lookup[req, "id", ""]], r]]];
   r];
 
+(* 2026-12-16: FE \:3078\:306e\:66f8\:304d\:8fbc\:307f\:306b\:5272\:308a\:8fbc\:3093\:3060 (iSWFETalkingQ) \:306a\:3089\:3001\:7b54\:3048\:306f\:6368\:3066\:305a\:306b 0.5 \:79d2\:5f8c\:3078\:56de\:3059\:3002
+   \:5143\:306e\:53d7\:3051\:53e3 ($iSWPrevAskHandler) \:304c FE \:3092\:547c\:3076\:3068\:3001\:30ab\:30fc\:30cd\:30eb\:3068 FE \:304c\:4e92\:3044\:3092\:5f85\:3063\:3066\:6b62\:307e\:308b\:305f\:3081 *)
+iSWDeckAskTimeout[id_String, req_] /; iSWFETalkingQ[] := (Quiet[SessionSubmit[ScheduledTask[iSWDeckAskTimeout[id, req], {0.5}]]]; Null);
 iSWDeckAskTimeout[id_String, req_] := If[KeyExistsQ[$iSWAskBusy, id],
   $iSWAskBusy = KeyDrop[$iSWAskBusy, id];
   With[{r = Replace[iSWAskFallback[req], Except[_Association] -> <|"status" -> "notfound"|>]},
@@ -10301,7 +10321,7 @@ SlideRemoteStart[OptionsPattern[]] := Module[{map, tick, now},
   Scan[iSWRemotePressedQ, Keys[map]];   (* \:6e9c\:307e\:3063\:3066\:3044\:305f\:62bc\:4e0b\:3092\:6368\:3066\:3066\:304b\:3089\:898b\:5f35\:308b *)
   $iSWRemoteLastFire = Association[# -> now & /@ Keys[map]];
   $iSWRemoteLastSync = now;
-  $iSWRemoteTask = Quiet[SessionSubmit[ScheduledTask[If[! iSWFEHeldQ[], iSWTraced["RemoteTick", iSWRemoteTick[]]], tick]]];
+  $iSWRemoteTask = Quiet[SessionSubmit[ScheduledTask[If[! iSWTickBlockedQ[], iSWTraced["RemoteTick", iSWRemoteTick[]]], tick]]];
   If[Head[$iSWRemoteTask] =!= TaskObject,
     $iSWRemoteTask = None;
     Return[Failure["SlideRemoteTaskFailed",
@@ -10905,7 +10925,7 @@ iSWVideoJobTick[] := Module[{job = $iSWVideoJob, r, nb},
 iSWVideoJobWatch[job_Association] := (
   $iSWVideoJob = job;
   If[Head[$iSWVideoJobTask] === TaskObject, Quiet[TaskRemove[$iSWVideoJobTask]]];
-  $iSWVideoJobTask = Quiet[SessionSubmit[ScheduledTask[If[! iSWFEHeldQ[], iSWVideoJobTick[]], 2]]]);
+  $iSWVideoJobTask = Quiet[SessionSubmit[ScheduledTask[If[! iSWTickBlockedQ[], iSWVideoJobTick[]], 2]]]);
 
 (* gpt-live-1: \:539f\:7a3f\:3092\:8aad\:307f\:4e0a\:3052\:306a\:304c\:3089 1 \:679a\:305a\:3064\:9332\:308b\:3002\:9332\:308c\:3066\:3044\:306a\:3044\:6700\:521d\:306e\:679a\:304b\:3089 *)
 iSWVideoRecordStart[nb_NotebookObject, spec_Association] := Module[{need, res},
@@ -11718,7 +11738,7 @@ SlideYouTubeUpload[opts : OptionsPattern[]] := With[{nb = iSWResolveTargetNb[]},
 SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] := Module[
   {interactive, nb = None, deck = None, file, tl, res, cur, meta, pl, title, desc, tags, privacy, category, lang,
    size, fdate, prev, token, metadata, video, id, url, status, entry, method, choice, edition = None, langOpt, extra = {},
-   vlang = None, vbase = None},
+   vlang = None, vbase = None, web = None, webChoice = {}},
   interactive = Replace[OptionValue["Interactive"], Automatic -> True];
   (* v1.73: "File" \:3092\:6e21\:3055\:306a\:3051\:308c\:3070\:3001\:52d5\:753b\:306e\:8a00\:8a9e vlang ("Language"\:3001\:6307\:5b9a\:306a\:3057 = \:8a71\:3059\:8a00\:8a9e) \:306e <\:30c7\:30c3\:30ad>_narrated_<vlang>.mp4\:3002
      \:8a00\:8a9e\:306e\:7121\:3044\:53e4\:3044\:540d\:524d (<\:30c7\:30c3\:30ad>_narrated.mp4) \:306f\:5148\:306b\:305d\:306e\:8a00\:8a9e\:306e\:540d\:524d\:3078\:79fb\:3059\:3002
@@ -11812,6 +11832,9 @@ SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] :
   If[StringQ[lang], lang = Replace[iSWTalkLangCode[lang], Except[_String] -> lang]];
   size = FileByteCount[file];
   fdate = DateString[FileDate[file], "ISODateTime"];
+  (* v1.77: 720p \:7248\:3092 Sliden \:7528\:3068\:540c\:3058\:30d5\:30a9\:30eb\:30c0\:306b\:7f6e\:304f\:30dc\:30bf\:30f3\:3002\:6307\:793a\:30bb\:30eb\:306b Host: \:3068 SlideURL: \:304c\:3042\:308b\:3068\:304d\:3060\:3051\:51fa\:3059 *)
+  If[interactive, web = iSWWebVideoTarget[meta, file]];
+  If[AssociationQ[web], webChoice = {iSWWebVideoButton[web] -> "Web"}];
   (* \:540c\:3058\:30d5\:30a1\:30a4\:30eb\:3092\:524d\:306b\:4e0a\:3052\:3066\:3044\:308c\:3070\:77e5\:3089\:305b\:308b *)
   iSWTrace["YT meta ok"];
   prev = SelectFirst[Reverse[iSWYTHistory[file]], Lookup[#, "Bytes", -1] === size && Lookup[#, "FileDate", ""] === fdate &, None];
@@ -11821,8 +11844,10 @@ SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] :
         Join[{iSL["\:3082\:3046\:4e00\:5ea6\:4e0a\:3052\:308b", "Upload again"] -> "Again"},
           (* v1.67: \:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:305f\:52d5\:753b\:306f Studio \:3067\:984c\:30fb\:8aac\:660e\:3092\:8cbc\:308a\:76f4\:305b\:308b (\:8cbc\:308a\:5fd8\:308c: 2026-11-08) *)
           If[Lookup[prev, "Method", "API"] === "Browser", {iSL["\:984c\:30fb\:8aac\:660e\:3092\:8cbc\:308a\:76f4\:3059", "Fix the title and description"] -> "Fix"}, {}],
+          webChoice,
           {iSL["\:524d\:306e\:52d5\:753b\:3092\:958b\:304f", "Open the earlier one"] -> "Open", iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"}]],
       "Again", Null,
+      "Web", Return[iSWWebVideoPut[nb, file, web, interactive]],
       "Fix", Return[iSWYTBrowserUpload[nb, file, title, desc, tags, privacy, category, size, fdate, prev["VideoId"]]],
       "Open", Quiet[SystemOpen[prev["URL"]]]; Return[<|"Status" -> "AlreadyUploaded", "URL" -> prev["URL"], "VideoId" -> prev["VideoId"]|>],
       _, Return[Failure["Cancelled", <||>]]]];
@@ -11847,13 +11872,15 @@ SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] :
             "private", iSL["\:975e\:516c\:958b", "Private"], _, iSL["\:516c\:958b", "Public"]]},
           {iSL["\:9577\:3055", "Length"], If[NumericQ[Lookup[tl, "Duration", None]], iSWClock[tl["Duration"]], "?"]},
           {iSL["\:5927\:304d\:3055", "Size"], ToString[Round[size/2.^20, 0.1]] <> " MB"},
-          {iSL["\:30d5\:30a1\:30a4\:30eb", "File"], file}}, Alignment -> Left, Spacings -> {1.5, 0.6}],
+          {iSL["\:30d5\:30a1\:30a4\:30eb", "File"], file},
+          If[AssociationQ[web], {web["Label"], iSL[ToString[iSWWebVideoHeight[]] <> "p \:7248\:3092\:7f6e\:304f\:5834\:6240 (VRChat \:306e\:52d5\:753b\:30d7\:30ec\:30a4\:30e4\:30fc\:7528): ",
+            "The " <> ToString[iSWWebVideoHeight[]] <> "p version goes to (for VRChat video players): "] <> web["URL"]}, Nothing]}, Alignment -> Left, Spacings -> {1.5, 0.6}],
         If[method === Automatic,
           Pane[Style[iSL["\:3053\:306e PC \:3067\:306f\:307e\:3060 YouTube \:3078\:306e\:6295\:7a3f\:3092\:8a31\:53ef\:3057\:3066\:3044\:307e\:305b\:3093\:3002\:300cGoogle \:3067\:8a31\:53ef\:3057\:3066\:4e0a\:3052\:308b\:300d\:306f\:30d6\:30e9\:30a6\:30b6\:3067\:30b3\:30fc\:30c9\:3092\:5165\:308c\:3066\:8a31\:53ef\:3057\:307e\:3059\:3002Google \:306e\:9ad8\:5ea6\:306a\:4fdd\:8b77\:6a5f\:80fd (Advanced Protection) \:306b\:5165\:3063\:3066\:3044\:308b\:30a2\:30ab\:30a6\:30f3\:30c8\:306f\:8a31\:53ef\:3067\:304d\:306a\:3044 (\:30a8\:30e9\:30fc 400: policy_enforced) \:306e\:3067\:3001\:300c\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b\:300d(YouTube Studio) \:3092\:9078\:3093\:3067\:304f\:3060\:3055\:3044\:3002",
             "Posting to YouTube is not allowed on this PC yet. \"Allow with Google, then upload\" asks for a code in the browser. Accounts in Google's Advanced Protection cannot allow it (Error 400: policy_enforced): choose \"Upload in the browser\" (YouTube Studio)."],
             9, GrayLevel[0.35]], 460],
           Nothing]}, Spacings -> 1],
-      Which[
+      Join[Most[#], webChoice, {Last[#]}] & @ Which[
         method === "Browser",
           {iSL["\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b", "Upload in the browser"] -> "Browser", iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"},
         method === "API",
@@ -11862,6 +11889,7 @@ SlideYouTubeUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] :
           {iSL["Google \:3067\:8a31\:53ef\:3057\:3066\:4e0a\:3052\:308b", "Allow with Google, then upload"] -> "API", iSL["\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b", "Upload in the browser"] -> "Browser",
            iSL["\:3084\:3081\:308b", "Cancel"] -> "Cancel"}],
       WindowTitle -> "YouTube"];
+    If[choice === "Web", Return[iSWWebVideoPut[nb, file, web, interactive]]];
     If[! MemberQ[{"API", "Browser"}, choice], Return[Failure["Cancelled", <||>]]];
     method = choice];
   If[method === "Browser",
@@ -12117,6 +12145,232 @@ iSWYTOfferBrowserQ[f_] := TrueQ[iSWChoose[
     Spacings -> 1],
   {iSL["\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b", "Upload in the browser"] -> True, iSL["\:3084\:3081\:308b", "Cancel"] -> False}, WindowTitle -> "YouTube"]];
 
+(* ===================== v1.77: \:8aad\:307f\:4e0a\:3052\:52d5\:753b\:306e 720p \:7248\:3092 web \:30b5\:30fc\:30d0\:3078 (VRChat \:306e\:52d5\:753b\:30d7\:30ec\:30a4\:30e4\:30fc\:7528) =====================
+   YouTube \:306b\:4e0a\:3052\:308b <\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>.mp4 \:304b\:3089 720p \:306e <\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>_720p.mp4 \:3092\:4f5c\:308a\:3001Sliden \:7528\:306e mp4 \:3068
+   \:540c\:3058\:30d5\:30a9\:30eb\:30c0 (\:6307\:793a\:30bb\:30eb\:306e Host:) \:306b sftp \:3067\:7f6e\:304f\:3002iwaSync3 \:306a\:3069\:306e Video \:306e\:30d7\:30ec\:30a4\:30e4\:30fc\:306b URL \:3092\:8cbc\:3063\:3066\:898b\:308b\:3002
+   - Sliden \:7528\:306e <deck>.mp4 (1 \:79d2 1 \:679a) \:306f\:305d\:306e\:307e\:307e\:3002\:7f6e\:304f\:540d\:524d\:306f SlideURL: \:306e\:540d\:524d + _narrated_<\:8a00\:8a9e>_720p
+     (.../38.mp4 -> .../38_narrated_ja_720p.mp4) \:306a\:306e\:3067\:3001Sliden \:7528\:306e\:30d5\:30a1\:30a4\:30eb\:306b\:306f\:91cd\:306a\:3089\:306a\:3044
+   - \:7d22\:5f15 (moov) \:3092\:5148\:982d\:306b\:7f6e\:304f (+faststart)\:3002\:672b\:5c3e\:3060\:3068\:5168\:4f53\:3092\:53d6\:308a\:7d42\:3048\:308b\:307e\:3067\:518d\:751f\:3067\:304d\:305a\:3001iwaSync3 \:306f 10 \:79d2\:3067\:6642\:9593\:5207\:308c\:306b\:306a\:308b
+   - 5 \:79d2\:3054\:3068\:306b\:30ad\:30fc\:30d5\:30ec\:30fc\:30e0\:3092\:7f6e\:304f (\:9014\:4e2d\:304b\:3089\:5165\:3063\:305f\:4eba\:306e\:982d\:51fa\:3057\:306e\:305f\:3081\:3002\:9759\:6b62\:753b\:306e\:7d9a\:304f\:52d5\:753b\:306a\:306e\:3067 2 \:79d2\:3054\:3068\:3060\:3068\:5143\:306e 1080p \:3088\:308a\:5927\:304d\:304f\:306a\:308b)\:3002
+     \:8996\:8074\:8005\:3054\:3068\:306b\:30b5\:30fc\:30d0\:304b\:3089\:53d6\:308b\:306e\:3067\:3001\:30d3\:30c3\:30c8\:30ec\:30fc\:30c8\:306b\:4e0a\:9650\:3092\:4ed8\:3051\:308b
+   - \:96a3\:306b\:8a18\:9332 <\:30c7\:30c3\:30ad>_narrated_<\:8a00\:8a9e>_720p.json (\:5143\:306e\:52d5\:753b\:306e\:5927\:304d\:3055\:3068\:65e5\:6642\:3001\:4e0a\:3052\:305f URL)\:3002\:5143\:306e\:52d5\:753b\:304c\:540c\:3058\:306a\:3089\:4f5c\:308a\:76f4\:3055\:306a\:3044 *)
+If[! ValueQ[$SlideWebVideoHeight], $SlideWebVideoHeight = 720];
+If[! ValueQ[$SlideWebVideoMaxBitRate], $SlideWebVideoMaxBitRate = 2500];   (* kbit/s *)
+
+iSWWebVideoHeight[] := If[IntegerQ[$SlideWebVideoHeight] && $SlideWebVideoHeight >= 144, 2 Quotient[$SlideWebVideoHeight, 2], 720];
+iSWWebVideoRate[] := If[NumericQ[$SlideWebVideoMaxBitRate] && $SlideWebVideoMaxBitRate >= 100, Round[$SlideWebVideoMaxBitRate], 2500];
+iSWWebVideoTag[] := "_" <> ToString[iSWWebVideoHeight[]] <> "p";
+iSWWebVideoFile[mp4_String] := FileNameJoin[{DirectoryName[mp4], FileBaseName[mp4] <> iSWWebVideoTag[] <> ".mp4"}];
+iSWWebVideoRecordFile[web_String] := FileNameJoin[{DirectoryName[web], FileBaseName[web] <> ".json"}];
+iSWWebVideoRecord[web_String] := Replace[iSWReadJSON[iSWWebVideoRecordFile[web]], Except[_Association] -> <||>];
+(* \:5143\:306e\:52d5\:753b\:3068\:4f5c\:308a\:65b9\:3002\:3053\:308c\:304c\:8a18\:9332\:3068\:540c\:3058\:306a\:3089 720p \:7248\:306f\:4f5c\:308a\:76f4\:3055\:306a\:3044 *)
+iSWWebVideoKey[file_String] := <|"Source" -> FileNameTake[file], "SourceBytes" -> FileByteCount[file],
+  "SourceDate" -> DateString[FileDate[file], "ISODateTime"], "Height" -> iSWWebVideoHeight[], "MaxBitRate" -> iSWWebVideoRate[]|>;
+
+(* \:7a93\:3068\:30dc\:30bf\:30f3\:306b\:51fa\:3059\:7f6e\:304d\:5148\:306e\:547c\:3073\:540d *)
+iSWWebHostLabel[host_String] := If[StringEndsQ[ToLowerCase[host], "sakura.ne.jp"], iSL["\:3055\:304f\:3089", "Sakura"], host];
+iSWWebHostLabel[_] := iSL["web \:30b5\:30fc\:30d0", "the web server"];
+iSWWebVideoButton[target_Association] := iSL[
+  target["Label"] <> "\:306b\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9 (" <> ToString[iSWWebVideoHeight[]] <> "p)",
+  "Upload to " <> target["Label"] <> " (" <> ToString[iSWWebVideoHeight[]] <> "p)"];
+
+(* \:5143\:306e\:52d5\:753b: "File" > \:30c7\:30c3\:30ad\:306e\:8aad\:307f\:4e0a\:3052\:52d5\:753b (\:8a00\:8a9e\:3064\:304d) > mp4 \:306e\:30d1\:30b9\:305d\:306e\:3082\:306e *)
+iSWWebVideoSource[src_, fileOpt_, langOpt_] := Module[{file},
+  file = Which[
+    StringQ[fileOpt], fileOpt,
+    Head[src] === NotebookObject,
+      Quiet[iSWVideoMigrateLegacy[src]]; iSWVideoOutput[src, iSWVideoLangOf[src, langOpt]],
+    StringQ[src] && ToLowerCase[FileExtension[src]] === "nb",
+      Quiet[iSWVideoMigrateLegacy[src]]; iSWVideoOutputOfDeck[src, iSWVideoLangOf[src, langOpt]],
+    True, src];
+  If[StringQ[file] && FileExistsQ[file], ExpandFileName[file],
+    iSWVideoFail["SlideWebVideoNoVideo",
+      "\:5143\:306e\:52d5\:753b\:304c\:3042\:308a\:307e\:305b\:3093: " <> ToString[file] <> "\n\:767a\:8868\:30d1\:30ec\:30c3\:30c8\:306e\:300c\:52d5\:753b\:4f5c\:6210\:300d\:3067\:8aad\:307f\:4e0a\:3052\:52d5\:753b\:3092\:4f5c\:3063\:3066\:304b\:3089\:3001\:3082\:3046\:4e00\:5ea6\:5b9f\:884c\:3057\:3066\:304f\:3060\:3055\:3044\:3002",
+      "The source video does not exist: " <> ToString[file] <> "\nMake the narrated video first (Video in the talk palette), then try again.",
+      <|"File" -> file|>]]];
+
+(* \:7f6e\:304d\:5148: <|"UploadURL" (sftp \:306e\:30d5\:30a9\:30eb\:30c0), "URL" (\:898b\:308b URL), "Label"|> \:304b Failure *)
+iSWWebVideoTarget[meta_Association, file_String, urlOpt_ : Automatic, uploadOpt_ : Automatic] := Module[
+  {up, surl, p, dir, url, tail, used},
+  up = Replace[uploadOpt, Automatic :> Lookup[meta, "UploadURL", ""]];
+  If[! StringQ[up] || StringTrim[up] === "", Return[iSWUploadURLMissingFailure[]]];
+  p = iSWUploadParseURL[up];
+  If[! AssociationQ[p], Return[iSWUploadURLInvalidFailure[up]]];
+  (* Host: \:304c\:30d5\:30a1\:30a4\:30eb (.../38.mp4) \:307e\:3067\:66f8\:3044\:3066\:3042\:308c\:3070\:3001\:305d\:306e\:30d5\:30a9\:30eb\:30c0\:3002\:305d\:306e\:307e\:307e\:6e21\:3059\:3068 Sliden \:7528\:306e mp4 \:306b\:4e0a\:66f8\:304d\:3059\:308b *)
+  dir = If[TrueQ[p["IsFile"]], StringReplace[p["Path"], RegularExpression["/[^/]*$"] -> ""], p["Path"]];
+  dir = StringReplace[dir, RegularExpression["/+$"] -> ""] <> "/";
+  surl = StringReplace[StringTrim[ToString[Lookup[meta, "SlideURL", ""]]], RegularExpression["[?#].*$"] -> ""];
+  If[! StringQ[urlOpt] && ! StringMatchQ[surl, RegularExpression["(?i)https?://[^/]+/(?:.*/)?[^/]+\\.mp4"]],
+    Return[iSWVideoFail["SlideWebVideoURLMissing",
+        "\:898b\:308b URL \:304c\:6c7a\:307e\:308a\:307e\:305b\:3093\:3002\:30c7\:30c3\:30ad\:5148\:982d\:306e\:6307\:793a\:30bb\:30eb\:306b  SlideURL: https://.../38.mp4  \:306e\:884c\:3092\:66f8\:304f\:304b\:3001\"URL\" -> \"https://.../xxx.mp4\" \:3092\:6e21\:3057\:3066\:304f\:3060\:3055\:3044\:3002",
+        "The public URL is unknown. Write a line  SlideURL: https://.../38.mp4  in the directive cell, or pass \"URL\" -> \"https://.../xxx.mp4\"."]]];
+  tail = First[StringCases[FileBaseName[file], RegularExpression["_narrated_[A-Za-z0-9-]+$"]], ""];
+  url = If[StringQ[urlOpt], StringTrim[urlOpt],
+    StringReplace[surl, RegularExpression["(?i)\\.mp4$"] -> ""] <> tail <> iSWWebVideoTag[] <> ".mp4"];
+  If[! StringMatchQ[url, RegularExpression["(?i)https?://[^/]+/.*[^/]"]],
+    Return[iSWVideoFail["SlideWebVideoURLInvalid", "\:898b\:308b URL \:306f https://.../xxx.mp4 \:306e\:5f62\:306b\:3057\:3066\:304f\:3060\:3055\:3044: " <> url,
+      "The public URL must look like https://.../xxx.mp4: " <> url, <|"URL" -> url|>]]];
+  used = ToLowerCase[iSWURLFileName[#]] & /@ Select[{surl, ToString[Lookup[meta, "MultiLangURL", ""]]}, StringTrim[#] =!= "" &];
+  If[MemberQ[used, ToLowerCase[iSWURLFileName[url]]],
+    Return[iSWVideoFail["SlideWebVideoURLClash", "Sliden \:7528\:306e mp4 \:3068\:540c\:3058\:540d\:524d\:306b\:306f\:7f6e\:3051\:307e\:305b\:3093: " <> url,
+      "This is the name of the Sliden mp4: " <> url, <|"URL" -> url|>]]];
+  <|"UploadURL" -> "sftp://" <> If[StringQ[p["User"]], p["User"] <> "@", ""] <> iSWUploadHostPort[p] <> dir,
+    "URL" -> url, "Label" -> iSWWebHostLabel[p["Host"]]|>];
+
+(* \:8ab0\:3067\:3082\:898b\:3089\:308c\:308b\:5834\:6240\:306b\:7f6e\:304f\:306e\:3067\:3001YouTube \:3068\:540c\:3058\:57fa\:6e96\:3067\:65ad\:308b (PrivacyLevel 0.5 \:4ee5\:4e0a\:30fb\:975e\:516c\:958b\:3068\:5ba3\:8a00\:3057\:305f\:30ce\:30fc\:30c8) *)
+iSWWebVideoRefusal[nb_, meta_Association] := With[{pl = Lookup[meta, "PrivacyLevel", None]}, Which[
+  NumericQ[pl] && pl >= 0.5,
+    iSWVideoFail["SlideWebVideoPrivate",
+      "\:3053\:306e\:767a\:8868\:306f PrivacyLevel " <> ToString[pl] <> " (0.5 \:4ee5\:4e0a) \:306a\:306e\:3067 web \:30b5\:30fc\:30d0\:3078\:306f\:7f6e\:304d\:307e\:305b\:3093\:3002URL \:3092\:77e5\:308b\:4eba\:306f\:8ab0\:3067\:3082\:898b\:3089\:308c\:307e\:3059\:3002",
+      "This talk has PrivacyLevel " <> ToString[pl] <> " (0.5 or more), so it is not uploaded. Anyone with the URL could watch it."],
+  Head[nb] === NotebookObject && Quiet[CurrentValue[nb, {TaggingRules, "SourceVault", "CloudPublishable"}]] === False,
+    iSWVideoFail["SlideWebVideoPrivate", "\:3053\:306e\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:306f\:975e\:516c\:958b (Private) \:3068\:5ba3\:8a00\:3055\:308c\:3066\:3044\:308b\:306e\:3067 web \:30b5\:30fc\:30d0\:3078\:306f\:7f6e\:304d\:307e\:305b\:3093\:3002",
+      "This notebook is declared Private, so it is not uploaded."],
+  True, None]];
+
+(* ---- 720p \:7248\:3092\:4f5c\:308b (ffmpeg \:306f iSWVideoComposePoll \:3067\:898b\:5f35\:308b) ---- *)
+iSWWebVideoStart[file_String, out_String, total_] := Module[{exe, tmp, in, tmpOut, prog, h, rate, proc},
+  exe = iSWFFmpegExe[];
+  If[! StringQ[exe],
+    Return[iSWVideoFail["SlideVideoNoFFmpeg",
+      "ffmpeg \:304c\:898b\:3064\:304b\:308a\:307e\:305b\:3093\:3002winget install Gyan.FFmpeg \:3067\:5165\:308c\:308b\:304b\:3001$SlideFFmpegPath \:306b\:30d1\:30b9\:3092\:8a2d\:5b9a\:3057\:3066\:304f\:3060\:3055\:3044\:3002",
+      "ffmpeg was not found. Install it (winget install Gyan.FFmpeg) or set $SlideFFmpegPath."]]];
+  tmp = FileNameJoin[{$TemporaryDirectory, "slidewf_video_" <> StringTake[StringReplace[CreateUUID[], "-" -> ""], 12]}];
+  Quiet[CreateDirectory[tmp, CreateIntermediateDirectories -> True]];
+  (* ffmpeg \:306b\:306f ASCII \:306e\:30d1\:30b9\:3060\:3051\:3092\:6e21\:3059 *)
+  in = FileNameJoin[{tmp, "in." <> ToLowerCase[FileExtension[file]]}];
+  tmpOut = FileNameJoin[{tmp, "out.mp4"}];
+  prog = FileNameJoin[{tmp, "progress.txt"}];
+  If[Quiet[Check[CopyFile[file, in], $Failed]] === $Failed,
+    Quiet[DeleteDirectory[tmp, DeleteContents -> True]];
+    Return[iSWVideoFail["SlideVideoIO", "\:5143\:306e\:52d5\:753b\:3092\:4f5c\:696d\:30d5\:30a9\:30eb\:30c0\:3078\:5199\:305b\:307e\:305b\:3093\:3067\:3057\:305f\:3002", "Could not copy the source video to the work folder."]]];
+  h = ToString[iSWWebVideoHeight[]]; rate = iSWWebVideoRate[];
+  proc = Quiet[Check[StartProcess[{exe, "-hide_banner", "-nostdin", "-loglevel", "error", "-nostats", "-y", "-i", in,
+      "-map", "0:v:0", "-map", "0:a:0?",
+      "-vf", "scale=-2:'trunc(min(" <> h <> ",ih)/2)*2',format=yuv420p",
+      "-c:v", "libx264", "-preset", "fast", "-profile:v", "high", "-crf", "21",
+      "-maxrate", ToString[rate] <> "k", "-bufsize", ToString[2 rate] <> "k",
+      "-force_key_frames", "expr:gte(t,n_forced*5)",
+      "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+      "-movflags", "+faststart", "-progress", prog, tmpOut}], $Failed]];
+  If[! MatchQ[proc, _ProcessObject],
+    Quiet[DeleteDirectory[tmp, DeleteContents -> True]];
+    Return[iSWVideoFail["SlideVideoEncodeFailed", "ffmpeg \:3092\:8d77\:52d5\:3067\:304d\:307e\:305b\:3093\:3067\:3057\:305f\:3002", "Could not start ffmpeg.", <|"Detail" -> "ffmpeg: " <> exe|>]]];
+  <|"Process" -> proc, "Temp" -> tmp, "TempOut" -> tmpOut, "Output" -> out, "ProgressFile" -> prog,
+    "Total" -> If[NumericQ[total] && total > 0, N[total], None]|>];
+
+Options[SlideWebVideo] = {"File" -> Automatic, "Language" -> Automatic, "Output" -> Automatic, "Force" -> False};
+SlideWebVideo[opts : OptionsPattern[]] := With[{nb = iSWResolveTargetNb[]},
+  If[Head[nb] === NotebookObject, SlideWebVideo[nb, opts],
+    iSWVideoFail["NoNotebook", "\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:304c\:898b\:3064\:304b\:308a\:307e\:305b\:3093\:3002", "No notebook found."]]];
+SlideWebVideo[src : (_NotebookObject | _String), opts : OptionsPattern[]] := Module[{file, out, key, rec, job, r, t0, say, tag},
+  say = If[Head[src] === NotebookObject, iSWStatus[src, #] &, Null &];
+  file = iSWWebVideoSource[src, OptionValue["File"], OptionValue["Language"]];
+  If[FailureQ[file], Return[file]];
+  out = ExpandFileName[Replace[OptionValue["Output"], Automatic :> iSWWebVideoFile[file]]];
+  If[ToLowerCase[out] === ToLowerCase[file] || ToLowerCase[FileExtension[out]] =!= "mp4",
+    Return[iSWVideoFail["SlideWebVideoBadOutput", "\:51fa\:529b\:306f\:5143\:306e\:52d5\:753b\:3068\:5225\:306e .mp4 \:306b\:3057\:3066\:304f\:3060\:3055\:3044: " <> out,
+      "The output must be an .mp4 other than the source: " <> out, <|"Output" -> out|>]]];
+  key = iSWWebVideoKey[file];
+  rec = iSWWebVideoRecord[out];
+  If[! TrueQ[OptionValue["Force"]] && FileExistsQ[out] && KeyTake[rec, Keys[key]] === key,
+    Return[<|"Status" -> "Current", "File" -> out, "Source" -> file, "Bytes" -> FileByteCount[out], "Seconds" -> 0.|>]];
+  t0 = AbsoluteTime[];
+  tag = ToString[iSWWebVideoHeight[]] <> "p";
+  job = iSWWebVideoStart[file, out, Lookup[Replace[iSWReadJSON[iSWVideoTimelineFile[file]], Except[_Association] -> <||>], "Duration", None]];
+  If[FailureQ[job], Return[job]];
+  say[iSL[tag <> " \:7248\:3092\:4f5c\:3063\:3066\:3044\:307e\:3059", "Making the " <> tag <> " version"]];
+  While[(r = iSWVideoComposePoll[job])["Status"] === "Running",
+    say[iSL[tag <> " \:7248\:3092\:4f5c\:3063\:3066\:3044\:307e\:3059 ", "Making the " <> tag <> " version "] <>
+      If[NumericQ[job["Total"]], iSWVideoPercent[r], iSWClock[r["Seconds"]]]];
+    Pause[0.5]];
+  If[r["Status"] =!= "Done",
+    If[Head[src] === NotebookObject, iSWStatusClearLater[src]];
+    Return[iSWVideoFail["SlideVideoEncodeFailed", tag <> " \:7248\:3092\:4f5c\:308c\:307e\:305b\:3093\:3067\:3057\:305f (ffmpeg \:306e\:7d42\:4e86\:30b3\:30fc\:30c9 " <> ToString[r["ExitCode"]] <> ")\:3002",
+      "Could not make the " <> tag <> " version (ffmpeg exit code " <> ToString[r["ExitCode"]] <> ").", <|"Detail" -> r["Error"]|>]]];
+  Quiet[iSWWriteJSON[iSWWebVideoRecordFile[out], Join[key, <|"CreatedAt" -> DateString[Now, "ISODateTime"],
+    "Uploads" -> Replace[Lookup[rec, "Uploads", {}], Except[_List] -> {}]|>]]];
+  say[iSL[tag <> " \:7248\:304c\:3067\:304d\:307e\:3057\:305f: ", tag <> " version ready: "] <> FileNameTake[out]];
+  If[Head[src] === NotebookObject, iSWStatusClearLater[src]];
+  <|"Status" -> "Done", "File" -> out, "Source" -> file, "Bytes" -> FileByteCount[out], "Seconds" -> Round[AbsoluteTime[] - t0, 0.1]|>];
+
+(* ---- \:4f5c\:3063\:3066\:7f6e\:304f\:3002\:78ba\:8a8d\:306f\:547c\:3076\:5074\:3067\:6e08\:307e\:305b\:308b (SlideWebVideoUpload \:306e\:7a93\:3001YouTube \:306e\:7a93\:306e\:30dc\:30bf\:30f3) ----
+   \:5931\:6557\:306b\:306f "Web" -> \:7f6e\:304d\:5148\:306e\:547c\:3073\:540d \:3092\:4ed8\:3051\:308b (YouTube \:306e\:30dc\:30bf\:30f3\:304c\:3001\:3069\:3061\:3089\:306e\:5931\:6557\:304b\:3092\:8a00\:3044\:5206\:3051\:308b) *)
+iSWWebVideoPut[nb_, file_String, target_Association, interactive_, opts_List : {}] := Module[
+  {src, r, rec, key, last, up, say, entry, fail, label = target["Label"], url = target["URL"]},
+  src = If[Head[nb] === NotebookObject, nb, file];
+  say = If[Head[nb] === NotebookObject, iSWStatus[nb, #] &, Null &];
+  fail = Function[f, If[Head[nb] === NotebookObject, iSWStatusClearLater[nb]];
+    Failure[First[f], Append[Replace[Last[f], Except[_Association] -> <||>], "Web" -> label]]];
+  r = SlideWebVideo[src, "File" -> file, "Force" -> TrueQ[Lookup[opts, "Force", False]]];
+  If[FailureQ[r], Return[fail[r]]];
+  key = iSWWebVideoKey[file];
+  rec = iSWWebVideoRecord[r["File"]];
+  last = Last[Select[Replace[Lookup[rec, "Uploads", {}], Except[_List] -> {}], AssociationQ[#] && Lookup[#, "URL", None] === url &], <||>];
+  say[iSL[label <> "\:3078\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3057\:3066\:3044\:307e\:3059 (", "Uploading to " <> label <> " ("] <> iSWFormatBytes[r["Bytes"]] <> ")..."];
+  iSWTrace["Web upload >"];
+  up = SlideDeckUpload[r["File"], "UploadURL" -> target["UploadURL"], "SlideURL" -> url, "ExportVideo" -> False,
+    "Interactive" -> TrueQ[interactive],
+    (* \:524d\:306b\:7f6e\:3044\:305f\:306e\:304c\:4eca\:306e\:52d5\:753b\:304b\:3089\:4f5c\:3063\:305f\:3082\:306e\:3067\:306a\:3051\:308c\:3070\:3001\:5927\:304d\:3055\:304c\:540c\:3058\:3067\:3082\:9001\:308b *)
+    "Force" -> (TrueQ[Lookup[opts, "Force", False]] || r["Status"] === "Done" || KeyTake[last, Keys[key]] =!= key),
+    Sequence @@ FilterRules[opts, {"Method", "Password", "User", "Verify"}]];
+  iSWTrace["Web upload < " <> If[FailureQ[up], ToString[First[up]], ToString[Lookup[up, "Status", "?"]]]];
+  If[FailureQ[up], Return[fail[up]]];
+  If[up["Status"] === "Uploaded",
+    entry = Join[key, <|"URL" -> url, "Bytes" -> up["Bytes"], "UploadedAt" -> DateString[Now, "ISODateTime"]|>];
+    Quiet[iSWWriteJSON[iSWWebVideoRecordFile[r["File"]], Join[rec, <|"Uploads" -> Append[
+      DeleteCases[Replace[Lookup[rec, "Uploads", {}], Except[_List] -> {}], a_Association /; Lookup[a, "URL", None] === url], entry]|>]]]];
+  Quiet[CopyToClipboard[url]];
+  say[If[up["Status"] === "Unchanged", iSL[label <> "\:306b\:914d\:4fe1\:6e08\:307f (\:5909\:66f4\:306a\:3057): ", "Already on " <> label <> " (unchanged): "],
+    iSL[label <> "\:306b\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3057\:307e\:3057\:305f: ", "Uploaded to " <> label <> ": "]] <> url];
+  If[Head[nb] === NotebookObject, iSWStatusClearLater[nb]];
+  If[TrueQ[interactive] && TrueQ[iSWChoose[
+      If[up["Status"] === "Unchanged", iSL["\:3053\:306e\:52d5\:753b\:306f\:3082\:3046" <> label <> "\:306b\:3042\:308a\:307e\:3059 (URL \:306f\:30af\:30ea\:30c3\:30d7\:30dc\:30fc\:30c9\:306b\:30b3\:30d4\:30fc\:6e08\:307f)\:3002\n", "This video is already on " <> label <> " (the URL is on the clipboard).\n"],
+        iSL[label <> "\:306b\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3057\:307e\:3057\:305f (URL \:306f\:30af\:30ea\:30c3\:30d7\:30dc\:30fc\:30c9\:306b\:30b3\:30d4\:30fc\:6e08\:307f)\:3002\n", "Uploaded to " <> label <> " (the URL is on the clipboard).\n"]] <> url <>
+        If[up["Verified"] === False, iSL["\n\:914d\:4fe1\:3092\:78ba\:304b\:3081\:3089\:308c\:307e\:305b\:3093\:3067\:3057\:305f\:3002\:300c\:958b\:304f\:300d\:3067\:898b\:3089\:308c\:308b\:304b\:78ba\:304b\:3081\:3066\:304f\:3060\:3055\:3044\:3002", "\nCould not check the URL; press Open to see whether it plays."], ""] <>
+        iSL["\nVRChat \:306e iwaSync \:3067\:306f Video \:306e\:307b\:3046\:306b\:8cbc\:308a\:307e\:3059\:3002\:898b\:308b\:4eba\:306f\:8a2d\:5b9a\:306e Allow Untrusted URLs \:304c\:8981\:308a\:307e\:3059 (Public \:306e\:30ef\:30fc\:30eb\:30c9\:306f\:30c9\:30e1\:30a4\:30f3\:306e\:767b\:9332\:3082)\:3002",
+          "\nIn VRChat's iwaSync paste it under Video. Viewers need Allow Untrusted URLs (Public worlds also need the domain registered)."],
+      {iSL["\:958b\:304f", "Open"] -> True, iSL["\:9589\:3058\:308b", "Close"] -> False}, WindowTitle -> label]],
+    Quiet[SystemOpen[url]]];
+  <|"Status" -> up["Status"], "URL" -> url, "File" -> r["File"], "Source" -> file, "Bytes" -> up["Bytes"],
+    "Encoded" -> r["Status"] === "Done", "Verified" -> up["Verified"], "Remote" -> up["Remote"],
+    "Method" -> up["Method"], "Seconds" -> up["Seconds"]|>];
+
+Options[SlideWebVideoUpload] = {"File" -> Automatic, "Language" -> Automatic, "URL" -> Automatic, "UploadURL" -> Automatic,
+  "Force" -> False, "Interactive" -> Automatic, "Method" -> Automatic, "Password" -> Automatic, "User" -> Automatic, "Verify" -> True};
+SlideWebVideoUpload[opts : OptionsPattern[]] := With[{nb = iSWResolveTargetNb[]},
+  If[Head[nb] === NotebookObject, SlideWebVideoUpload[nb, opts],
+    iSWVideoFail["NoNotebook", "\:30ce\:30fc\:30c8\:30d6\:30c3\:30af\:304c\:898b\:3064\:304b\:308a\:307e\:305b\:3093\:3002", "No notebook found."]]];
+SlideWebVideoUpload[src : (_NotebookObject | _String), opts : OptionsPattern[]] := Module[
+  {interactive, nb, file, meta, refusal, target, tl, cur, changed},
+  interactive = TrueQ[Replace[OptionValue["Interactive"], Automatic :> TrueQ[$Notebooks]]];
+  nb = If[Head[src] === NotebookObject, src, None];
+  file = iSWWebVideoSource[src, OptionValue["File"], OptionValue["Language"]];
+  If[FailureQ[file], Return[file]];
+  meta = Replace[If[nb === None, Quiet[iSWUploadMetaOf[src]], Quiet[SlideTalkMeta[nb]]], Except[_Association] -> <||>];
+  refusal = iSWWebVideoRefusal[nb, meta];
+  If[FailureQ[refusal], Return[refusal]];
+  target = iSWWebVideoTarget[meta, file, OptionValue["URL"], OptionValue["UploadURL"]];
+  If[FailureQ[target], Return[target]];
+  (* \:5916\:3078\:51fa\:3059\:524d\:306b\:78ba\:304b\:3081\:308b *)
+  If[interactive,
+    tl = Replace[iSWReadJSON[iSWVideoTimelineFile[file]], Except[_Association] -> <||>];
+    cur = If[nb === None, None, iSWVideoDeckDigest[nb]];
+    changed = StringQ[cur] && StringQ[Lookup[tl, "SlidesDigest", None]] && cur =!= tl["SlidesDigest"] &&
+      ! iSWDeckDigestMatchQ[Quiet[NotebookFileName[nb]], tl["SlidesDigest"]];
+    If[! TrueQ[iSWChoose[
+        Column[{Style[iSL[target["Label"] <> "\:306b\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3057\:307e\:3059", "Upload to " <> target["Label"]], Bold, 12],
+          Grid[{
+            {iSL["\:5143\:306e\:52d5\:753b", "Source"], file},
+            {iSL["\:753b\:9762", "Size"], ToString[iSWWebVideoHeight[]] <> "p"},
+            {iSL["\:898b\:308b URL", "URL"], target["URL"]},
+            {iSL["\:516c\:958b\:7bc4\:56f2", "Visibility"], iSL["URL \:3092\:77e5\:3063\:3066\:3044\:308b\:4eba\:306f\:8ab0\:3067\:3082\:898b\:3089\:308c\:308b", "Anyone with the URL"]}}, Alignment -> Left, Spacings -> {1.5, 0.6}],
+          If[changed, Style[iSL["\:52d5\:753b\:3092\:4f5c\:3063\:305f\:3042\:3068\:3067\:30b9\:30e9\:30a4\:30c9\:304c\:5909\:308f\:3063\:3066\:3044\:307e\:3059\:3002\:76f4\:3057\:305f\:5185\:5bb9\:3092\:5165\:308c\:308b\:306b\:306f\:3001\:5148\:306b\:300c\:52d5\:753b\:4f5c\:6210\:300d\:3067\:4f5c\:308a\:76f4\:3057\:3066\:304f\:3060\:3055\:3044\:3002",
+            "The slides changed after the video was made. Remake it with Video first to include the changes."], RGBColor[0.6, 0.15, 0.1]], Nothing]}, Spacings -> 1],
+        {iSL["\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9", "Upload"] -> True, iSL["\:3084\:3081\:308b", "Cancel"] -> False}, WindowTitle -> target["Label"]]],
+      Return[Failure["Cancelled", <||>]]]];
+  iSWWebVideoPut[nb, file, target, interactive, Map[# -> OptionValue[#] &, {"Force", "Method", "Password", "User", "Verify"}]]];
+
 (* \:62bc\:3057\:305f\:3089\:3059\:3050\:72b6\:614b\:884c\:306b\:51fa\:3059 (\:51fa\:306a\:3051\:308c\:3070\:30dc\:30bf\:30f3\:306e\:51e6\:7406\:304c\:59cb\:307e\:3063\:3066\:3044\:306a\:3044)\:3002\:9014\:4e2d\:306e\:30e1\:30c3\:30bb\:30fc\:30b8\:3082\:62fe\:3044\:3001\:60f3\:5b9a\:5916\:306e\:623b\:308a\:5024\:306f\:898b\:305b\:308b *)
 iSWYouTubeAction[nb_] := Module[{ed, r, msgs, lang},
   iSWTrace["YT action >"];
@@ -12133,7 +12387,9 @@ iSWYouTubeAction[nb_] := Module[{ed, r, msgs, lang},
     FailureQ[r] && First[r] === "Cancelled", iSWStatus[nb, ""],
     FailureQ[r],
       iSWStatusClearLater[nb];
-      MessageDialog[iSL["YouTube \:3078\:4e0a\:3052\:3089\:308c\:307e\:305b\:3093\:3067\:3057\:305f:\n", "Could not upload to YouTube:\n"] <> iSWVideoFailText[r]],
+      MessageDialog[With[{w = Lookup[Last[r], "Web", None]}, If[StringQ[w],
+          iSL[w <> "\:3078\:4e0a\:3052\:3089\:308c\:307e\:305b\:3093\:3067\:3057\:305f:\n", "Could not upload to " <> w <> ":\n"],
+          iSL["YouTube \:3078\:4e0a\:3052\:3089\:308c\:307e\:305b\:3093\:3067\:3057\:305f:\n", "Could not upload to YouTube:\n"]]] <> iSWVideoFailText[r]],
     AssociationQ[r] && StringQ[Lookup[r, "Status", None]], Null,
     True,
       iSWStatusClearLater[nb];
@@ -12531,8 +12787,8 @@ ShowSlideTalkPalette[] := (
             "Make <deck>_narrated_<lang>.mp4: the slides with the talk read in the voice from the talk settings (voice + voice model). Local voices and gpt-realtime render fast without playing; gpt-live-1 records while reading aloud (real time, or render fast with gpt-realtime in the same voice). v1.73: choose the language first; English makes <deck>_narrated_en.mp4 from the English slides and the translated talk (missing translations are made first)"]],
         iSWTip[iSWButton2["YouTube", RGBColor[0.75, 0.22, 0.2],
             With[{nb = iSWNotebook[]}, If[nb =!= $Failed, iSWYouTubeAction[nb]]]],
-          iSL["\:4f5c\:3063\:305f\:52d5\:753b\:3092 YouTube \:306b\:9650\:5b9a\:516c\:958b (\:30ea\:30f3\:30af\:3092\:77e5\:3063\:3066\:3044\:308b\:4eba\:3060\:3051) \:3067\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3059\:308b\:3002\:8aac\:660e\:6b04\:306b\:679a\:3054\:3068\:306e\:30c1\:30e3\:30d7\:30bf\:30fc\:3002\:521d\:56de\:306f OAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8\:306e\:767b\:9332\:3068\:30d6\:30e9\:30a6\:30b6\:3067\:306e\:8a31\:53ef\:3002PrivacyLevel 0.5 \:4ee5\:4e0a\:3068\:975e\:516c\:958b\:306e\:30ce\:30fc\:30c8\:306f\:4e0a\:3052\:306a\:3044\:3002Google \:306e\:9ad8\:5ea6\:306a\:4fdd\:8b77\:6a5f\:80fd (Advanced Protection) \:306e\:30a2\:30ab\:30a6\:30f3\:30c8\:306f\:8a31\:53ef\:3067\:304d\:306a\:3044 (\:30a8\:30e9\:30fc 400: policy_enforced) \:306e\:3067\:300c\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b\:300d= YouTube Studio \:3067\:4e0a\:3052\:3001\:984c\:30fb\:8aac\:660e\:30fb\:30bf\:30b0\:3092\:5199\:3057\:3066 URL \:3092\:8a18\:9332\:3002v1.73: \:62bc\:3059\:3068\:8a00\:8a9e (\:8a71\:3059\:8a00\:8a9e / \:82f1\:8a9e) \:3092\:9078\:3076\:3002\:82f1\:8a9e\:306f <\:30c7\:30c3\:30ad>_narrated_en.mp4 (\:7121\:3051\:308c\:3070\:4f5c\:308b) \:3092\:82f1\:8a9e\:306e\:984c (EnglishTitle: \:304b\:8a33) \:3068\:30c1\:30e3\:30d7\:30bf\:30fc\:3067\:4e0a\:3052\:3001\:8aac\:660e\:6b04\:306b\:5143\:306e\:52d5\:753b\:306e URL",
-            "Upload the video to YouTube as unlisted (anyone with the link), with per-slide chapters in the description. The first time: register an OAuth client and allow it in the browser. Talks with PrivacyLevel 0.5+ and Private notebooks are not uploaded. Accounts in Google's Advanced Protection cannot allow it (Error 400: policy_enforced): use \"Upload in the browser\" (YouTube Studio; the title, description and tags are prepared and the URL is recorded). v1.73: choose the language first; English uploads <deck>_narrated_en.mp4 (made if missing) with the English title (EnglishTitle: or translated) and chapters, linking the original video"]]],
+          iSL["\:4f5c\:3063\:305f\:52d5\:753b\:3092 YouTube \:306b\:9650\:5b9a\:516c\:958b (\:30ea\:30f3\:30af\:3092\:77e5\:3063\:3066\:3044\:308b\:4eba\:3060\:3051) \:3067\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9\:3059\:308b\:3002\:8aac\:660e\:6b04\:306b\:679a\:3054\:3068\:306e\:30c1\:30e3\:30d7\:30bf\:30fc\:3002\:521d\:56de\:306f OAuth \:30af\:30e9\:30a4\:30a2\:30f3\:30c8\:306e\:767b\:9332\:3068\:30d6\:30e9\:30a6\:30b6\:3067\:306e\:8a31\:53ef\:3002PrivacyLevel 0.5 \:4ee5\:4e0a\:3068\:975e\:516c\:958b\:306e\:30ce\:30fc\:30c8\:306f\:4e0a\:3052\:306a\:3044\:3002Google \:306e\:9ad8\:5ea6\:306a\:4fdd\:8b77\:6a5f\:80fd (Advanced Protection) \:306e\:30a2\:30ab\:30a6\:30f3\:30c8\:306f\:8a31\:53ef\:3067\:304d\:306a\:3044 (\:30a8\:30e9\:30fc 400: policy_enforced) \:306e\:3067\:300c\:30d6\:30e9\:30a6\:30b6\:3067\:4e0a\:3052\:308b\:300d= YouTube Studio \:3067\:4e0a\:3052\:3001\:984c\:30fb\:8aac\:660e\:30fb\:30bf\:30b0\:3092\:5199\:3057\:3066 URL \:3092\:8a18\:9332\:3002v1.73: \:62bc\:3059\:3068\:8a00\:8a9e (\:8a71\:3059\:8a00\:8a9e / \:82f1\:8a9e) \:3092\:9078\:3076\:3002\:82f1\:8a9e\:306f <\:30c7\:30c3\:30ad>_narrated_en.mp4 (\:7121\:3051\:308c\:3070\:4f5c\:308b) \:3092\:82f1\:8a9e\:306e\:984c (EnglishTitle: \:304b\:8a33) \:3068\:30c1\:30e3\:30d7\:30bf\:30fc\:3067\:4e0a\:3052\:3001\:8aac\:660e\:6b04\:306b\:5143\:306e\:52d5\:753b\:306e URL\:3002v1.77: \:6307\:793a\:30bb\:30eb\:306b Host: \:3068 SlideURL: \:304c\:3042\:308c\:3070\:3001\:7a93\:306e\:300c\:3055\:304f\:3089\:306b\:30a2\:30c3\:30d7\:30ed\:30fc\:30c9 (720p)\:300d\:3067 720p \:7248\:3092 Sliden \:7528\:3068\:540c\:3058\:30d5\:30a9\:30eb\:30c0\:306b\:7f6e\:3051\:308b (VRChat \:306e iwaSync \:306a\:3069)",
+            "Upload the video to YouTube as unlisted (anyone with the link), with per-slide chapters in the description. The first time: register an OAuth client and allow it in the browser. Talks with PrivacyLevel 0.5+ and Private notebooks are not uploaded. Accounts in Google's Advanced Protection cannot allow it (Error 400: policy_enforced): use \"Upload in the browser\" (YouTube Studio; the title, description and tags are prepared and the URL is recorded). v1.73: choose the language first; English uploads <deck>_narrated_en.mp4 (made if missing) with the English title (EnglishTitle: or translated) and chapters, linking the original video. v1.77: with Host: and SlideURL: in the directive cell, the window also offers to put a 720p version in the folder of the Sliden mp4 (for VRChat players such as iwaSync)"]]],
 
       (* 5. \:767a\:8868\:306e\:8a2d\:5b9a (\:62bc\:3059\:305f\:3073\:306b\:6b21\:3078) *)
       iSWSectionLabel[" \:767a\:8868\:306e\:8a2d\:5b9a", " Talk settings"],
@@ -13881,10 +14137,24 @@ iSWCellOpt[c_Cell, opt_] := With[{o = Cases[{c}, Cell[___, opt -> v_, ___] :> v,
 iSWCellOpt[_, _] := None;
 iSWCellUnitTag[c_] := With[{t = Select[Flatten[{Replace[iSWCellOpt[c, CellTags], None -> {}]}], StringQ[#] && StringStartsQ[#, "CNU:"] &]},
   If[t === {}, None, StringDrop[First[t], 4]]];
+(* TaggingRules "SWCompute" \:306e JSON \:6587\:5b57\:5217\:3092\:8aad\:3080 (2026-12-23)\:3002\:66f8\:304d\:624b iSWComputeNotebook \:306f ExportString[.., "RawJSON"] \:306a\:306e\:3067\:3001
+   \:6587\:5b57\:5217\:306f UTF-8 \:306e 1 \:30d0\:30a4\:30c8\:304c 1 \:6587\:5b57\:3002Developer`ReadRawJSONString \:306f\:305d\:308c\:3092\:6587\:5b57\:3068\:3057\:3066\:8aad\:3080\:306e\:3067\:3001\:65e5\:672c\:8a9e\:306e Graph\:30fbLinks \:304c
+   \:30e1\:30c3\:30bb\:30fc\:30b8\:7121\:3057\:3067\:5316\:3051\:3001\:958b\:3044\:3066\:4fdd\:5b58\:3057\:76f4\:3059\:305f\:3073\:306b\:5316\:3051\:304c\:91cd\:306a\:3063\:3066\:3044\:305f\:3002\:6587\:5b57\:30b3\:30fc\:30c9\:3067\:5f62\:3092\:898b\:5206\:3051\:308b (SourceVault.wl \:306e iJSONFromText \:3068\:540c\:3058\:4e2d\:8eab) *)
+iSWJSONText[s_String] := Module[{codes = ToCharacterCode[s], mx, b, r = $Failed},
+  If[codes === {}, Return[$Failed]];
+  mx = Max[codes];
+  If[mx <= 255,
+    b = ByteArray[codes];
+    If[mx <= 127 || TrueQ[Quiet[StringToByteArray[ByteArrayToString[b, "UTF-8"], "UTF-8"] === b]],
+      r = Quiet @ Check[ImportByteArray[b, "RawJSON"], $Failed]]];
+  If[! AssociationQ[r] && ! ListQ[r],
+    r = Quiet @ Check[ImportByteArray[StringToByteArray[s, "UTF-8"], "RawJSON"], $Failed]];
+  r];
+iSWJSONText[_] := $Failed;
 iSWComputeMeta[nb_Notebook] := Module[{tr, j, a},
   tr = iSWRulesAssoc[Lookup[iSWRulesAssoc[List @@ Rest[nb]], TaggingRules, {}]];
   j = Lookup[tr, "SWCompute", None];
-  a = If[StringQ[j], Quiet @ Check[Developer`ReadRawJSONString[j], $Failed], $Failed];
+  a = If[StringQ[j], iSWJSONText[j], $Failed];
   If[AssociationQ[a] && AssociationQ[Lookup[a, "Units", None]], a["Units"], <||>]];
 iSWComputeMeta[_] := <||>;
 iSWComputeList[x_] := Which[ListQ[x], x, x === None || x === Null || MissingQ[x], {}, True, {x}];
@@ -15524,7 +15794,7 @@ SlideComputeOpen[ref_String, OptionsPattern[]] := Module[{deck, r = ref, e, path
   nb = If[StringQ[path] && FileExistsQ[path], iGetNotebook[path], $Failed];
   If[Head[nb] =!= Notebook, Return[Failure["NoFile", <|"MessageTemplate" -> "cannot read `1`", "MessageParameters" -> {path}|>]]];
   meta = With[{tr = iSWRulesAssoc[Lookup[iSWRulesAssoc[List @@ Rest[nb]], TaggingRules, {}]]},
-    j = Lookup[tr, "SWCompute", None]; If[StringQ[j], Quiet @ Check[Developer`ReadRawJSONString[j], <||>], <||>]];
+    j = Lookup[tr, "SWCompute", None]; If[StringQ[j], iSWJSONText[j], <||>]];
   If[! AssociationQ[meta], meta = <||>];
   units = Replace[Lookup[meta, "Units", <||>], Except[_Association] -> <||>];
   cnt = Max[Prepend[Select[Map[Quiet @ Check[ToExpression[StringDrop[#, 1]], 0] &, Select[Keys[units], StringMatchQ[#, "u" ~~ DigitCharacter ..] &]], IntegerQ], 0]];
@@ -17772,7 +18042,7 @@ iSWTalkRecEnsure[nb_] := Module[{sid, deck, fn, title, now = AbsoluteTime[], ren
     "Language" -> Quiet[SlideTalkLanguage[nb]], "Voice" -> ToString[Quiet[iSWVoiceName[]]],
     "Model" -> ToString[Quiet[iSWVoiceModel[]]]|>, now];
   iSWTalkRecSampleSlide[];
-  $iSWTalkRec["Task"] = Quiet[SessionSubmit[ScheduledTask[If[! iSWFEHeldQ[], iSWTraced["RecTick", iSWTalkRecTick[]]], $SlideRecordTick]]];
+  $iSWTalkRec["Task"] = Quiet[SessionSubmit[ScheduledTask[If[! iSWTickBlockedQ[], iSWTraced["RecTick", iSWTalkRecTick[]]], $SlideRecordTick]]];
   sid];
 
 iSWRecCount[k_String] := ($iSWTalkRec["Counts"] = Merge[{Lookup[$iSWTalkRec, "Counts", <||>], <|k -> 1|>}, Total]);

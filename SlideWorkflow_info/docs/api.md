@@ -138,7 +138,7 @@ Options: `"Durations" -> Automatic | {秒...}` (各スライドの表示秒数),
 `SlideDeckExportPDF` の既定の作り方 (既定 `"Vector"`)、画像のページの描画の倍率 (既定 2)、ページの大きさ (既定 `{960, 540}` pt)。
 
 ## 読み上げ付きの動画 (録画) と YouTube の限定公開 (v1.59)
-発表パレットの「動画」節: **動画作成** (`SlideTalkVideo`) と **YouTube** (`SlideYouTubeUpload`)。
+発表パレットの「動画」節: **動画作成** (`SlideTalkVideo`) と **YouTube** (`SlideYouTubeUpload`)。v1.77: YouTube の窓の「さくらにアップロード (720p)」で、720p 版を Sliden 用の mp4 と同じフォルダにも置ける (`SlideWebVideoUpload`、720p 版を作るだけなら `SlideWebVideo`)。
 
 ### SlideTalkVideo[] / SlideTalkVideo[nb, opts] → Association
 発表の設定で選んだ声 (発表ボイス `$SlideVoice` + 音声モデル `$SlideVoiceModel`) で原稿を読んだ音声と、スライドの画像を合わせて `<デッキ>_narrated_<言語>.mp4` を作る。原稿はライブの再生と同じ (話す言語の訳、無ければ元の原稿。原稿モードがポスターならポスター原稿の枚だけ) で、読みの辞書も当てる。v1.72 までの言語の無い名前 `<デッキ>_narrated.mp4` は、時刻表の言語の名前へ自動で移す (mp4・時刻表・YouTube の記録)。
@@ -184,12 +184,35 @@ Options: `"Output"`, `"Voice"`, `"Model"`, `"Live"` (Automatic = 聞く | `"Reco
 - 動画が無い / スライドが動画より新しいときは作り直すかを聞く。同じファイルを前に上げていれば知らせる (`"Force" -> True` で上げる)。
 - **上げない**: 指示セルの `PrivacyLevel:` が 0.5 以上の発表、非公開 (TaggingRules SourceVault/CloudPublishable = False) と宣言したノート。上げる前に必ず確認のダイアログを出す。
 - 上げた記録は `<デッキ>_narrated_<言語>_youtube.json`、URL はクリップボードへ。
+- **さくらにアップロード (v1.77)**: 指示セルに `Host:` と `SlideURL:` があれば、確認の窓と「前に上げています」の窓に「さくらにアップロード (720p)」のボタンが出る (置き先のホストが `sakura.ne.jp` でなければ「<ホスト名>にアップロード」)。押すと YouTube には上げず、`SlideWebVideoUpload` と同じ処理をする。戻り値も `SlideWebVideoUpload` のもの。
 - 別の言語の版 (v1.73): ノートブック (またはデッキ) と `"Language" -> "en"` など話す言語と違う言語を渡すと、その言語の版 (`<デッキ>_narrated_en.mp4`、無ければ `SlideTalkVideo[nb, "Language" -> "en"]` で作る) を上げる。題は指示セルの `EnglishTitle:` (英語のとき) か訳した題、説明欄の集会・著者も訳、元の言語の動画を上げていればその URL を説明欄に書く。YouTube の言語 (defaultLanguage) もその言語。`"File"` を渡したときの `"Language"` は YouTube の言語だけ。パレットの「YouTube」は、押すと言語を選ぶ。
 - **ブラウザで上げる (v1.67)**: Google アカウントが「高度な保護機能 (Advanced Protection)」に入っていると、Google の審査を通っていない自作の OAuth クライアントには YouTube への投稿を許可できない (google.com/device が「アクセスをブロック: SlideWorkflow は高度な保護機能で承認されていません」= エラー 400: policy_enforced)。そのときは確認のダイアログ (またはデバイスコードの窓) の「ブラウザで上げる」を押す: YouTube Studio のアップロード画面を開き、動画のパスをクリップボードに置き、題・説明 (チャプター)・タグを「コピー」ボタンで写せる窓を出す。上げたあと動画のリンクを窓に貼って「記録して確かめる」と、API で上げたときと同じ記録ファイルに `"Method" -> "Browser"` で残る (次に同じ動画を上げようとすると「前に上げています」と出る)。**題・説明・タグは自動では入らない** (Studio で手で貼る)。記録のあと公開ページ (watch) の題・説明を読み、題がファイル名のまま・説明が空なら窓を閉じずに「Studio で編集を開く」へ案内する (貼って保存したら「確かめる」)。前にブラウザで上げた動画は、もう一度「YouTube」を押すと出る「題・説明を貼り直す」で同じ窓を開き直せる (Studio の編集画面が開き、題がクリップボードに入る)。
 - 上げ方: `"Method"` / `$SlideYouTubeMethod` = `Automatic` (既定。許可済みなら API、まだなら確認のダイアログで「Google で許可して上げる」か「ブラウザで上げる」を選ぶ) | `"API"` | `"Browser"` (いつもブラウザ。高度な保護機能のアカウントはこれにしておくとよい)。ブラウザで上げるのは人の操作が要るので `"Interactive" -> False` では失敗 (`SlideYouTubeBrowserInteractive`) を返す。
 
 Options: `"File"`, `"Title"`, `"Description"`, `"Tags"`, `"Privacy"` (既定 `$SlideYouTubePrivacy = "unlisted"`), `"Category"` (既定 `$SlideYouTubeCategory = "27"` 教育), `"Language"` (v1.73: 動画の言語。`"File"` なしなら動画の選択、あれば YouTube の言語だけ), `"MadeForKids"` (False), `"Chapters"` (True), `"Interactive"`, `"Force"`, `"Method"` (v1.67、既定 `$SlideYouTubeMethod = Automatic`)。
 戻り値: `<|"Status" -> "Uploaded", "VideoId", "URL", "Privacy", "Title", ...|>`。ブラウザで上げるときは窓を開いた時点で `<|"Status" -> "Browser", "File", "Title"|>` (記録は窓のボタンで)。訳を作り始めたときは `<|"Status" -> "Translating"|>`。
+
+### SlideWebVideoUpload[] / SlideWebVideoUpload[nb | deck.nb | video.mp4, opts] → Association (v1.77)
+YouTube に上げる読み上げ動画の 720p 版 (無ければ `SlideWebVideo` で作る) を、Sliden 用の mp4 と同じフォルダ (指示セルの `Host:`) に sftp で置く。VRChat の動画プレイヤー (iwaSync3 など) に URL を貼って見るためのもの。発表パレットの「YouTube」の窓の「さくらにアップロード」も同じ処理。
+- 名前は `SlideURL:` の名前 + `_narrated_<言語>_720p` (`.../38.mp4` → `.../38_narrated_ja_720p.mp4`)。**Sliden 用の mp4 (1 秒 1 枚) は変えない・上書きしない**: `Host:` が mp4 のパスまで書いてあればその親フォルダを使い、`SlideURL:` / `MultiLangURL:` と同じ名前は `SlideWebVideoURLClash` で断る。
+- 転送は `SlideDeckUpload` と同じ (Native → curl、パスワードは `SlideUploadCredential`、HEAD で配信を確かめる)。置いてあるものが今の動画から作ったもので大きさも同じなら送らない (`"Unchanged"`)。動画を作り直したときは大きさが同じでも送る。
+- URL はクリップボードに入る。記録は隣の `<デッキ>_narrated_<言語>_720p.json` の `Uploads`。
+- **置かない**: `PrivacyLevel:` が 0.5 以上の発表、非公開 (Private) と宣言したノート (`SlideWebVideoPrivate`)。URL を知っている人は誰でも見られる。`"Interactive"` (既定 Automatic = フロントエンドがあれば True) では置く前に窓で確かめる。
+- VRChat で見るとき: iwaSync では Video のほうに貼る。見る人は設定の Allow Untrusted URLs が要る。Public / Group Public のワールドでは、ワールドの Video Player Allowed Domains にサーバのドメインを登録する必要もある。Android は `https` の URL が要る。動画は見る人ごとにサーバから取るので、人数 × ビットレートの転送になる。
+Options: `"File"` (元の動画), `"Language"`, `"URL"` (見る URL), `"UploadURL"` (sftp のフォルダ), `"Force"`, `"Interactive"`, `"Method"`, `"Password"`, `"User"`, `"Verify"` (`"Method"` / `"Password"` / `"User"` / `"Verify"` は `SlideDeckUpload` と同じ)。mp4 のパスだけを渡すときは `"URL"` と `"UploadURL"` が要る。
+戻り値: `<|"Status" -> "Uploaded" | "Unchanged", "URL", "File", "Source", "Bytes", "Encoded" (今回作ったか), "Verified", "Remote", "Method", "Seconds"|>`。失敗には `"Web"` (置き先の呼び名) が付く。
+
+### SlideWebVideo[] / SlideWebVideo[nb | deck.nb | video.mp4, opts] → Association (v1.77)
+読み上げ動画 `<デッキ>_narrated_<言語>.mp4` から `<デッキ>_narrated_<言語>_720p.mp4` を作るだけで、どこにも置かない。H.264 High / yuv420p (CRF 21、映像の上限 `$SlideWebVideoMaxBitRate`) + AAC 128k 48 kHz ステレオ、索引 (moov) を先頭に置く (`+faststart`。末尾だと全体を取り終えるまで再生が始まらず、iwaSync3 は 10 秒で時間切れになる)、5 秒ごとのキーフレーム (途中から入った人の頭出し)。元の動画より大きくはしない。元の動画と設定が同じなら作り直さない。実測: 51 分の発表 (1080p 110 MB) で 120 秒、100 MB (静止画の続く動画ではキーフレームが大きさを決める。2 秒ごとだと 160 MB で元より大きかった)。
+Options: `"File"`, `"Language"`, `"Output"`, `"Force"`。戻り値: `<|"Status" -> "Done" | "Current", "File", "Source", "Bytes", "Seconds"|>`。元の動画が無ければ `SlideWebVideoNoVideo` (先に「動画作成」)。
+テスト: `test codes/slidewebvideo_test.wls` (38 件、本物の ffmpeg と偽のサーバ、隠れた FE で窓を描く)。
+
+### $SlideWebVideoHeight
+型: Integer, 初期値: `720`
+web サーバに置く動画の高さ (v1.77)。名前の `_720p` もこの値になる。
+### $SlideWebVideoMaxBitRate
+型: Integer (kbit/s), 初期値: `2500`
+web サーバに置く動画の映像のビットレートの上限 (v1.77)。見る人ごとにサーバから取るので、人数が多いときは小さくする。
 
 ### SlideYouTubeClient[] / SlideYouTubeClient[id, secret] / SlideYouTubeClient[File[json]] / SlideYouTubeClient[None]
 OAuth クライアント (Google Cloud の「OAuth クライアント ID」、種類は **テレビと入力が限られたデバイス**) を NBAccess 管轄の SystemCredential に保存する。`SlideYouTubeClientQ[]` で登録の有無 (値は返さない)。

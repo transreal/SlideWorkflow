@@ -1130,6 +1130,26 @@ SlideDeckUpload["lecture1.nb"]
 SlideDeckUpload["lecture1.nb", "Force" -> True]
 ```
 
+#### `SlideWebVideoUpload` / `SlideWebVideo` (読み上げ動画の720p版をwebサーバへ、v1.77)
+
+YouTubeに上げる読み上げ動画(`<デッキ>_narrated_<言語>.mp4`)から720p版を作り、Sliden用のmp4と同じフォルダ(指示セルの`Host:`)に置きます。VRChatのiwaSyncなどの動画プレイヤーにURLを貼って見るためのものです。Sliden用のmp4(1秒1枚)は変えません。
+
+1. 発表パレットの「動画作成」で読み上げ動画を作ります。
+2. 同じ節の「YouTube」を押し、窓の「さくらにアップロード (720p)」を押します。このボタンは、指示セルに`Host:`と`SlideURL:`があるときだけ出ます(置き先がさくらインターネットでなければ、ホスト名が出ます)。YouTubeに上げ済みの動画でも押せます。
+3. 終わるとURLがクリップボードに入ります。`SlideURL:`が`https://.../38.mp4`なら`https://.../38_narrated_ja_720p.mp4`です。VRChatのiwaSyncでは「Video」のほうに貼ります。
+
+見る人は、VRChatの設定で「Allow Untrusted URLs」を有効にする必要があります。PublicとGroup Publicのワールドでは、ワールドの「Video Player Allowed Domains」にサーバのドメインを登録する必要もあります。
+
+`PrivacyLevel:`が0.5以上の発表と、非公開(Private)と宣言したノートは置きません。URLを知っている人は誰でも見られます。
+
+画面の高さは`$SlideWebVideoHeight`(既定720)、映像のビットレートの上限は`$SlideWebVideoMaxBitRate`(既定2500 kbit/s)で変えられます。見る人ごとにサーバから取るので、人数が多いときはビットレートを小さくしてください。
+
+```wolfram
+SlideWebVideoUpload["lecture1.nb"]                    (* 720p版を作って置く *)
+SlideWebVideoUpload["lecture1.nb", "Language" -> "en"] (* 英語版 *)
+SlideWebVideo["lecture1.nb"]                          (* 720p版を作るだけ *)
+```
+
 #### `SlideUploadCredential` / `SlideUploadCredentialQ` / `$SlideUploadMethod`
 
 - `SlideUploadCredential[url|nb]` — sftpのパスワードをダイアログで尋ね、NBAccess経由でSystemCredentialに保存します(名前は`sftp://user@host`)。`SlideUploadCredential[url, password]`で直接保存、`SlideUploadCredential[url, None]`で削除できます。
